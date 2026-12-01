@@ -121,7 +121,7 @@ export default function GameControls() {
       document.removeEventListener("uiMenuClose", handleUiMenuClose);
       document.removeEventListener(
         "startMovingSlider",
-        handleStartMovingSlider
+        handleStartMovingSlider,
       );
       document.removeEventListener("stopMovingSlider", handleStopMovingSlider);
       // eslint-disable-next-line no-restricted-syntax

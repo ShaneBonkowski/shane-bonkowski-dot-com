@@ -9,7 +9,10 @@ const gameMetadata: GameMetadataProps = {
   imageAlt: "Game of Life",
 };
 
-export const metadata = createContentMetadata(gameMetadata, "/games/game-of-life/");
+export const metadata = createContentMetadata(
+  gameMetadata,
+  "/games/game-of-life/",
+);
 
 const Page = () => {
   return <GameComponent />;

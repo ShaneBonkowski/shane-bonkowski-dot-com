@@ -3,14 +3,14 @@ import type Phaser from "phaser";
 export type PhaserModule = typeof Phaser;
 
 export const loadPhaserModuleThenGame = async (
-  loadPhaserGame: (phaser: PhaserModule) => Promise<void>
+  loadPhaserGame: (phaser: PhaserModule) => Promise<void>,
 ): Promise<void> => {
   const { default: phaser } = await import("phaser");
   await loadPhaserGame(phaser);
 };
 
 export const startPhaserGame = (
-  loadScene: () => Promise<{ MainGameScene: Phaser.Types.Scenes.SceneType }>
+  loadScene: () => Promise<{ MainGameScene: Phaser.Types.Scenes.SceneType }>,
 ): (() => void) => {
   let cancelled = false;
   let game: Phaser.Game | null = null;

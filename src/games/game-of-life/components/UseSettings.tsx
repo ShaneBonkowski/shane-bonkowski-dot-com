@@ -7,7 +7,7 @@ export const UseSettings = () => {
   const settings = useSyncExternalStore(
     settingsStore.subscribe.bind(settingsStore),
     settingsStore.getSnapshot.bind(settingsStore),
-    settingsStore.getSnapshot.bind(settingsStore)
+    settingsStore.getSnapshot.bind(settingsStore),
   );
 
   return {

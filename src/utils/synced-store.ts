@@ -62,7 +62,7 @@ export abstract class SyncedStore<T = Record<string, unknown>> {
     // eslint-disable-next-line no-restricted-syntax
     localStorage.setItem(
       key,
-      typeof value === "string" ? value : JSON.stringify(value)
+      typeof value === "string" ? value : JSON.stringify(value),
     );
   }
 

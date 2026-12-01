@@ -35,7 +35,7 @@ export class PhysicsBody2D {
     mass = 1,
     gravity = 0,
     friction = 0,
-    restitution = 0
+    restitution = 0,
   ) {
     // Return early during SSR/static generation
     if (typeof window === "undefined") return;

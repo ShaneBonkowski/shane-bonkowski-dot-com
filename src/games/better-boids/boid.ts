@@ -39,8 +39,8 @@ export class Boid extends GameObject {
     if (typeof window === "undefined") return;
 
     this.scene = scene;
-    this.boidType = boidType ??
-      (seededRandom.getRandomFloat(0, 1) < 0.8 ? "Good" : "Bad");
+    this.boidType =
+      boidType ?? (seededRandom.getRandomFloat(0, 1) < 0.8 ? "Good" : "Bad");
 
     if (this.boidType === "Obstacle") {
       this.physicsBody2D!.velocity = new Vec2(0, 0);
@@ -348,7 +348,9 @@ export class Boid extends GameObject {
 
   moveWithObstacleCollisions(boids: Boid[]) {
     const body = this.physicsBody2D!;
-    const obstacles = boids.filter((boid) => boid.boidType === "Obstacle" && !boid.disabled);
+    const obstacles = boids.filter(
+      (boid) => boid.boidType === "Obstacle" && !boid.disabled,
+    );
 
     const overlapsObstacle = (x: number, y: number) =>
       obstacles.some((obstacle) => {

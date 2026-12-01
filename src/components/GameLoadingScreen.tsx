@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Fade from "@/src/components/Fade";
 import GameLogoImageWithBackgroundProps from "@/src/components/GameLogoImageWithBackground";
 
@@ -16,6 +16,13 @@ const GameLoadingScreen: React.FC<LoadingScreenProps> = ({
   const [isFadingOut, setIsFadingOut] = useState(false);
   const [loadingDots, setLoadingDots] = useState("");
   const fadeDuration = 1000; // milliseconds
+
+  // Must be stable: Fade restarts its timers whenever this callback changes
+  const handleFadeComplete = useCallback(() => {
+    // Reset so the next game load starts with a fresh loading screen
+    delete document.documentElement.dataset.loadingScreenClosed;
+    onFadeOutComplete();
+  }, [onFadeOutComplete]);
 
   useEffect(() => {
     // Animate the dots
@@ -33,11 +40,16 @@ const GameLoadingScreen: React.FC<LoadingScreenProps> = ({
 
     document.addEventListener("closeLoadingScreen", handleCloseLoadingScreen);
 
+    // Event may have already fired before this effect ran
+    if (document.documentElement.dataset.loadingScreenClosed === "true") {
+      handleCloseLoadingScreen();
+    }
+
     return () => {
       clearInterval(interval);
       document.removeEventListener(
         "closeLoadingScreen",
-        handleCloseLoadingScreen
+        handleCloseLoadingScreen,
       );
       setIsFadingOut(false);
     };
@@ -48,7 +60,7 @@ const GameLoadingScreen: React.FC<LoadingScreenProps> = ({
       isFading={isFadingOut}
       fadeType="out"
       duration={fadeDuration}
-      onFadeComplete={onFadeOutComplete}
+      onFadeComplete={handleFadeComplete}
       // z-40 so its most of the way in the front.. but behind e.g. the header at z-50.
       className="app-mode fixed z-40 inset-0 flex items-center justify-center bg-black"
       id="game-loading-screen"

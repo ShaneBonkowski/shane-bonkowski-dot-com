@@ -72,7 +72,7 @@ class SettingsStore extends SyncedStore<Settings> {
   private loadFromLocalStorage() {
     const savedCurrentColorPresetIndex = this.getLocalStorage(
       "perlinNoiseCurrentColorPresetIndex",
-      this.defaultData.currentColorPresetIndex
+      this.defaultData.currentColorPresetIndex,
     );
     const savedCustomColorPreset1 = this.getLocalStorage(
       "perlinNoiseCustomColorPreset1",
@@ -80,7 +80,7 @@ class SettingsStore extends SyncedStore<Settings> {
       {
         ...DEFAULT_COLOR_PRESETS[0],
         colors: { ...DEFAULT_COLOR_PRESETS[0].colors },
-      }
+      },
     );
     const savedCustomColorPreset2 = this.getLocalStorage(
       "perlinNoiseCustomColorPreset2",
@@ -88,7 +88,7 @@ class SettingsStore extends SyncedStore<Settings> {
       {
         ...DEFAULT_COLOR_PRESETS[1],
         colors: { ...DEFAULT_COLOR_PRESETS[1].colors },
-      }
+      },
     );
     const savedCustomColorPreset3 = this.getLocalStorage(
       "perlinNoiseCustomColorPreset3",
@@ -96,7 +96,7 @@ class SettingsStore extends SyncedStore<Settings> {
       {
         ...DEFAULT_COLOR_PRESETS[2],
         colors: { ...DEFAULT_COLOR_PRESETS[2].colors },
-      }
+      },
     );
     const savedCustomColorPreset4 = this.getLocalStorage(
       "perlinNoiseCustomColorPreset4",
@@ -104,7 +104,7 @@ class SettingsStore extends SyncedStore<Settings> {
       {
         ...DEFAULT_COLOR_PRESETS[3],
         colors: { ...DEFAULT_COLOR_PRESETS[3].colors },
-      }
+      },
     );
     const savedCustomColorPreset5 = this.getLocalStorage(
       "perlinNoiseCustomColorPreset5",
@@ -112,11 +112,11 @@ class SettingsStore extends SyncedStore<Settings> {
       {
         ...DEFAULT_COLOR_PRESETS[4],
         colors: { ...DEFAULT_COLOR_PRESETS[4].colors },
-      }
+      },
     );
     const savedCurrentGenerationPresetIndex = this.getLocalStorage(
       "perlinNoiseCurrentGenerationPresetIndex",
-      this.defaultData.currentGenerationPresetIndex
+      this.defaultData.currentGenerationPresetIndex,
     );
     const savedCustomGenerationPreset1 = this.getLocalStorage(
       "perlinNoiseCustomGenerationPreset1",
@@ -124,7 +124,7 @@ class SettingsStore extends SyncedStore<Settings> {
       {
         ...DEFAULT_GENERATION_PRESETS[0],
         generation: { ...DEFAULT_GENERATION_PRESETS[0].generation },
-      }
+      },
     );
     const savedCustomGenerationPreset2 = this.getLocalStorage(
       "perlinNoiseCustomGenerationPreset2",
@@ -132,7 +132,7 @@ class SettingsStore extends SyncedStore<Settings> {
       {
         ...DEFAULT_GENERATION_PRESETS[1],
         generation: { ...DEFAULT_GENERATION_PRESETS[1].generation },
-      }
+      },
     );
     const savedCustomGenerationPreset3 = this.getLocalStorage(
       "perlinNoiseCustomGenerationPreset3",
@@ -140,7 +140,7 @@ class SettingsStore extends SyncedStore<Settings> {
       {
         ...DEFAULT_GENERATION_PRESETS[2],
         generation: { ...DEFAULT_GENERATION_PRESETS[2].generation },
-      }
+      },
     );
     const savedCustomGenerationPreset4 = this.getLocalStorage(
       "perlinNoiseCustomGenerationPreset4",
@@ -148,7 +148,7 @@ class SettingsStore extends SyncedStore<Settings> {
       {
         ...DEFAULT_GENERATION_PRESETS[3],
         generation: { ...DEFAULT_GENERATION_PRESETS[3].generation },
-      }
+      },
     );
     const savedCustomGenerationPreset5 = this.getLocalStorage(
       "perlinNoiseCustomGenerationPreset5",
@@ -156,15 +156,15 @@ class SettingsStore extends SyncedStore<Settings> {
       {
         ...DEFAULT_GENERATION_PRESETS[4],
         generation: { ...DEFAULT_GENERATION_PRESETS[4].generation },
-      }
+      },
     );
     const savedQualityLevel = this.getLocalStorage(
       "perlinNoiseQualityLevel",
-      this.defaultData.qualityLevel
+      this.defaultData.qualityLevel,
     );
     const savedShowSpaceship = this.getLocalStorage(
       "perlinNoiseShowSpaceship",
-      this.defaultData.showSpaceship
+      this.defaultData.showSpaceship,
     );
 
     this.setLocalStorageFields(
@@ -181,7 +181,7 @@ class SettingsStore extends SyncedStore<Settings> {
       savedCustomGenerationPreset4,
       savedCustomGenerationPreset5,
       savedQualityLevel,
-      savedShowSpaceship
+      savedShowSpaceship,
     );
   }
 
@@ -199,7 +199,7 @@ class SettingsStore extends SyncedStore<Settings> {
     customGenerationPreset4: GenerationPreset,
     customGenerationPreset5: GenerationPreset,
     qualityLevel: QualityLevel,
-    showSpaceship: boolean
+    showSpaceship: boolean,
   ) {
     this.setCurrentColorPresetIndex(currentColorPresetIndex);
     this.setCustomColorPreset(0, customColorPreset1);
@@ -296,7 +296,7 @@ class SettingsStore extends SyncedStore<Settings> {
 
   setCustomGenerationPreset(
     index: number,
-    value: GenerationPreset
+    value: GenerationPreset,
   ): GenerationPreset {
     // Ensure the index is within bounds
     if (index < 0 || index >= this.data.customGenerationPresets.length) {
@@ -306,7 +306,7 @@ class SettingsStore extends SyncedStore<Settings> {
     // Enforce that the SNOW preset is always == 1 since it is the last tile type
     if (value.generation[TILE_TYPES.SNOW] !== 1) {
       console.warn(
-        "SNOW value must be set to 1 since it is the last tile type. Overriding to 1."
+        "SNOW value must be set to 1 since it is the last tile type. Overriding to 1.",
       );
       value.generation[TILE_TYPES.SNOW] = 1;
     }
@@ -315,7 +315,7 @@ class SettingsStore extends SyncedStore<Settings> {
     this.data.customGenerationPresets[index] = value;
     this.setLocalStorage(
       `perlinNoiseCustomGenerationPreset${index + 1}`,
-      value
+      value,
     );
     this.notify();
 
@@ -387,7 +387,7 @@ class SettingsStore extends SyncedStore<Settings> {
       this.defaultData.customGenerationPresets[3],
       this.defaultData.customGenerationPresets[4],
       this.defaultData.qualityLevel,
-      this.defaultData.showSpaceship
+      this.defaultData.showSpaceship,
     );
 
     this.notify();

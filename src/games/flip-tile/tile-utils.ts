@@ -87,7 +87,7 @@ export function instantiateTiles(scene: MainGameScene): Tile[][] {
     tiles = findSolvableTileGrid(gridSize, scene);
   } else {
     console.log(
-      `Not spawning in tiles, tileCount of ${tilePatternAttrs.tileCount} is not an odd square as desired`
+      `Not spawning in tiles, tileCount of ${tilePatternAttrs.tileCount} is not an odd square as desired`,
     );
   }
 
@@ -109,7 +109,7 @@ export function tilesToTilespaceMatrix(tiles: Tile[][]): Matrix {
 function tileSpaceMatrixToTiles(
   tileSpaceMatrix: Matrix,
   gridSize: number,
-  scene: MainGameScene
+  scene: MainGameScene,
 ): Tile[][] {
   const tiles: Tile[][] = [];
 
@@ -128,7 +128,7 @@ function tileSpaceMatrixToTiles(
 
 function findSolvableTileGrid(
   gridSize: number,
-  scene: MainGameScene
+  scene: MainGameScene,
 ): Tile[][] {
   // We can figure out what series of inputs are required in order to solve a given tileSpace using this function:
   // b = Ax + p
@@ -177,13 +177,13 @@ function findSolvableTileGrid(
 export function updateAllTilesText(
   tiles: Tile[][],
   gridSize: number,
-  strategyMatrix: Matrix | null = null
+  strategyMatrix: Matrix | null = null,
 ) {
   // Solve for strategyMatrix if not provided
   if (strategyMatrix == null) {
     strategyMatrix = solveTileSpaceMatrix(
       tilesToTilespaceMatrix(tiles),
-      gridSize
+      gridSize,
     );
   }
 
@@ -202,7 +202,7 @@ export function updateAllTilesText(
 
 function solveTileSpaceMatrix(
   tileSpaceMatrix: Matrix,
-  gridSize: number
+  gridSize: number,
 ): Matrix | null {
   // Convert tileSpaceMatrix to desired format
   //tileSpaceMatrix.printHowItAppearsInFlipTile();
@@ -212,7 +212,7 @@ function solveTileSpaceMatrix(
   const flattenedsolvedMatrix = createSolvedMatrix(gridSize).flatten();
   const toggleMatrix = createToggleMatrix(
     gridSize,
-    tilePatternAttrs.qtyStatesBeingUsed
+    tilePatternAttrs.qtyStatesBeingUsed,
   );
   toggleMatrix.printHowItAppearsInFlipTile();
   toggleMatrix.printInArrayFormat();
@@ -221,25 +221,25 @@ function solveTileSpaceMatrix(
   if (tilePatternAttrs.qtyStatesBeingUsed == 2) {
     if (gridSize == 2) {
       matModInverseToggleMatrix = new Matrix(
-        inverseToggleMatrixLookupMod2.TWO_BY_TWO
+        inverseToggleMatrixLookupMod2.TWO_BY_TWO,
       );
     } else if (gridSize == 3) {
       matModInverseToggleMatrix = new Matrix(
-        inverseToggleMatrixLookupMod2.THREE_BY_THREE
+        inverseToggleMatrixLookupMod2.THREE_BY_THREE,
       );
     } else {
       console.error(
-        `No inverseToggleMatrixLookupMod2 exists for gridSize of ${gridSize}`
+        `No inverseToggleMatrixLookupMod2 exists for gridSize of ${gridSize}`,
       );
     }
   } else {
     if (gridSize == 3) {
       matModInverseToggleMatrix = new Matrix(
-        inverseToggleMatrixLookupMod3.THREE_BY_THREE
+        inverseToggleMatrixLookupMod3.THREE_BY_THREE,
       );
     } else {
       console.error(
-        `No inverseToggleMatrixLookupMod2 exists for gridSize of ${gridSize}`
+        `No inverseToggleMatrixLookupMod2 exists for gridSize of ${gridSize}`,
       );
     }
   }
@@ -247,11 +247,11 @@ function solveTileSpaceMatrix(
   // Compute the strategyMatrix
   const finalMinusInitial = flattenedsolvedMatrix!.matModSubtract(
     flattenedTileSpaceMatrix!,
-    tilePatternAttrs.qtyStatesBeingUsed
+    tilePatternAttrs.qtyStatesBeingUsed,
   );
   const flattenedStrategyMatrix = matModInverseToggleMatrix.modMultiply(
     finalMinusInitial,
-    tilePatternAttrs.qtyStatesBeingUsed
+    tilePatternAttrs.qtyStatesBeingUsed,
   );
   const strategyMatrix = flattenedStrategyMatrix.unflatten(gridSize);
 
@@ -259,7 +259,7 @@ function solveTileSpaceMatrix(
 }
 
 function isTileConfigSolvableAndInterestingEnough(
-  tileSpaceMatrix: Matrix
+  tileSpaceMatrix: Matrix,
 ): boolean {
   let interestingEnough = true;
 

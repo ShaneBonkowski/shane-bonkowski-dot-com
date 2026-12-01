@@ -15,7 +15,7 @@
  */
 export const dispatchMenuEvent = (
   menuName: string,
-  action: "open" | "close"
+  action: "open" | "close",
 ) => {
   // One of "uiMenuOpen" or "uiMenuClose"
   const eventName = `uiMenu${action.charAt(0).toUpperCase() + action.slice(1)}`;
@@ -24,7 +24,7 @@ export const dispatchMenuEvent = (
       detail: {
         message: `${menuName} Menu ${action === "open" ? "Opened" : "Closed"}`,
       },
-    })
+    }),
   );
 };
 
@@ -44,7 +44,7 @@ export const dispatchGameStartedEvent = (gameName: string) => {
       detail: {
         message: `${gameName} Game Started`,
       },
-    })
+    }),
   );
 };
 
@@ -54,11 +54,14 @@ export const dispatchGameStartedEvent = (gameName: string) => {
  * @param gameName - The name of the game (e.g. "Better Boids").
  */
 export const dispatchCloseLoadingScreenEvent = (gameName: string) => {
+  // Remember the close request so a loading screen that mounts (or remounts)
+  // after this event still closes instead of covering the game forever.
+  document.documentElement.dataset.loadingScreenClosed = "true";
   document.dispatchEvent(
     new CustomEvent("closeLoadingScreen", {
       detail: {
         message: `${gameName} Hide Loading Screen`,
       },
-    })
+    }),
   );
 };

@@ -7,7 +7,10 @@ import {
   dispatchCloseLoadingScreenEvent,
   dispatchGameStartedEvent,
 } from "@/src/events/game-events";
-import { settingsStore, type Settings } from "@/src/games/better-boids/settings-store";
+import {
+  settingsStore,
+  type Settings,
+} from "@/src/games/better-boids/settings-store";
 
 // Used to determine if pointer is held down
 const holdThreshold: number = 0.1; // seconds
@@ -39,24 +42,24 @@ export class MainGameScene extends Generic2DGameScene {
     this.load.spritesheet(
       "Bad Boid Anim",
       "/webps/games/better-boids-bad-boid-anim-spritesheet.webp",
-      { frameWidth: 200, frameHeight: 200 }
+      { frameWidth: 200, frameHeight: 200 },
     );
     this.load.spritesheet(
       "Good Boid Anim",
       "/webps/games/better-boids-good-boid-anim-spritesheet.webp",
-      { frameWidth: 200, frameHeight: 200 }
+      { frameWidth: 200, frameHeight: 200 },
     );
     this.load.spritesheet(
       "Leader Boid Anim",
       "/webps/games/better-boids-leader-boid-anim-spritesheet.webp",
-      { frameWidth: 200, frameHeight: 200 }
+      { frameWidth: 200, frameHeight: 200 },
     );
 
     // Load obstacle boid sprite
     this.load.spritesheet(
       "Obstacle Boid Anim",
       "/webps/games/better-boids-obstacle-boid-anim-spritesheet.webp",
-      { frameWidth: 200, frameHeight: 200 }
+      { frameWidth: 200, frameHeight: 200 },
     );
   }
 
@@ -105,18 +108,25 @@ export class MainGameScene extends Generic2DGameScene {
       this.draggingObstacle.updateDragPosition(this.dragPointer);
     }
 
-    const isHoveringObstacle = !this.uiMenuOpen && this.boids.some(
-      (boid) => boid.boidType === "Obstacle" && !boid.disabled &&
-        boid.isPointInHitbox(pointer.worldX, pointer.worldY)
-    );
-    this.game.canvas.style.cursor = this.draggingObstacle || isHoveringObstacle ? "pointer" : "default";
+    const isHoveringObstacle =
+      !this.uiMenuOpen &&
+      this.boids.some(
+        (boid) =>
+          boid.boidType === "Obstacle" &&
+          !boid.disabled &&
+          boid.isPointInHitbox(pointer.worldX, pointer.worldY),
+      );
+    this.game.canvas.style.cursor =
+      this.draggingObstacle || isHoveringObstacle ? "pointer" : "default";
   }
 
   private handleObstaclePointerDown = (pointer: Phaser.Input.Pointer) => {
     if (this.uiMenuOpen || this.draggingObstacle) return;
     const obstacle = this.boids.find(
-      (boid) => boid.boidType === "Obstacle" && !boid.disabled &&
-        boid.isPointInHitbox(pointer.worldX, pointer.worldY)
+      (boid) =>
+        boid.boidType === "Obstacle" &&
+        !boid.disabled &&
+        boid.isPointInHitbox(pointer.worldX, pointer.worldY),
     );
     if (obstacle) {
       this.dragPointer = pointer;
@@ -140,7 +150,12 @@ export class MainGameScene extends Generic2DGameScene {
       if (boid.disabled) continue;
       const position = boid.physicsBody2D!.position;
       const size = boid.rigidBody2D!.hitboxSize;
-      graphics.strokeRect(position.x - size.x / 2, position.y - size.y / 2, size.x, size.y);
+      graphics.strokeRect(
+        position.x - size.x / 2,
+        position.y - size.y / 2,
+        size.x,
+        size.y,
+      );
     }
   }
 
@@ -171,7 +186,7 @@ export class MainGameScene extends Generic2DGameScene {
     // Subscribe to events for this scene
     document.addEventListener(
       "screenEdgeCollision",
-      this.handleScreenEdgeCollision as EventListener
+      this.handleScreenEdgeCollision as EventListener,
     );
 
     // Detect when the user interacts with the game
@@ -202,7 +217,10 @@ export class MainGameScene extends Generic2DGameScene {
     this.input.on("pointermove", this.handleObstaclePointerMove);
 
     // Handle refresh layout
-    document.addEventListener("refreshGameLayout", this.handleRefreshLayout as EventListener);
+    document.addEventListener(
+      "refreshGameLayout",
+      this.handleRefreshLayout as EventListener,
+    );
   }
 
   /*
@@ -220,17 +238,32 @@ export class MainGameScene extends Generic2DGameScene {
     // Unsubscribe from events for this scene
     document.removeEventListener(
       "screenEdgeCollision",
-      this.handleScreenEdgeCollision as EventListener
+      this.handleScreenEdgeCollision as EventListener,
     );
     document.removeEventListener("pointerdown", this.handleIsInteracting, true);
-    document.removeEventListener("pointerup", this.handleIsNotInteracting, true);
-    document.removeEventListener("pointercancel", this.handleIsNotInteracting, true);
-    document.removeEventListener("pointerdown", this.handleProlongedHoldCheck, true);
+    document.removeEventListener(
+      "pointerup",
+      this.handleIsNotInteracting,
+      true,
+    );
+    document.removeEventListener(
+      "pointercancel",
+      this.handleIsNotInteracting,
+      true,
+    );
+    document.removeEventListener(
+      "pointerdown",
+      this.handleProlongedHoldCheck,
+      true,
+    );
     document.removeEventListener("pointerup", this.handlePointerUp, true);
     document.removeEventListener("pointercancel", this.handlePointerUp, true);
     this.input.off("pointerdown", this.handleObstaclePointerDown);
     this.input.off("pointermove", this.handleObstaclePointerMove);
-    document.removeEventListener("refreshGameLayout", this.handleRefreshLayout as EventListener);
+    document.removeEventListener(
+      "refreshGameLayout",
+      this.handleRefreshLayout as EventListener,
+    );
   }
 
   handleProlongedHoldCheck = (event: PointerEvent) => {
@@ -287,7 +320,8 @@ export class MainGameScene extends Generic2DGameScene {
 
     // Check if boid or obstacle counts have changed
     const boidCountsChanged =
-      currentSettings.goodBoidCount !== this.lastSettingsSnapshot.goodBoidCount ||
+      currentSettings.goodBoidCount !==
+        this.lastSettingsSnapshot.goodBoidCount ||
       currentSettings.badBoidCount !== this.lastSettingsSnapshot.badBoidCount ||
       currentSettings.obstacleCount !== this.lastSettingsSnapshot.obstacleCount;
 
@@ -344,7 +378,7 @@ export class MainGameScene extends Generic2DGameScene {
       this.lastKnownWindowSize.y == null
     ) {
       console.warn(
-        "lastKnownWindowSize is not properly initialized. Skipping resize handling."
+        "lastKnownWindowSize is not properly initialized. Skipping resize handling.",
       );
       return;
     } else {
@@ -376,7 +410,7 @@ export class MainGameScene extends Generic2DGameScene {
           // user's pointer is (still needs to update scale though)
           boid.handleWindowResize(
             boid.physicsBody2D!.position.x,
-            boid.physicsBody2D!.position.y
+            boid.physicsBody2D!.position.y,
           );
         }
       }

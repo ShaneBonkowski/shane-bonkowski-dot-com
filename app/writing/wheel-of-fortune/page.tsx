@@ -16,7 +16,10 @@ const storyMetadata: WrittenContentMetadataProps = {
   contentImageHeight: 422,
 };
 
-export const metadata = createContentMetadata(storyMetadata, "/writing/wheel-of-fortune/");
+export const metadata = createContentMetadata(
+  storyMetadata,
+  "/writing/wheel-of-fortune/",
+);
 
 export default function Page() {
   return (

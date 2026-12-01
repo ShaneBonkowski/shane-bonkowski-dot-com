@@ -29,7 +29,7 @@ export class Ball extends GameObject {
     const speed = 0.5;
     this.physicsBody2D!.velocity = new Vec2(
       Math.cos(angle) * speed,
-      Math.sin(angle) * speed
+      Math.sin(angle) * speed,
     );
 
     // Create the graphic for the ball
@@ -37,7 +37,7 @@ export class Ball extends GameObject {
       spawnX,
       spawnY,
       200,
-      this.getRandomColor()
+      this.getRandomColor(),
     );
 
     // Enable input on the ball graphic
@@ -54,7 +54,7 @@ export class Ball extends GameObject {
     // Listen for screen edge collision events
     document.addEventListener(
       "screenEdgeCollision",
-      this.handleScreenEdgeCollision as EventListener
+      this.handleScreenEdgeCollision as EventListener,
     );
   }
 
@@ -65,7 +65,7 @@ export class Ball extends GameObject {
 
     document.removeEventListener(
       "screenEdgeCollision",
-      this.handleScreenEdgeCollision as EventListener
+      this.handleScreenEdgeCollision as EventListener,
     );
   }
 
@@ -99,7 +99,7 @@ export class Ball extends GameObject {
   handleWindowResize(newX: number, newY: number) {
     if (newX == null || newY == null) {
       console.warn(
-        "obj.handleWindowResize: newX or newY is null. Skipping resize handling."
+        "obj.handleWindowResize: newX or newY is null. Skipping resize handling.",
       );
       return;
     }
@@ -116,7 +116,7 @@ export class Ball extends GameObject {
     if (this.graphic) {
       this.rigidBody2D!.hitboxSize = new Vec2(
         this.graphic!.displayWidth,
-        this.graphic!.displayHeight
+        this.graphic!.displayHeight,
       );
     }
   }
@@ -141,7 +141,7 @@ export class Ball extends GameObject {
     this.rigidBody2D!.checkCollideScreenEdge(
       this.scene!.screenInfo.width,
       this.scene!.screenInfo.height,
-      5
+      5,
     );
   }
 

@@ -16,7 +16,10 @@ export function debounce<F extends Procedure>(func: F, wait: number) {
     pending = null;
     callback();
   };
-  const debounced = function (this: ThisParameterType<F>, ...args: Parameters<F>) {
+  const debounced = function (
+    this: ThisParameterType<F>,
+    ...args: Parameters<F>
+  ) {
     clearTimeout(timeout);
     pending = () => func.apply(this, args);
     timeout = setTimeout(flush, wait);

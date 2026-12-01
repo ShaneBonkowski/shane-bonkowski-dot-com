@@ -16,7 +16,10 @@ const imageMetadata: WrittenContentMetadataProps = {
   artContent: true,
 };
 
-export const metadata = createContentMetadata(imageMetadata, "/art/strange-love/");
+export const metadata = createContentMetadata(
+  imageMetadata,
+  "/art/strange-love/",
+);
 
 export default function Page() {
   return (

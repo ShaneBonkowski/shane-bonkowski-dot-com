@@ -49,6 +49,7 @@ export class MainGameScene extends Generic2DGameScene {
   public enemy: Character | null = null;
   private enemyExtraDamageMultiplier: number = 1;
   public gameRound: number = 0;
+  private isEndingGame: boolean = false;
   public playerGoesFirst: boolean = true;
   public random: SeededRandom = new SeededRandom(randomType.UNSEEDED_RANDOM);
   private unsubscribeGameData: (() => void) | null = null;
@@ -87,47 +88,47 @@ export class MainGameScene extends Generic2DGameScene {
     // Front decor
     this.load.image(
       "bkg-front-cactus-1",
-      "/webps/games/cowpoke-bkg-front-cactus-1.webp"
+      "/webps/games/cowpoke-bkg-front-cactus-1.webp",
     );
     this.load.image(
       "bkg-front-cactus-2",
-      "/webps/games/cowpoke-bkg-front-cactus-2.webp"
+      "/webps/games/cowpoke-bkg-front-cactus-2.webp",
     );
     this.load.image(
       "bkg-front-cactus-3",
-      "/webps/games/cowpoke-bkg-front-cactus-3.webp"
+      "/webps/games/cowpoke-bkg-front-cactus-3.webp",
     );
     this.load.image(
       "bkg-front-cactus-4",
-      "/webps/games/cowpoke-bkg-front-cactus-4.webp"
+      "/webps/games/cowpoke-bkg-front-cactus-4.webp",
     );
     this.load.image(
       "bkg-front-cactus-5",
-      "/webps/games/cowpoke-bkg-front-cactus-5.webp"
+      "/webps/games/cowpoke-bkg-front-cactus-5.webp",
     );
     this.load.image(
       "bkg-front-cactus-6",
-      "/webps/games/cowpoke-bkg-front-cactus-6.webp"
+      "/webps/games/cowpoke-bkg-front-cactus-6.webp",
     );
     this.load.image(
       "bkg-front-rock-1",
-      "/webps/games/cowpoke-bkg-front-rock-1.webp"
+      "/webps/games/cowpoke-bkg-front-rock-1.webp",
     );
     this.load.image(
       "bkg-front-rock-2",
-      "/webps/games/cowpoke-bkg-front-rock-2.webp"
+      "/webps/games/cowpoke-bkg-front-rock-2.webp",
     );
 
     // Guns
     this.load.image("shield-block", "/webps/games/cowpoke-shield.webp");
     this.load.image(
       "gun-handcannon",
-      "/webps/games/cowpoke-gun-handcannon.webp"
+      "/webps/games/cowpoke-gun-handcannon.webp",
     );
     this.load.image("gun-revolver", "/webps/games/cowpoke-gun-revolver.webp");
     this.load.image(
       "gun-crooked-revolver",
-      "/webps/games/cowpoke-gun-crooked-revolver.webp"
+      "/webps/games/cowpoke-gun-crooked-revolver.webp",
     );
 
     // Hats
@@ -142,23 +143,23 @@ export class MainGameScene extends Generic2DGameScene {
     // Heads
     this.load.image(
       "head-bandito-1",
-      "/webps/games/cowpoke-head-bandito-1.webp"
+      "/webps/games/cowpoke-head-bandito-1.webp",
     );
     this.load.image(
       "head-bandito-2",
-      "/webps/games/cowpoke-head-bandito-2.webp"
+      "/webps/games/cowpoke-head-bandito-2.webp",
     );
     this.load.image(
       "head-bandito-3",
-      "/webps/games/cowpoke-head-bandito-3.webp"
+      "/webps/games/cowpoke-head-bandito-3.webp",
     );
     this.load.image(
       "head-bandito-4",
-      "/webps/games/cowpoke-head-bandito-4.webp"
+      "/webps/games/cowpoke-head-bandito-4.webp",
     );
     this.load.image(
       "head-chill-guy",
-      "/webps/games/cowpoke-head-chill-guy.webp"
+      "/webps/games/cowpoke-head-chill-guy.webp",
     );
     this.load.image("head-dumb-guy", "/webps/games/cowpoke-head-dumb-guy.webp");
     this.load.image("head-evil-guy", "/webps/games/cowpoke-head-evil-guy.webp");
@@ -222,12 +223,12 @@ export class MainGameScene extends Generic2DGameScene {
     sendFeedMessage(
       "A new cowpoke is headin' west. Best of luck, partner",
       "Cowpoke Jack's Ghost",
-      "center"
+      "center",
     );
 
     this.initializeCharactersAndBackgroundDecorations(
       this.screenInfo.width,
-      this.screenInfo.height
+      this.screenInfo.height,
     );
 
     this.gameStarted = true;
@@ -237,7 +238,7 @@ export class MainGameScene extends Generic2DGameScene {
     document.dispatchEvent(
       new CustomEvent("startMovingSlider", {
         detail: { sliderId: "win-element" },
-      })
+      }),
     );
 
     dispatchGameStartedEvent("Cowpoke");
@@ -248,13 +249,16 @@ export class MainGameScene extends Generic2DGameScene {
    * has lost, or the player has chosen to end the game.
    */
   endGame() {
+    if (this.isEndingGame) return;
+    this.isEndingGame = true;
+
     // Lifetime stats
     const gameData = gameDataStore.getSnapshot();
 
     if (this.player) {
       // eslint-disable-next-line no-restricted-syntax
       gameDataStore.setLifetimeKills(
-        gameData.lifetimeKills + this.player.kills
+        gameData.lifetimeKills + this.player.kills,
       );
 
       if (this.player.level > gameData.lifetimeFurthestLevelInPlaythrough) {
@@ -276,6 +280,7 @@ export class MainGameScene extends Generic2DGameScene {
     // This allows user to maybe see the death anim etc.
     setTimeout(() => {
       // End game
+      this.isEndingGame = false;
       this.gameStarted = false;
       this.destroyGameObjects();
       document.dispatchEvent(new Event("clearFeed"));
@@ -288,30 +293,30 @@ export class MainGameScene extends Generic2DGameScene {
   openStartMenu() {
     // Dispatch an event to open the start menu
     document.dispatchEvent(
-      new CustomEvent("openStartEndMenu", { detail: { type: "start" } })
+      new CustomEvent("openStartEndMenu", { detail: { type: "start" } }),
     );
   }
 
   openEndMenu() {
     // Dispatch an event to open the end menu
     document.dispatchEvent(
-      new CustomEvent("openStartEndMenu", { detail: { type: "end" } })
+      new CustomEvent("openStartEndMenu", { detail: { type: "end" } }),
     );
   }
 
   initializeCharactersAndBackgroundDecorations(
     screenWidth: number,
-    screenHeight: number
+    screenHeight: number,
   ) {
     // Back bkg
     this.decorations.push(
-      new Decoration(this, 0, screenHeight, DECOR_TYPES.BACK, "bkg-back")
+      new Decoration(this, 0, screenHeight, DECOR_TYPES.BACK, "bkg-back"),
     );
 
     // Need 2 mid backgrounds. One on the pg and one offscreen shifted by screen width.
     // This is so there is a buffer to allow for parallax scrolling.
     this.decorations.push(
-      new Decoration(this, 0, screenHeight, DECOR_TYPES.MID, "bkg-mid-1")
+      new Decoration(this, 0, screenHeight, DECOR_TYPES.MID, "bkg-mid-1"),
     );
     this.decorations.push(
       new Decoration(
@@ -319,13 +324,13 @@ export class MainGameScene extends Generic2DGameScene {
         0 + screenWidth, // to the right of the first mid bkg
         screenHeight,
         DECOR_TYPES.MID,
-        "bkg-mid-2"
-      )
+        "bkg-mid-2",
+      ),
     );
 
     // Floor bkg
     this.decorations.push(
-      new Decoration(this, 0, screenHeight, DECOR_TYPES.FLOOR, "bkg-floor")
+      new Decoration(this, 0, screenHeight, DECOR_TYPES.FLOOR, "bkg-floor"),
     );
 
     // Add some front decorations at random x positions on the screen to start.
@@ -349,8 +354,8 @@ export class MainGameScene extends Generic2DGameScene {
           DECOR_TYPES.FRONT,
           // Start with a random cactus decoration. Other props will get added in as the
           // game progresses.
-          this.getRandomCactusSprite()
-        )
+          this.getRandomCactusSprite(),
+        ),
       );
     }
 
@@ -359,7 +364,7 @@ export class MainGameScene extends Generic2DGameScene {
       this,
       screenWidth,
       screenHeight,
-      CHARACTER_TYPES.PLAYER
+      CHARACTER_TYPES.PLAYER,
     );
 
     // Create the enemy character
@@ -367,7 +372,7 @@ export class MainGameScene extends Generic2DGameScene {
       this,
       screenWidth,
       screenHeight,
-      CHARACTER_TYPES.ENEMY
+      CHARACTER_TYPES.ENEMY,
     );
   }
 
@@ -479,11 +484,11 @@ export class MainGameScene extends Generic2DGameScene {
     document.addEventListener("selectCombat", this.draw);
     document.addEventListener(
       "movingSliderResult",
-      this.handleMovingSliderResult
+      this.handleMovingSliderResult,
     );
     document.addEventListener(
       "executeLastCombat",
-      this.handleExecuteLastCombat
+      this.handleExecuteLastCombat,
     );
     document.addEventListener("postCombat", this.handlePostCombat);
     document.addEventListener("manualEndGame", this.handleManualEndGame);
@@ -502,11 +507,11 @@ export class MainGameScene extends Generic2DGameScene {
     document.removeEventListener("selectCombat", this.draw);
     document.removeEventListener(
       "movingSliderResult",
-      this.handleMovingSliderResult
+      this.handleMovingSliderResult,
     );
     document.removeEventListener(
       "executeLastCombat",
-      this.handleExecuteLastCombat
+      this.handleExecuteLastCombat,
     );
     document.removeEventListener("postCombat", this.handlePostCombat);
     document.removeEventListener("manualEndGame", this.handleManualEndGame);
@@ -528,11 +533,11 @@ export class MainGameScene extends Generic2DGameScene {
       document.dispatchEvent(
         new CustomEvent("stopMovingSlider", {
           detail: { sliderId: "win-element" },
-        })
+        }),
       );
     } else {
       console.warn(
-        `Unknown type "${type}" in ready event. Expected "rock", "paper", or "scissors".`
+        `Unknown type "${type}" in ready event. Expected "rock", "paper", or "scissors".`,
       );
     }
   };
@@ -549,11 +554,11 @@ export class MainGameScene extends Generic2DGameScene {
       document.dispatchEvent(
         new CustomEvent("stopMovingSlider", {
           detail: { sliderId: "win-combat" },
-        })
+        }),
       );
     } else {
       console.warn(
-        `Unknown type "${type}" in draw event. Expected "attack", "defend", or "counter".`
+        `Unknown type "${type}" in draw event. Expected "attack", "defend", or "counter".`,
       );
     }
   };
@@ -621,7 +626,7 @@ export class MainGameScene extends Generic2DGameScene {
       document.dispatchEvent(
         new CustomEvent("startMovingSlider", {
           detail: { sliderId: "win-element" },
-        })
+        }),
       );
     }
   }
@@ -664,7 +669,7 @@ export class MainGameScene extends Generic2DGameScene {
       sendFeedMessage(favoredElementMsg, "Cowpoke Jack's Ghost", "center");
     } else {
       console.error(
-        "Favored element is not set. Please ensure game data is initialized correctly."
+        "Favored element is not set. Please ensure game data is initialized correctly.",
       );
     }
   }
@@ -684,9 +689,9 @@ export class MainGameScene extends Generic2DGameScene {
       enemyElementMatchupMultiplier = 1.5;
 
       elementMatchupMsg += `His ${this.displayEnemyElementMsg(
-        enemyElementMatchupMultiplier
+        enemyElementMatchupMultiplier,
       )} beats yer ${this.displayPlayerElementMsg(
-        playerElementMatchupMultiplier
+        playerElementMatchupMultiplier,
       )}`;
     } else if (
       // Player wins element
@@ -697,9 +702,9 @@ export class MainGameScene extends Generic2DGameScene {
       enemyElementMatchupMultiplier = 0.5;
 
       elementMatchupMsg += `Yer ${this.displayPlayerElementMsg(
-        playerElementMatchupMultiplier
+        playerElementMatchupMultiplier,
       )} beats his ${this.displayEnemyElementMsg(
-        enemyElementMatchupMultiplier
+        enemyElementMatchupMultiplier,
       )}`;
     } else {
       // Draw, both do normal damage
@@ -707,9 +712,9 @@ export class MainGameScene extends Generic2DGameScene {
       enemyElementMatchupMultiplier = 1;
 
       elementMatchupMsg += `It's a draw! His ${this.displayEnemyElementMsg(
-        enemyElementMatchupMultiplier
+        enemyElementMatchupMultiplier,
       )} against yer ${this.displayPlayerElementMsg(
-        playerElementMatchupMultiplier
+        playerElementMatchupMultiplier,
       )}`;
     }
 
@@ -764,7 +769,7 @@ export class MainGameScene extends Generic2DGameScene {
       sendFeedMessage(favoredCombatMsg, "Cowpoke Jack's Ghost", "center");
     } else {
       console.error(
-        "Favored combat is not set. Please ensure game data is initialized correctly."
+        "Favored combat is not set. Please ensure game data is initialized correctly.",
       );
     }
   }
@@ -782,9 +787,9 @@ export class MainGameScene extends Generic2DGameScene {
         enemyCombatMatchupMultiplier = 1;
 
         combatMatchupMsg += `It's a draw! His ${this.displayEnemyCombatMsg(
-          enemyCombatMatchupMultiplier
+          enemyCombatMatchupMultiplier,
         )} against yer ${this.displayPlayerCombatMsg(
-          playerCombatMatchupMultiplier
+          playerCombatMatchupMultiplier,
         )}`;
       } else if (this.enemy!.combatSelected === "defend") {
         // Attack a defender, do 0.5x each
@@ -792,9 +797,9 @@ export class MainGameScene extends Generic2DGameScene {
         enemyCombatMatchupMultiplier = 0.5;
 
         combatMatchupMsg += `His ${this.displayEnemyCombatMsg(
-          enemyCombatMatchupMultiplier
+          enemyCombatMatchupMultiplier,
         )} blocks yer ${this.displayPlayerCombatMsg(
-          playerCombatMatchupMultiplier
+          playerCombatMatchupMultiplier,
         )}`;
       } else if (this.enemy!.combatSelected === "counter") {
         // Attack a counter, 50/50 chance to do no damage.
@@ -809,9 +814,9 @@ export class MainGameScene extends Generic2DGameScene {
         enemyCombatMatchupMultiplier = 1.5;
 
         combatMatchupMsg += `He does a ${this.displayEnemyCombatMsg(
-          enemyCombatMatchupMultiplier
+          enemyCombatMatchupMultiplier,
         )} against yer ${this.displayPlayerCombatMsg(
-          playerCombatMatchupMultiplier
+          playerCombatMatchupMultiplier,
         )}${playerAttackMissMsg}`;
       }
     } else if (this.player!.combatSelected === "defend") {
@@ -821,9 +826,9 @@ export class MainGameScene extends Generic2DGameScene {
         enemyCombatMatchupMultiplier = 0.5;
 
         combatMatchupMsg += `Yer ${this.displayPlayerCombatMsg(
-          playerCombatMatchupMultiplier
+          playerCombatMatchupMultiplier,
         )} blocks his ${this.displayEnemyCombatMsg(
-          enemyCombatMatchupMultiplier
+          enemyCombatMatchupMultiplier,
         )}`;
       } else if (this.enemy!.combatSelected === "defend") {
         // Both defend, no damage dealt
@@ -831,9 +836,9 @@ export class MainGameScene extends Generic2DGameScene {
         enemyCombatMatchupMultiplier = 0;
 
         combatMatchupMsg += `It's a draw and yer both nullified! His ${this.displayEnemyCombatMsg(
-          enemyCombatMatchupMultiplier
+          enemyCombatMatchupMultiplier,
         )} against yer ${this.displayPlayerCombatMsg(
-          playerCombatMatchupMultiplier
+          playerCombatMatchupMultiplier,
         )}`;
       } else if (this.enemy!.combatSelected === "counter") {
         // Defend against a counter, do 1x dmg and enemy does 0x.
@@ -841,9 +846,9 @@ export class MainGameScene extends Generic2DGameScene {
         enemyCombatMatchupMultiplier = 0;
 
         combatMatchupMsg += `Yer ${this.displayPlayerCombatMsg(
-          playerCombatMatchupMultiplier
+          playerCombatMatchupMultiplier,
         )} nullifies his ${this.displayEnemyCombatMsg(
-          enemyCombatMatchupMultiplier
+          enemyCombatMatchupMultiplier,
         )}`;
       }
     } else if (this.player!.combatSelected === "counter") {
@@ -859,9 +864,9 @@ export class MainGameScene extends Generic2DGameScene {
         }
 
         combatMatchupMsg += `You ${this.displayPlayerCombatMsg(
-          playerCombatMatchupMultiplier
+          playerCombatMatchupMultiplier,
         )} against his ${this.displayEnemyCombatMsg(
-          enemyCombatMatchupMultiplier
+          enemyCombatMatchupMultiplier,
         )}${enemyAttackMissMsg}`;
       } else if (this.enemy!.combatSelected === "defend") {
         // Counter a defender, do 0x dmg and enemy does 1x shield bash.
@@ -869,9 +874,9 @@ export class MainGameScene extends Generic2DGameScene {
         enemyCombatMatchupMultiplier = 1;
 
         combatMatchupMsg += `His ${this.displayEnemyCombatMsg(
-          enemyCombatMatchupMultiplier
+          enemyCombatMatchupMultiplier,
         )} nullifies yer ${this.displayPlayerCombatMsg(
-          playerCombatMatchupMultiplier
+          playerCombatMatchupMultiplier,
         )}`;
       } else if (this.enemy!.combatSelected === "counter") {
         // Both counter, no extra damage
@@ -879,9 +884,9 @@ export class MainGameScene extends Generic2DGameScene {
         enemyCombatMatchupMultiplier = 1;
 
         combatMatchupMsg += `It's a draw! His ${this.displayEnemyCombatMsg(
-          enemyCombatMatchupMultiplier
+          enemyCombatMatchupMultiplier,
         )} against yer ${this.displayPlayerCombatMsg(
-          playerCombatMatchupMultiplier
+          playerCombatMatchupMultiplier,
         )}`;
       }
     }
@@ -939,7 +944,7 @@ export class MainGameScene extends Generic2DGameScene {
     document.dispatchEvent(
       new CustomEvent("startMovingSlider", {
         detail: { sliderId: "win-element" },
-      })
+      }),
     );
   }
 
@@ -966,7 +971,7 @@ export class MainGameScene extends Generic2DGameScene {
 
       const extraWinElementChance = MoreMath.roundToDigits(
         (winElementChance - baseWinElementChance) * 100,
-        1
+        1,
       );
       const extraWinElementStr =
         " " +
@@ -978,7 +983,7 @@ export class MainGameScene extends Generic2DGameScene {
         this.player!.elementSelected!,
         winElementChance,
         ["rock", "paper", "scissors"],
-        ELEMENT_BEATEN_BY_MAP
+        ELEMENT_BEATEN_BY_MAP,
       ) as "rock" | "paper" | "scissors";
 
       // Handle favored element multiplier
@@ -988,7 +993,7 @@ export class MainGameScene extends Generic2DGameScene {
       this.sendElementMessage(
         this.player,
         this.player!.elementSelected!,
-        extraWinElementStr
+        extraWinElementStr,
       );
       this.sendElementMessage(this.enemy, this.enemy!.elementSelected);
 
@@ -999,7 +1004,7 @@ export class MainGameScene extends Generic2DGameScene {
       document.dispatchEvent(
         new CustomEvent("startMovingSlider", {
           detail: { sliderId: "win-combat" },
-        })
+        }),
       );
     } else if (sliderId === "win-combat") {
       // % chance enemy picks optimal combat action, lower if player got close to the target
@@ -1020,7 +1025,7 @@ export class MainGameScene extends Generic2DGameScene {
 
       const extraWinCombatChance = MoreMath.roundToDigits(
         (winCombatChance - baseWinCombatChance) * 100,
-        1
+        1,
       );
       const extraWinCombatStr =
         " " +
@@ -1032,7 +1037,7 @@ export class MainGameScene extends Generic2DGameScene {
         this.player!.combatSelected!,
         winCombatChance,
         ["attack", "defend", "counter"],
-        COMBAT_BEATEN_BY_MAP
+        COMBAT_BEATEN_BY_MAP,
       ) as "attack" | "defend" | "counter";
 
       // Handle favored combat multiplier
@@ -1049,7 +1054,7 @@ export class MainGameScene extends Generic2DGameScene {
         this.sendCombatMessage(
           this.player,
           this.player!.combatSelected!,
-          extraWinCombatStr
+          extraWinCombatStr,
         );
         this.playerGoesFirst = false;
       } else {
@@ -1057,7 +1062,7 @@ export class MainGameScene extends Generic2DGameScene {
         this.sendCombatMessage(
           this.player,
           this.player!.combatSelected!,
-          extraWinCombatStr
+          extraWinCombatStr,
         );
         this.sendCombatMessage(this.enemy, this.enemy!.combatSelected!);
         this.playerGoesFirst = true;
@@ -1079,7 +1084,7 @@ export class MainGameScene extends Generic2DGameScene {
       this.fire();
     } else {
       console.warn(
-        `Unknown sliderId "${sliderId}" in handleMovingSliderResult. Expected "win-element" or "win-combat".`
+        `Unknown sliderId "${sliderId}" in handleMovingSliderResult. Expected "win-element" or "win-combat".`,
       );
     }
   };
@@ -1088,7 +1093,7 @@ export class MainGameScene extends Generic2DGameScene {
     sendFeedMessage(
       `Look who's takin' the easy way out`,
       "Cowpoke Jack's Ghost",
-      "center"
+      "center",
     );
 
     // Kill player if they press end game
@@ -1112,11 +1117,11 @@ export class MainGameScene extends Generic2DGameScene {
     playerChoice: string,
     playerWinChance: number,
     choices: string[],
-    beatenByMap: Record<string, string>
+    beatenByMap: Record<string, string>,
   ) {
     // Find the choice that is beaten by the player's choice (i.e., player wins)
     const beatenChoice = Object.keys(beatenByMap).find(
-      (key) => beatenByMap[key] === playerChoice
+      (key) => beatenByMap[key] === playerChoice,
     );
 
     if (this.random.getRandomFloat(0, 1) < playerWinChance && beatenChoice) {
@@ -1125,7 +1130,7 @@ export class MainGameScene extends Generic2DGameScene {
     } else {
       // Enemy picks randomly from the other options
       const choicesToPickFrom = choices.filter(
-        (choice) => choice !== beatenChoice
+        (choice) => choice !== beatenChoice,
       );
       return choicesToPickFrom[
         this.random.getRandomInt(0, choicesToPickFrom.length)
@@ -1136,33 +1141,33 @@ export class MainGameScene extends Generic2DGameScene {
   sendElementMessage(
     character: Character | null,
     type: string,
-    extraStr: string = ""
+    extraStr: string = "",
   ) {
     switch (type) {
       case "rock":
         sendFeedMessage(
           "Feel this, partner <b>(rock" + extraStr + ")</b>",
           character!.name,
-          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
         );
         break;
       case "paper":
         sendFeedMessage(
           "Here's my wanted poster <b>(paper" + extraStr + ")</b>",
           character!.name,
-          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
         );
         break;
       case "scissors":
         sendFeedMessage(
           "Snip-snip, varmint <b>(scissors" + extraStr + ")</b>",
           character!.name,
-          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
         );
         break;
       default:
         console.warn(
-          `Unknown type "${type}" in sendElementMessage. Expected "rock", "paper", or "scissors".`
+          `Unknown type "${type}" in sendElementMessage. Expected "rock", "paper", or "scissors".`,
         );
         break;
     }
@@ -1171,33 +1176,33 @@ export class MainGameScene extends Generic2DGameScene {
   sendCombatMessage(
     character: Character | null,
     type: string,
-    extraStr: string = ""
+    extraStr: string = "",
   ) {
     switch (type) {
       case "attack":
         sendFeedMessage(
           "Draw, partner! <b>(attack" + extraStr + ")</b>",
           character!.name,
-          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
         );
         break;
       case "defend":
         sendFeedMessage(
           "Take'n cover, yellabelly! <b>(defend" + extraStr + ")</b>",
           character!.name,
-          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
         );
         break;
       case "counter":
         sendFeedMessage(
           "Yeehaw, not so fast <b>(counter" + extraStr + ")</b>",
           character!.name,
-          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+          character!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
         );
         break;
       default:
         console.warn(
-          `Unknown type "${type}" in sendCombatMessage. Expected "attack", "defend", or "counter".`
+          `Unknown type "${type}" in sendCombatMessage. Expected "attack", "defend", or "counter".`,
         );
         break;
     }
@@ -1214,7 +1219,7 @@ export class MainGameScene extends Generic2DGameScene {
       this.lastKnownWindowSize.y == null
     ) {
       console.warn(
-        "lastKnownWindowSize is not properly initialized. Skipping resize handling."
+        "lastKnownWindowSize is not properly initialized. Skipping resize handling.",
       );
       return;
     } else {

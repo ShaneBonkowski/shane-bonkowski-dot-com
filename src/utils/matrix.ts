@@ -154,7 +154,7 @@ export class Matrix {
         newMatrix[i][j] = moduloArith.modSubtract(
           this.mat[i][j],
           b.mat[i][j],
-          modulus
+          modulus,
         );
       }
     }
@@ -294,7 +294,7 @@ export class Matrix {
           sum = moduloArith.modAdd(
             sum,
             moduloArith.modMultiply(aRow[x], bCol[x], modulus),
-            modulus
+            modulus,
           );
         }
         newMatrix[i][j] = sum;
@@ -346,7 +346,7 @@ export class Matrix {
       for (let j = 0; j < this.cols; j++) {
         minorMatrix[i][j] = moduloArith.mod(
           this.minor(i, j).determinant(),
-          modulus
+          modulus,
         );
       }
     }
@@ -358,7 +358,7 @@ export class Matrix {
         // Corrected order of operations: modPow(-1, i + j) should be wrapped in mod()
         cofactorMatrix[i][j] = moduloArith.mod(
           moduloArith.modPow(-1, i + j, modulus) * minorMatrix[i][j],
-          modulus
+          modulus,
         );
       }
     }
@@ -379,7 +379,7 @@ export class Matrix {
     const detInverse = moduloArith.modInverse(det, modulus);
     if (Number.isNaN(detInverse)) {
       console.error(
-        "Modular inverse does not exist for the determinant modulo " + modulus
+        "Modular inverse does not exist for the determinant modulo " + modulus,
       );
       return null;
     }
@@ -392,7 +392,7 @@ export class Matrix {
       for (let j = 0; j < inverseMatrix.cols; j++) {
         inverseMatrix.mat[i][j] = moduloArith.mod(
           inverseMatrix.mat[i][j],
-          modulus
+          modulus,
         );
       }
     }

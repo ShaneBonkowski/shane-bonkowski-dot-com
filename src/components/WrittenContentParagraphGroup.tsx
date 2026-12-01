@@ -20,7 +20,7 @@ const WrittenContentParagraphGroup = ({
           {
             isFirst: idx === 0,
             isLast: idx === childArray.length - 1,
-          }
+          },
         );
       })}
     </>

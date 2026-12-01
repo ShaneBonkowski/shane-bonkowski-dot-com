@@ -16,7 +16,10 @@ const storyMetadata: WrittenContentMetadataProps = {
   contentImageHeight: 422,
 };
 
-export const metadata = createContentMetadata(storyMetadata, "/writing/my-final-thought/");
+export const metadata = createContentMetadata(
+  storyMetadata,
+  "/writing/my-final-thought/",
+);
 
 export default function Page() {
   return (

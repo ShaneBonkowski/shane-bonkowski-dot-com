@@ -8,12 +8,21 @@ export function usePointerHover() {
   return useContext(PointerHoverContext);
 }
 
-export default function PointerInputProvider({ children }: { children: React.ReactNode }) {
+export default function PointerInputProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   const [isHoverable, setIsHoverable] = useState(false);
 
   useEffect(() => {
     const handlePointer = (event: PointerEvent) => {
-      if (event.pointerType !== "touch" && event.pointerType !== "mouse" && event.pointerType !== "pen") return;
+      if (
+        event.pointerType !== "touch" &&
+        event.pointerType !== "mouse" &&
+        event.pointerType !== "pen"
+      )
+        return;
       const canHover = event.pointerType !== "touch";
       const root = document.documentElement;
       if (root.hasAttribute("data-touch-input") === !canHover) return;

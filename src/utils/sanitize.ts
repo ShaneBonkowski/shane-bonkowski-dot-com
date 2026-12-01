@@ -13,7 +13,7 @@ interface SanitizeOptions {
  */
 export const sanitizeHtml = (
   html: string,
-  options?: SanitizeOptions
+  options?: SanitizeOptions,
 ): string => {
   // During SSR/static generation, return original HTML
   if (typeof window === "undefined") {

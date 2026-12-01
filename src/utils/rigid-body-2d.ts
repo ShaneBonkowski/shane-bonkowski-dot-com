@@ -51,7 +51,7 @@ export class RigidBody2D {
             thisId: this.gameObject!.id,
             otherId: otherBody.gameObject!.id,
           },
-        })
+        }),
       );
     }
   }
@@ -63,7 +63,7 @@ export class RigidBody2D {
   checkCollideScreenEdge(
     screenWidth: number,
     screenHeight: number,
-    edgeMargin: number = 1
+    edgeMargin: number = 1,
   ) {
     if (this.gameObject!.disabled) {
       return;
@@ -102,7 +102,7 @@ export class RigidBody2D {
             gameObjectId: this.gameObject!.id,
             direction: collisionDirection,
           },
-        })
+        }),
       );
     }
   }

@@ -138,7 +138,9 @@ const ContentBox: React.FC<ContentBoxProps> = ({
             className={`w-full h-full object-cover transform transition-transform duration-0 ${
               isHoverable && isHovered ? "scale-105" : "scale-100"
             } cursor-pointer`}
-            onPointerEnter={(event) => setIsHovered(event.pointerType !== "touch")}
+            onPointerEnter={(event) =>
+              setIsHovered(event.pointerType !== "touch")
+            }
             onPointerMove={(event) => {
               if (event.pointerType !== "touch") setIsHovered(true);
             }}
@@ -170,7 +172,9 @@ const ContentBox: React.FC<ContentBoxProps> = ({
             target={openInNewTab ? "_blank" : "_self"}
             rel="noopener noreferrer"
             className="link"
-            onPointerEnter={(event) => setIsHovered(event.pointerType !== "touch")}
+            onPointerEnter={(event) =>
+              setIsHovered(event.pointerType !== "touch")
+            }
             onPointerMove={(event) => {
               if (event.pointerType !== "touch") setIsHovered(true);
             }}

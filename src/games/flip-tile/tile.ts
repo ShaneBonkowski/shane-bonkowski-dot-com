@@ -26,7 +26,7 @@ export class Tile extends GameObject {
     tileSpaceX: number,
     tileSpaceY: number,
     gridSize: number,
-    tileState: number
+    tileState: number,
   ) {
     // Set some properties on the parent GameObject class
     super(
@@ -36,7 +36,7 @@ export class Tile extends GameObject {
       // physicsBody2D
       true,
       // rigidBody2D
-      false
+      false,
     );
 
     // Return early during SSR/static generation (need to call super first)
@@ -71,7 +71,7 @@ export class Tile extends GameObject {
     this.graphic = this.scene!.add.sprite(
       0,
       0,
-      "Tile Red"
+      "Tile Red",
     ) as Phaser.GameObjects.Sprite;
     this.graphic!.setInteractive(); // make it so this graphic can be clicked on etc.
     this.updateTileColor();
@@ -98,7 +98,7 @@ export class Tile extends GameObject {
       this.physicsBody2D!.position.x + this.graphic!.displayWidth / 2,
       this.physicsBody2D!.position.y - this.graphic!.displayHeight / 2,
       "1",
-      { fontFamily: "Arial", fontSize: 40, color: textColor } // init text size here, but in reality it is updated in updateTextSize()
+      { fontFamily: "Arial", fontSize: 40, color: textColor }, // init text size here, but in reality it is updated in updateTextSize()
     );
     this.text!.setOrigin(-0.2, 0.7); // Origin on the top right corner of the text
     this.text!.setDepth(10); // Ensure the text appears on top of the graphic
@@ -132,7 +132,7 @@ export class Tile extends GameObject {
     // Set pos wrt to calculated tile size (200px sprite * scale)
     this.text!.setPosition(
       this.physicsBody2D!.position.x + (200 * this.scale.x) / 2,
-      this.physicsBody2D!.position.y - (200 * this.scale.y) / 2
+      this.physicsBody2D!.position.y - (200 * this.scale.y) / 2,
     );
   }
 
@@ -218,7 +218,7 @@ export class Tile extends GameObject {
       yoyo: true, // Return to original scale and rotation after the animation
       onUpdate: (
         tween: Phaser.Tweens.Tween,
-        target: Phaser.GameObjects.Sprite
+        target: Phaser.GameObjects.Sprite,
       ) => {
         // Ensures that the scale variable reflects the scale as it changes with the tween
         this.scale.x = target.scaleX;

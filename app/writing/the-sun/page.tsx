@@ -16,7 +16,10 @@ const storyMetadata: WrittenContentMetadataProps = {
   contentImageHeight: 422,
 };
 
-export const metadata = createContentMetadata(storyMetadata, "/writing/the-sun/");
+export const metadata = createContentMetadata(
+  storyMetadata,
+  "/writing/the-sun/",
+);
 
 export default function Page() {
   return (

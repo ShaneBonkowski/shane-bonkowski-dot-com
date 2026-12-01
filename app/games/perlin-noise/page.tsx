@@ -9,7 +9,10 @@ const gameMetadata: GameMetadataProps = {
   imageAlt: "Perlin Noise",
 };
 
-export const metadata = createContentMetadata(gameMetadata, "/games/perlin-noise/");
+export const metadata = createContentMetadata(
+  gameMetadata,
+  "/games/perlin-noise/",
+);
 
 const Page = () => {
   return <GameComponent />;

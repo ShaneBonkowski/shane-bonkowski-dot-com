@@ -25,7 +25,7 @@ const GameComponent: React.FC = () => {
 
     // FIXME: UPDATE IMPORT PATH FOR THE GAME-SPECIFIC SCENE
     return startPhaserGame(
-      () => import("@/src/games/game-template/scenes/main-game-scene")
+      () => import("@/src/games/game-template/scenes/main-game-scene"),
     );
   }, []);
 

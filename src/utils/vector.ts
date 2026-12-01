@@ -114,7 +114,7 @@ export class Vec3 {
    */
   static magnitude(vector: Vec3): number {
     return Math.sqrt(
-      vector.x * vector.x + vector.y * vector.y + vector.z * vector.z
+      vector.x * vector.x + vector.y * vector.y + vector.z * vector.z,
     );
   }
 
@@ -129,7 +129,7 @@ export class Vec3 {
       return new Vec3(
         vector.x / magnitude,
         vector.y / magnitude,
-        vector.z / magnitude
+        vector.z / magnitude,
       );
     } else {
       return new Vec3(0, 0, 0);
@@ -146,7 +146,7 @@ export class Vec3 {
     return new Vec3(
       vector1.x + vector2.x,
       vector1.y + vector2.y,
-      vector1.z + vector2.z
+      vector1.z + vector2.z,
     );
   }
 
@@ -160,7 +160,7 @@ export class Vec3 {
     return new Vec3(
       vector1.x - vector2.x,
       vector1.y - vector2.y,
-      vector1.z - vector2.z
+      vector1.z - vector2.z,
     );
   }
 
@@ -186,7 +186,7 @@ export class Vec3 {
     return new Vec3(
       vector1.y * vector2.z - vector1.z * vector2.y,
       vector1.z * vector2.x - vector1.x * vector2.z,
-      vector1.x * vector2.y - vector1.y * vector2.x
+      vector1.x * vector2.y - vector1.y * vector2.x,
     );
   }
 
