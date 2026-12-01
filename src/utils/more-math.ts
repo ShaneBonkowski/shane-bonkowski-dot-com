@@ -22,7 +22,7 @@ export class MoreMath {
   static getLerpInterpolatedValue(
     delta: number,
     duration: number,
-    accuracy: number = 0.01
+    accuracy: number = 0.01,
   ): number {
     // Clamp delta/duration to [0, 1] for safety
     const t = Math.max(0, Math.min(delta / duration, 1));
@@ -43,7 +43,7 @@ export class MoreMath {
     start: number,
     end: number,
     t: number,
-    threshold: number
+    threshold: number,
   ): number {
     const difference = Math.abs(end - start);
 

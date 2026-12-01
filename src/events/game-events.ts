@@ -15,7 +15,7 @@
  */
 export const dispatchMenuEvent = (
   menuName: string,
-  action: "open" | "close"
+  action: "open" | "close",
 ) => {
   // One of "uiMenuOpen" or "uiMenuClose"
   const eventName = `uiMenu${action.charAt(0).toUpperCase() + action.slice(1)}`;
@@ -24,7 +24,7 @@ export const dispatchMenuEvent = (
       detail: {
         message: `${menuName} Menu ${action === "open" ? "Opened" : "Closed"}`,
       },
-    })
+    }),
   );
 };
 
@@ -44,7 +44,7 @@ export const dispatchGameStartedEvent = (gameName: string) => {
       detail: {
         message: `${gameName} Game Started`,
       },
-    })
+    }),
   );
 };
 
@@ -62,6 +62,6 @@ export const dispatchCloseLoadingScreenEvent = (gameName: string) => {
       detail: {
         message: `${gameName} Hide Loading Screen`,
       },
-    })
+    }),
   );
 };

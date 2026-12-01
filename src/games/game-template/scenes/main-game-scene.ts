@@ -136,7 +136,7 @@ export class MainGameScene extends Generic2DGameScene {
       this.lastKnownWindowSize.y == null
     ) {
       console.warn(
-        "lastKnownWindowSize is not properly initialized. Skipping resize handling."
+        "lastKnownWindowSize is not properly initialized. Skipping resize handling.",
       );
       return;
     } else {

@@ -14,7 +14,10 @@ const comicMetadata: ComicMetadataProps = {
   firstComicShown: "FIRST_IF_NOT_SEEN_THEN_LAST",
 };
 
-export const metadata = createContentMetadata(comicMetadata, "/comics/southward-falls/");
+export const metadata = createContentMetadata(
+  comicMetadata,
+  "/comics/southward-falls/",
+);
 
 export default async function Page() {
   return (

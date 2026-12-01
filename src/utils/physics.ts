@@ -23,7 +23,7 @@ export class Physics {
   static checkCircleCollision(
     distanceSquared: number,
     colliderOneRadius: number,
-    colliderTwoRadius: number
+    colliderTwoRadius: number,
   ): boolean {
     if (distanceSquared < (colliderOneRadius + colliderTwoRadius) ** 2) {
       return true;

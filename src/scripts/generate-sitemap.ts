@@ -6,7 +6,7 @@ const projectDirectory = process.cwd();
 const manifestPath = path.join(
   projectDirectory,
   ".next",
-  "prerender-manifest.json"
+  "prerender-manifest.json",
 );
 const outputDirectory = path.join(projectDirectory, "out");
 
@@ -27,24 +27,22 @@ const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8")) as {
   >;
 };
 const routes = Object.keys(manifest.routes ?? {})
-  .filter(
-    (route) => {
-      const contentType = manifest.routes?.[route]?.initialHeaders?.[
-        "content-type"
-      ];
+  .filter((route) => {
+    const contentType =
+      manifest.routes?.[route]?.initialHeaders?.["content-type"];
 
-      return (
-        route.startsWith("/") &&
-        route !== "/404" &&
-        route !== "/_not-found" &&
-        !route.includes("[") &&
-        !route.includes("]") &&
-        (!contentType || contentType.startsWith("text/html"))
-      );
-    }
-  )
+    return (
+      route.startsWith("/") &&
+      route !== "/404" &&
+      route !== "/_not-found" &&
+      !route.includes("[") &&
+      !route.includes("]") &&
+      (!contentType || contentType.startsWith("text/html"))
+    );
+  })
   .map((route) => {
-    const pathname = route === "/" ? "/" : `/${route.replace(/^\/+|\/+$/g, "")}/`;
+    const pathname =
+      route === "/" ? "/" : `/${route.replace(/^\/+|\/+$/g, "")}/`;
     return new URL(pathname, siteUrl).href;
   });
 const uniqueRoutes = [...new Set(routes)].sort();

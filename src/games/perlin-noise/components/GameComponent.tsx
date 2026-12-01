@@ -23,7 +23,7 @@ const GameComponent: React.FC = () => {
     document.body.classList.add("perlin-noise-game-background");
 
     return startPhaserGame(
-      () => import("@/src/games/perlin-noise/scenes/main-game-scene")
+      () => import("@/src/games/perlin-noise/scenes/main-game-scene"),
     );
   }, []);
 

@@ -150,8 +150,12 @@ const GenerationPresetSettings: React.FC = () => {
   return (
     <div
       className="flex flex-col items-center gap-4 mb-4 max-w-xl"
-      onFocusCapture={(event) => stopModeOnPresetInteraction(event, randomGenMode, setRandomGenMode)}
-      onPointerDownCapture={(event) => stopModeOnPresetInteraction(event, randomGenMode, setRandomGenMode)}
+      onFocusCapture={(event) =>
+        stopModeOnPresetInteraction(event, randomGenMode, setRandomGenMode)
+      }
+      onPointerDownCapture={(event) =>
+        stopModeOnPresetInteraction(event, randomGenMode, setRandomGenMode)
+      }
     >
       {/* Title and Description */}
       <div id="perlin-noise-generation-preset-header">
@@ -282,8 +286,12 @@ const ColorPresetSettings: React.FC = () => {
   return (
     <div
       className="flex flex-col items-center gap-4 mb-4 max-w-xl"
-      onFocusCapture={(event) => stopModeOnPresetInteraction(event, discoMode, setDiscoMode)}
-      onPointerDownCapture={(event) => stopModeOnPresetInteraction(event, discoMode, setDiscoMode)}
+      onFocusCapture={(event) =>
+        stopModeOnPresetInteraction(event, discoMode, setDiscoMode)
+      }
+      onPointerDownCapture={(event) =>
+        stopModeOnPresetInteraction(event, discoMode, setDiscoMode)
+      }
     >
       {/* Title and Description */}
       <div id="perlin-noise-color-preset-header">

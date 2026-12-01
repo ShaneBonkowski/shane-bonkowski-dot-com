@@ -7,7 +7,7 @@ export const UseSettings = () => {
   const settings = useSyncExternalStore(
     settingsStore.subscribe.bind(settingsStore),
     settingsStore.getSnapshot.bind(settingsStore),
-    settingsStore.getSnapshot.bind(settingsStore)
+    settingsStore.getSnapshot.bind(settingsStore),
   );
 
   return {
@@ -19,8 +19,7 @@ export const UseSettings = () => {
     setSpeed: settingsStore.setSpeed.bind(settingsStore),
     setFlockSearchRadius:
       settingsStore.setFlockSearchRadius.bind(settingsStore),
-    setLeaderStrength:
-      settingsStore.setLeaderStrength.bind(settingsStore),
+    setLeaderStrength: settingsStore.setLeaderStrength.bind(settingsStore),
     setCollisionsEnabled:
       settingsStore.setCollisionsEnabled.bind(settingsStore),
     setShowHitboxes: settingsStore.setShowHitboxes.bind(settingsStore),

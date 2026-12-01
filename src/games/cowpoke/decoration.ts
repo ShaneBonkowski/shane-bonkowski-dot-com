@@ -16,7 +16,7 @@ export class Decoration extends GameObject {
     spawnX: number,
     screenHeight: number,
     type: number,
-    spriteName: string
+    spriteName: string,
   ) {
     // Initialize GameObject with physics, and rigid body
     super("Decoration", new Vec2(0, 0), true, true);
@@ -75,7 +75,7 @@ export class Decoration extends GameObject {
   handleWindowResize(newX: number, newY: number) {
     if (newX == null || newY == null) {
       console.warn(
-        "obj.handleWindowResize: newX or newY is null. Skipping resize handling."
+        "obj.handleWindowResize: newX or newY is null. Skipping resize handling.",
       );
       return;
     }
@@ -107,7 +107,7 @@ export class Decoration extends GameObject {
     } else if (this.type === DECOR_TYPES.FRONT) {
       newScale = new Vec2(
         scaleX * 0.6, // scale to be a little smaller
-        scaleY * 0.6
+        scaleY * 0.6,
       );
     }
 
@@ -128,7 +128,7 @@ export class Decoration extends GameObject {
         case DECOR_TYPES.MID:
           this.physicsBody2D!.position.x -= (midSpeed * delta) / 1000; // Convert delta to seconds
           this.physicsBody2D!.position.x = Math.floor(
-            this.physicsBody2D!.position.x
+            this.physicsBody2D!.position.x,
           );
           break;
         case DECOR_TYPES.FLOOR:
@@ -136,12 +136,12 @@ export class Decoration extends GameObject {
         case DECOR_TYPES.FRONT:
           this.physicsBody2D!.position.x -= (frontSpeed * delta) / 1000; // Convert delta to seconds
           this.physicsBody2D!.position.x = Math.floor(
-            this.physicsBody2D!.position.x
+            this.physicsBody2D!.position.x,
           );
           break;
         default:
           console.warn(
-            `Decoration: Unknown decor type ${this.type}. No movement applied.`
+            `Decoration: Unknown decor type ${this.type}. No movement applied.`,
           );
       }
     }
@@ -159,7 +159,7 @@ export class Decoration extends GameObject {
         if (this.physicsBody2D!.position.x <= -this.graphic!.displayWidth) {
           // Find all other mids except this one
           const otherMids = this.scene!.decorations.filter(
-            (d) => d !== this && d.type === DECOR_TYPES.MID
+            (d) => d !== this && d.type === DECOR_TYPES.MID,
           );
           if (otherMids.length > 0) {
             // Find the furthest right mid
@@ -169,17 +169,17 @@ export class Decoration extends GameObject {
               rightmost.physicsBody2D!.position.x +
                 rightmost.graphic!.displayWidth
                 ? current
-                : rightmost
+                : rightmost,
             );
 
             // Place this mid directly to the right of the furthest right mid
             this.physicsBody2D!.position.x = Math.floor(
               furthestRightMid.physicsBody2D!.position.x +
-                furthestRightMid.graphic!.displayWidth
+                furthestRightMid.graphic!.displayWidth,
             );
           } else {
             console.error(
-              "Decoration: No other mid decorations found to reset position."
+              "Decoration: No other mid decorations found to reset position.",
             );
             // If no other mids, just reset to the right side of the screen
             this.physicsBody2D!.position.x = this.scene!.screenInfo.width;
@@ -195,7 +195,7 @@ export class Decoration extends GameObject {
         if (this.physicsBody2D!.position.x <= -this.graphic!.displayWidth) {
           // Find all other front decors except this one
           const otherFronts = this.scene!.decorations.filter(
-            (d) => d !== this && d.type === DECOR_TYPES.FRONT
+            (d) => d !== this && d.type === DECOR_TYPES.FRONT,
           );
 
           if (otherFronts.length > 0) {
@@ -207,7 +207,7 @@ export class Decoration extends GameObject {
                 rightmost.physicsBody2D!.position.x +
                   rightmost.graphic!.displayWidth
                   ? current
-                  : rightmost
+                  : rightmost,
             );
             // Place this decor to the right of the furthest right decor (or
             // the screen width, whichever is larger), plus random offset. Checking
@@ -216,18 +216,18 @@ export class Decoration extends GameObject {
             const offset = Math.floor(
               this.scene!.random.getRandomInt(
                 50 * (this.scene!.screenInfo.width / REFERENCE_BKG_SIZE.x),
-                300 * (this.scene!.screenInfo.width / REFERENCE_BKG_SIZE.x)
-              )
+                300 * (this.scene!.screenInfo.width / REFERENCE_BKG_SIZE.x),
+              ),
             );
             this.physicsBody2D!.position.x =
               Math.max(
                 this.scene!.screenInfo.width,
                 furthestRightFront.physicsBody2D!.position.x +
-                  furthestRightFront.graphic!.displayWidth
+                  furthestRightFront.graphic!.displayWidth,
               ) + offset;
           } else {
             console.error(
-              "Decoration: No other front decorations found to reset position."
+              "Decoration: No other front decorations found to reset position.",
             );
 
             // If no other fronts, just reset to the right side of the screen
@@ -238,12 +238,12 @@ export class Decoration extends GameObject {
           const randomSpriteName = this.getRandomSprite(
             "bkg-front-",
             this.scene!.textures.getTextureKeys(),
-            this.scene!.random
+            this.scene!.random,
           );
 
           if (randomSpriteName != null) {
             (this.graphic as Phaser.GameObjects.Sprite).setTexture(
-              randomSpriteName
+              randomSpriteName,
             );
           }
         }

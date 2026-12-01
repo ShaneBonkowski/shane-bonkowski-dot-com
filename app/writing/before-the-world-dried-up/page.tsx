@@ -16,7 +16,10 @@ const storyMetadata: WrittenContentMetadataProps = {
   contentImageHeight: 422,
 };
 
-export const metadata = createContentMetadata(storyMetadata, "/writing/before-the-world-dried-up/");
+export const metadata = createContentMetadata(
+  storyMetadata,
+  "/writing/before-the-world-dried-up/",
+);
 
 export default function Page() {
   return (

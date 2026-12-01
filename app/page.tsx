@@ -12,7 +12,7 @@ const ITEMS_PER_PAGE = 12; // divisible by 2 and 3, so full pg looks nice w/ all
 // Sort content boxes from NEWEST to OLDEST, so that there is not a flicker when
 // loading the boxes in then sorting them
 const sortedContentBoxData = [...contentBoxData].sort(
-  (a, b) => new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime()
+  (a, b) => new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime(),
 );
 
 export default function Home() {
@@ -34,7 +34,7 @@ export default function Home() {
       // Try to reset to first page when search changes
       tryToChangePage(1);
     },
-    []
+    [],
   );
 
   const tryToChangePage = (page: number) => {

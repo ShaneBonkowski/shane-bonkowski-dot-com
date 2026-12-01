@@ -118,7 +118,7 @@ export const cgolTileShapes = {
 export function instantiateTiles(
   scene: MainGameScene,
   w: number,
-  h: number
+  h: number,
 ): Tile[][] {
   let tiles: Tile[][] = [];
 
@@ -180,7 +180,7 @@ export class gameOfLifeShape {
   }
 
   iterateOverTileSpace(
-    callback: (arg0: gameOfLifeShape, arg1: number, arg2: number) => void
+    callback: (arg0: gameOfLifeShape, arg1: number, arg2: number) => void,
   ) {
     // Generalize how to iterate over the tilespace, to enforce that it
     // is always traversed top left to bottom right
@@ -221,7 +221,7 @@ export class tilespaceSet {
   add(tile: Tile) {
     const coords = this.serializeCoords(
       tile.gridSpaceLoc.x,
-      tile.gridSpaceLoc.y
+      tile.gridSpaceLoc.y,
     );
     this.tilespace.add(coords);
   }
@@ -229,7 +229,7 @@ export class tilespaceSet {
   delete(tile: Tile) {
     const coords = this.serializeCoords(
       tile.gridSpaceLoc.x,
-      tile.gridSpaceLoc.y
+      tile.gridSpaceLoc.y,
     );
     this.tilespace.delete(coords);
   }

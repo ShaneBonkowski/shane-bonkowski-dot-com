@@ -9,7 +9,10 @@ const gameMetadata: GameMetadataProps = {
   imageAlt: "Better Boids",
 };
 
-export const metadata = createContentMetadata(gameMetadata, "/games/better-boids/");
+export const metadata = createContentMetadata(
+  gameMetadata,
+  "/games/better-boids/",
+);
 
 const Page = () => {
   return <GameComponent />;

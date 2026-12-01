@@ -93,7 +93,9 @@ const Footer: React.FC = () => {
               ? "underline decoration-inherit"
               : "no-underline"
           } active:underline active:decoration-inherit`}
-          onPointerEnter={(event) => setIsHovered(event.pointerType !== "touch")}
+          onPointerEnter={(event) =>
+            setIsHovered(event.pointerType !== "touch")
+          }
           onPointerMove={(event) => {
             if (event.pointerType !== "touch") setIsHovered(true);
           }}

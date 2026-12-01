@@ -118,7 +118,7 @@ const ImageCropper: React.FC<ImageCropperProps> = ({
           0,
           0,
           image.width,
-          image.height
+          image.height,
         );
         if (imageData) {
           const bounds = detectBounds(imageData);
@@ -155,7 +155,7 @@ const ImageCropper: React.FC<ImageCropperProps> = ({
         0,
         0,
         finalOutputWidth,
-        finalOutputHeight
+        finalOutputHeight,
       );
 
       const croppedDataUrl = canvas.toDataURL("image/webp", 0.9);

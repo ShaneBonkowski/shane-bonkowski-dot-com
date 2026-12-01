@@ -7,7 +7,7 @@ export const UseGameData = () => {
   const gameData = useSyncExternalStore(
     gameDataStore.subscribe.bind(gameDataStore),
     gameDataStore.getSnapshot.bind(gameDataStore),
-    gameDataStore.getSnapshot.bind(gameDataStore)
+    gameDataStore.getSnapshot.bind(gameDataStore),
   );
 
   return {

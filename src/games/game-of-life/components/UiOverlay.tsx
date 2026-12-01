@@ -111,7 +111,9 @@ const UiOverlay: React.FC = () => {
         {/* Disco Button */}
         <GameIconButton
           onPointerDown={handleToggleDisco}
-          icon={<GameToggleIcon icon={<FaMagic size={30} />} isActive={discoMode} />}
+          icon={
+            <GameToggleIcon icon={<FaMagic size={30} />} isActive={discoMode} />
+          }
           ariaLabel="Toggle Disco Mode"
           ariaPressed={discoMode}
           lightModeDark={true} // Use dark mode colors even in light mode since it looks better on the bkg

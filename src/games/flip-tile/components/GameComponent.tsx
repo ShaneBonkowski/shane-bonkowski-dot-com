@@ -22,7 +22,7 @@ const GameComponent: React.FC = () => {
     document.body.classList.add("flip-tile-game-background");
 
     return startPhaserGame(
-      () => import("@/src/games/flip-tile/scenes/main-game-scene")
+      () => import("@/src/games/flip-tile/scenes/main-game-scene"),
     );
   }, []);
 

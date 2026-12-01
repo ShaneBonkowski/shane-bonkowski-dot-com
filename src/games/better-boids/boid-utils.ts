@@ -18,7 +18,7 @@ function getMinBoidDistance(boid1Size: number): number {
 function isTooCloseToOtherBoid(
   position: Vec2,
   boidSize: number,
-  otherBoids: Boid[]
+  otherBoids: Boid[],
 ): boolean {
   for (const other of otherBoids) {
     const minDist = getMinBoidDistance(boidSize);
@@ -35,7 +35,7 @@ function isTooCloseToOtherBoid(
 function getObstacleSpawnPosition(
   scene: MainGameScene,
   obstacleSize: number,
-  boids: Boid[]
+  boids: Boid[],
 ): Vec2 | null {
   const padding = obstacleSize / 2 + 10;
   const minX = padding;
@@ -46,12 +46,13 @@ function getObstacleSpawnPosition(
   for (let attempt = 0; attempt < MIN_OBSTACLE_SPAWN_ATTEMPTS; attempt++) {
     const position = new Vec2(
       obstacleRandom.getRandomFloat(minX, maxX),
-      obstacleRandom.getRandomFloat(minY, maxY)
+      obstacleRandom.getRandomFloat(minY, maxY),
     );
 
     const isTooClose = boids.some((boid) => {
       const otherPosition = boid.physicsBody2D!.position;
-      const minDistance = (obstacleSize + boid.rigidBody2D!.hitboxSize.x) / 2 + 10;
+      const minDistance =
+        (obstacleSize + boid.rigidBody2D!.hitboxSize.x) / 2 + 10;
       const dx = position.x - otherPosition.x;
       const dy = position.y - otherPosition.y;
       return Math.sqrt(dx * dx + dy * dy) < minDistance;
@@ -63,9 +64,7 @@ function getObstacleSpawnPosition(
   return null;
 }
 
-export function instantiateBoids(
-  scene: MainGameScene
-): Boid[] {
+export function instantiateBoids(scene: MainGameScene): Boid[] {
   const settings = settingsStore.getSnapshot();
   const boids: Boid[] = [];
 
@@ -92,7 +91,10 @@ export function instantiateBoids(
         const tempBoid = new Boid(scene, randomX, randomY, type);
         const boidSize = tempBoid.rigidBody2D!.hitboxSize.x;
 
-        if (!isTooCloseToOtherBoid(testPosition, boidSize, boids) || attempt === MIN_BOID_SPAWN_ATTEMPTS - 1) {
+        if (
+          !isTooCloseToOtherBoid(testPosition, boidSize, boids) ||
+          attempt === MIN_BOID_SPAWN_ATTEMPTS - 1
+        ) {
           // Keep the last candidate if there is no uncrowded position.
           boids.push(tempBoid);
           break;
@@ -122,7 +124,9 @@ export function instantiateBoids(
     }
 
     if (!obstacleSpawned) {
-      console.warn(`Failed to spawn obstacle ${i} after ${MIN_OBSTACLE_SPAWN_ATTEMPTS} attempts`);
+      console.warn(
+        `Failed to spawn obstacle ${i} after ${MIN_OBSTACLE_SPAWN_ATTEMPTS} attempts`,
+      );
     }
   }
 

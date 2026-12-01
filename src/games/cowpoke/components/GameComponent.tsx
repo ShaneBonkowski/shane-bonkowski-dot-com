@@ -29,7 +29,7 @@ const GameComponent: React.FC = () => {
     document.body.classList.add("cowpoke-game-background");
 
     return startPhaserGame(
-      () => import("@/src/games/cowpoke/scenes/main-game-scene")
+      () => import("@/src/games/cowpoke/scenes/main-game-scene"),
     );
   }, []);
 

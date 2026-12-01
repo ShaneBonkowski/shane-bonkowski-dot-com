@@ -49,7 +49,7 @@ const GameLoadingScreen: React.FC<LoadingScreenProps> = ({
       clearInterval(interval);
       document.removeEventListener(
         "closeLoadingScreen",
-        handleCloseLoadingScreen
+        handleCloseLoadingScreen,
       );
       setIsFadingOut(false);
     };

@@ -132,7 +132,7 @@ const Pagination: React.FC<PaginationProps> = ({
               pageNum={1}
               isActive={currentPage === 1}
               onClick={onPageChange}
-            />
+            />,
           );
 
           // Add ellipsis only if there's a gap
@@ -149,7 +149,7 @@ const Pagination: React.FC<PaginationProps> = ({
               pageNum={pageNum}
               isActive={currentPage === pageNum}
               onClick={onPageChange}
-            />
+            />,
           );
         });
 
@@ -167,7 +167,7 @@ const Pagination: React.FC<PaginationProps> = ({
               pageNum={totalPages}
               isActive={currentPage === totalPages}
               onClick={onPageChange}
-            />
+            />,
           );
         }
 

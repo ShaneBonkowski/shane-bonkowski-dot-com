@@ -9,7 +9,10 @@ const gameMetadata: GameMetadataProps = {
   imageAlt: "Game Template", // FIXME: UPDATE THIS
 };
 
-export const metadata = createContentMetadata(gameMetadata, "/games/game-template/");
+export const metadata = createContentMetadata(
+  gameMetadata,
+  "/games/game-template/",
+);
 
 const Page = () => {
   return <GameComponent />;

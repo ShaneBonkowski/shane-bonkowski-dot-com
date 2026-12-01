@@ -38,7 +38,7 @@ class SettingsStore extends SyncedStore<Settings> {
   private loadFromLocalStorage() {
     const savedColorTheme = this.getLocalStorage(
       "gameOfLifeColorTheme",
-      this.defaultData.colorTheme
+      this.defaultData.colorTheme,
     );
     this.setColorTheme(savedColorTheme);
   }

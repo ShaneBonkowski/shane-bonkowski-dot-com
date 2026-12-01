@@ -18,7 +18,7 @@ export class Tile {
 
   updatePerlinValue(
     newValue: number,
-    currentGenerationPreset: GenerationPreset | null = null
+    currentGenerationPreset: GenerationPreset | null = null,
   ) {
     this.perlinValue = newValue;
     this.updateType(currentGenerationPreset);

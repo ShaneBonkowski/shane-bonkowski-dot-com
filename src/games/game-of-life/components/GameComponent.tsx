@@ -23,7 +23,7 @@ const GameComponent: React.FC = () => {
     document.body.classList.add("game-of-life-game-background");
 
     return startPhaserGame(
-      () => import("@/src/games/game-of-life/scenes/main-game-scene")
+      () => import("@/src/games/game-of-life/scenes/main-game-scene"),
     );
   }, []);
 

@@ -28,7 +28,7 @@ const ResumeScrollProgress: React.FC<ResumeScrollProgressProps> = ({
 
     // eslint-disable-next-line no-restricted-syntax
     const savedScrollProgress = localStorage.getItem(
-      `${pageName}-scrollProgress`
+      `${pageName}-scrollProgress`,
     );
 
     if (savedScrollProgress) {
@@ -45,7 +45,10 @@ const ResumeScrollProgress: React.FC<ResumeScrollProgressProps> = ({
     let scrollPosition = 0;
     const saveScrollProgress = debounce(() => {
       // eslint-disable-next-line no-restricted-syntax
-      localStorage.setItem(`${pageName}-scrollProgress`, scrollPosition.toString());
+      localStorage.setItem(
+        `${pageName}-scrollProgress`,
+        scrollPosition.toString(),
+      );
     }, 200);
     const handleScroll = () => {
       if (document.visibilityState !== "visible") return;

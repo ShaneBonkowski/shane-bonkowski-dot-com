@@ -18,7 +18,7 @@ export class TileGridTexture extends GameObject {
       new Vec2(1, 1),
       // has physics body
       true,
-      false
+      false,
     );
 
     // Return early during SSR/static generation (need to call super first)
@@ -43,7 +43,7 @@ export class TileGridTexture extends GameObject {
     this.canvasTexture = this.scene.textures.createCanvas(
       textureKey,
       this.pixelWidth,
-      this.pixelHeight
+      this.pixelHeight,
     );
     this.canvas = this.canvasTexture!.getCanvas();
     this.context = this.canvas.getContext("2d");
@@ -52,7 +52,7 @@ export class TileGridTexture extends GameObject {
       this.context.clearRect(0, 0, this.pixelWidth, this.pixelHeight);
       this.imageData = this.context.createImageData(
         this.pixelWidth,
-        this.pixelHeight
+        this.pixelHeight,
       );
     }
 
@@ -60,7 +60,7 @@ export class TileGridTexture extends GameObject {
     this.graphic = this.scene.add.image(
       0,
       0,
-      textureKey
+      textureKey,
     ) as Phaser.GameObjects.Image;
     this.graphic.setOrigin(0, 1); // bottom left pivot point
     this.graphic.setDepth(0);
@@ -69,7 +69,7 @@ export class TileGridTexture extends GameObject {
   handleWindowResize(newX: number, newY: number) {
     if (newX == null || newY == null) {
       console.warn(
-        "obj.handleWindowResize: newX or newY is null. Skipping resize handling."
+        "obj.handleWindowResize: newX or newY is null. Skipping resize handling.",
       );
       return;
     }
@@ -84,7 +84,7 @@ export class TileGridTexture extends GameObject {
     // Scale to fit entire viewport
     this.scale = new Vec2(
       this.scene!.screenInfo.width / this.pixelWidth,
-      this.scene!.screenInfo.height / this.pixelHeight
+      this.scene!.screenInfo.height / this.pixelHeight,
     );
   }
 
@@ -94,7 +94,7 @@ export class TileGridTexture extends GameObject {
     r: number,
     g: number,
     b: number,
-    a: number = 255
+    a: number = 255,
   ): void {
     if (
       !this.imageData ||

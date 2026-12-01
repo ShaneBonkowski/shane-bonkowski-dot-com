@@ -28,7 +28,7 @@ export class Tile extends GameObject {
       // Add physicsBody2D (even though it doesnt "move", it still has a position
       // when screen resizes occur etc.)
       true,
-      false
+      false,
     );
 
     // Return early during SSR/static generation (need to call super first)
@@ -112,7 +112,7 @@ export class Tile extends GameObject {
     this.graphic = this.scene!.add.sprite(
       0,
       0,
-      tileSpriteName
+      tileSpriteName,
     ) as Phaser.GameObjects.Sprite; // spawn at 0,0 to start
     this.graphic.setOrigin(0.5, 0.5); // Set the anchor point to the center
     this.graphic!.setInteractive(); // make it so this graphic can be clicked on etc.
@@ -145,7 +145,7 @@ export class Tile extends GameObject {
     if (this.scale != null) {
       this.scale = new Vec2(
         MoreMath.lerpWithThreshold(this.scale.x, targetScale.x, 0.2, 0.5),
-        MoreMath.lerpWithThreshold(this.scale.y, targetScale.y, 0.2, 0.5)
+        MoreMath.lerpWithThreshold(this.scale.y, targetScale.y, 0.2, 0.5),
       );
     } else {
       this.scale = targetScale;
@@ -189,7 +189,7 @@ export class Tile extends GameObject {
         this.physicsBody2D!.position.x,
         newPosition.x,
         0.65,
-        1
+        1,
       );
     } else {
       this.physicsBody2D!.position.x = newPosition.x;
@@ -200,7 +200,7 @@ export class Tile extends GameObject {
         this.physicsBody2D!.position.y,
         newPosition.y,
         0.65,
-        1
+        1,
       );
     } else {
       this.physicsBody2D!.position.y = newPosition.y;
@@ -236,12 +236,12 @@ export class Tile extends GameObject {
     centerX = MoreMath.clamp(
       centerX + this.scene!.gestureManager.dragOffsetX,
       minCenterX,
-      maxCenterX
+      maxCenterX,
     );
     centerY = MoreMath.clamp(
       centerY + this.scene!.gestureManager.dragOffsetY,
       minCenterY,
-      maxCenterY
+      maxCenterY,
     );
 
     // Calculate the starting position for the bottom-left tile in the grid
@@ -279,7 +279,7 @@ export class Tile extends GameObject {
     tiles: Tile[][],
     countCorners: boolean = true,
     countTorusNeighbors: boolean = false,
-    onNeighborTile?: (neighbor: Tile) => void
+    onNeighborTile?: (neighbor: Tile) => void,
   ): Tile[] {
     const xWidth = tiles.length;
     const yWidth = tiles[0].length;
@@ -335,7 +335,7 @@ export class Tile extends GameObject {
   getQtyLivingNeighbors(
     tiles: Tile[][],
     countCorners: boolean = true,
-    countTorusNeighbors: boolean = false
+    countTorusNeighbors: boolean = false,
   ) {
     this.qtyLivingNeighbors = 0;
 
@@ -343,7 +343,7 @@ export class Tile extends GameObject {
       tiles,
       countCorners,
       countTorusNeighbors,
-      this.updateLivingNeighborCount.bind(this)
+      this.updateLivingNeighborCount.bind(this),
     );
   }
 

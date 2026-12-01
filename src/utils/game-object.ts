@@ -38,7 +38,7 @@ export class GameObject {
     name: string,
     scale: Vec2 = new Vec2(1, 1),
     hasPhysicsBody2D: boolean = false,
-    hasRigidBody2D: boolean = false
+    hasRigidBody2D: boolean = false,
   ) {
     // Return early during SSR/static generation
     if (typeof window === "undefined") return;
@@ -60,7 +60,7 @@ export class GameObject {
 
     if (hasRigidBody2D && !hasPhysicsBody2D) {
       throw new Error(
-        "RigidBody2D requires PhysicsBody2D. Please set physicsBody2D to true."
+        "RigidBody2D requires PhysicsBody2D. Please set physicsBody2D to true.",
       );
     }
 
@@ -92,12 +92,12 @@ export class GameObject {
   getRandomSprite(
     substr: string,
     allTextureKeys: string[],
-    random: SeededRandom
+    random: SeededRandom,
   ) {
     let spriteName: null | string = null;
 
     const filteredKeys = allTextureKeys.filter((key: string) =>
-      key.startsWith(substr)
+      key.startsWith(substr),
     );
 
     if (filteredKeys.length > 0) {
@@ -140,14 +140,14 @@ export class GameObject {
                 | Phaser.GameObjects.Sprite
                 | Phaser.GameObjects.Shape
                 | Phaser.GameObjects.Text
-                | Phaser.GameObjects.Image
+                | Phaser.GameObjects.Image,
             ) => {
               if ("setTint" in child) {
                 child.setTint(newColor);
               } else if ("setFillStyle" in child) {
                 child.setFillStyle(newColor);
               }
-            }
+            },
           );
         }
 
@@ -207,7 +207,7 @@ export class GameObject {
 
     // Remove this instance from the static array
     GameObject.instances = GameObject.instances.filter(
-      (instance) => instance.id !== this.id
+      (instance) => instance.id !== this.id,
     );
   }
 }

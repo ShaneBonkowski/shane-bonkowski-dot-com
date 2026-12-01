@@ -66,7 +66,7 @@ export class SeededRandom {
       console.error(
         "Max is less than min. Max and min are as follows:",
         max,
-        min
+        min,
       );
       return -1;
     }

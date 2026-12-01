@@ -98,8 +98,8 @@ export default function Feed({
               item.align === "right"
                 ? "text-right"
                 : item.align === "center"
-                ? "text-center"
-                : "text-left"
+                  ? "text-center"
+                  : "text-left"
             }`}
             // eslint-disable-next-line no-restricted-syntax
             dangerouslySetInnerHTML={{
@@ -107,15 +107,15 @@ export default function Feed({
                 item.msg === ""
                   ? "&nbsp;" // Use non-breaking space for empty messages
                   : item.align === "right"
-                  ? `${sanitizeHtml(item.msg)}<b> — ${sanitizeHtml(
-                      item.sender
-                    )}</b>`
-                  : `<b>${sanitizeHtml(item.sender)} — </b>${sanitizeHtml(
-                      item.msg
-                    )}`,
+                    ? `${sanitizeHtml(item.msg)}<b> — ${sanitizeHtml(
+                        item.sender,
+                      )}</b>`
+                    : `<b>${sanitizeHtml(item.sender)} — </b>${sanitizeHtml(
+                        item.msg,
+                      )}`,
             }}
           />
-        )
+        ),
       )}
     </div>
   );
@@ -130,9 +130,9 @@ export default function Feed({
 export function sendFeedMessage(
   msg: string,
   sender: string = "Cowpoke Jack's Ghost",
-  align: "left" | "right" | "center" = "left"
+  align: "left" | "right" | "center" = "left",
 ) {
   document.dispatchEvent(
-    new CustomEvent("newMessage", { detail: { msg, sender, align } })
+    new CustomEvent("newMessage", { detail: { msg, sender, align } }),
   );
 }

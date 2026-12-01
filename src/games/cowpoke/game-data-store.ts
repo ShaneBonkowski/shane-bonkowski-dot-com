@@ -98,71 +98,71 @@ class GameDataStore extends SyncedStore<GameData> {
   private loadFromLocalStorage() {
     const savedPlayerName = this.getLocalStorage(
       "cowpokePlayerName",
-      this.defaultData.playerName
+      this.defaultData.playerName,
     );
     const savedAutoMode = this.getLocalStorage(
       "cowpokeAutoMode",
-      this.defaultData.autoMode
+      this.defaultData.autoMode,
     );
     const savedAutoRestart = this.getLocalStorage(
       "cowpokeAutoRestart",
-      this.defaultData.autoRestart
+      this.defaultData.autoRestart,
     );
     const savedFastMode = this.getLocalStorage(
       "cowpokeFastMode",
-      this.defaultData.fastMode
+      this.defaultData.fastMode,
     );
     const savedLifetimeKills = this.getLocalStorage(
       "cowpokeLifetimeKills",
-      this.defaultData.lifetimeKills
+      this.defaultData.lifetimeKills,
     );
     const savedLifetimeFurthestLevelInPlaythrough = this.getLocalStorage(
       "cowpokeLifetimeFurthestLevelInPlaythrough",
-      this.defaultData.lifetimeFurthestLevelInPlaythrough
+      this.defaultData.lifetimeFurthestLevelInPlaythrough,
     );
     const savedLifetimeMostKillsInPlaythrough = this.getLocalStorage(
       "cowpokeLifetimeMostKillsInPlaythrough",
-      this.defaultData.lifetimeMostKillsInPlaythrough
+      this.defaultData.lifetimeMostKillsInPlaythrough,
     );
     const savedPlayerEquippedHatId = this.getLocalStorage(
       "cowpokePlayerEquippedHatId",
-      this.defaultData.playerEquippedHatId
+      this.defaultData.playerEquippedHatId,
     );
     const savedPlayerEquippedGunId = this.getLocalStorage(
       "cowpokePlayerEquippedGunId",
-      this.defaultData.playerEquippedGunId
+      this.defaultData.playerEquippedGunId,
     );
     const savedPlayerOwnedHatIds = this.getLocalStorage(
       "cowpokePlayerOwnedHatIds",
-      this.defaultData.playerOwnedHatIds
+      this.defaultData.playerOwnedHatIds,
     );
     const savedPlayerOwnedGunIds = this.getLocalStorage(
       "cowpokePlayerOwnedGunIds",
-      this.defaultData.playerOwnedGunIds
+      this.defaultData.playerOwnedGunIds,
     );
     const savedPermaDamageLevel = this.getLocalStorage(
       "cowpokePlayerPermaDamageLevel",
-      this.defaultData.permaDamageLevel
+      this.defaultData.permaDamageLevel,
     );
     const savedPermaHealthLevel = this.getLocalStorage(
       "cowpokePlayerPermaHealthLevel",
-      this.defaultData.permaHealthLevel
+      this.defaultData.permaHealthLevel,
     );
     const savedPermaCombatLevel = this.getLocalStorage(
       "cowpokePlayerPermaCombatLevel",
-      this.defaultData.permaCombatLevel
+      this.defaultData.permaCombatLevel,
     );
     const savedPermaElementLevel = this.getLocalStorage(
       "cowpokePlayerPermaElementLevel",
-      this.defaultData.permaElementLevel
+      this.defaultData.permaElementLevel,
     );
     const savedSettingsSeenHatIds = this.getLocalStorage(
       "cowpokeSettingsSeenHatIds",
-      this.defaultData.settingsSeenHatIds
+      this.defaultData.settingsSeenHatIds,
     );
     const savedSettingsSeenGunIds = this.getLocalStorage(
       "cowpokeSettingsSeenGunIds",
-      this.defaultData.settingsSeenGunIds
+      this.defaultData.settingsSeenGunIds,
     );
 
     this.setLocalStorageFields(
@@ -182,7 +182,7 @@ class GameDataStore extends SyncedStore<GameData> {
       savedPermaCombatLevel,
       savedPermaElementLevel,
       savedSettingsSeenHatIds,
-      savedSettingsSeenGunIds
+      savedSettingsSeenGunIds,
     );
   }
 
@@ -203,7 +203,7 @@ class GameDataStore extends SyncedStore<GameData> {
     savedPermaCombatLevel: number,
     savedPermaElementLevel: number,
     savedSettingsSeenHatIds: number[],
-    savedSettingsSeenGunIds: number[]
+    savedSettingsSeenGunIds: number[],
   ) {
     this.setPlayerName(savedPlayerName);
     this.setAutoMode(savedAutoMode);
@@ -211,7 +211,7 @@ class GameDataStore extends SyncedStore<GameData> {
     this.setFastMode(savedFastMode);
     this.setLifetimeKills(savedLifetimeKills);
     this.setLifetimeFurthestLevelInPlaythrough(
-      savedLifetimeFurthestLevelInPlaythrough
+      savedLifetimeFurthestLevelInPlaythrough,
     );
     this.setLifetimeMostKillsInPlaythrough(savedLifetimeMostKillsInPlaythrough);
     this.setPlayerEquippedHatId(savedPlayerEquippedHatId);
@@ -451,7 +451,7 @@ class GameDataStore extends SyncedStore<GameData> {
   }
 
   public setFavoredElement(
-    value: null | "rock" | "paper" | "scissors"
+    value: null | "rock" | "paper" | "scissors",
   ): null | "rock" | "paper" | "scissors" {
     this.data.favoredElement = value;
     this.notify();
@@ -460,7 +460,7 @@ class GameDataStore extends SyncedStore<GameData> {
   }
 
   public setFavoredCombat(
-    value: null | "attack" | "defend" | "counter"
+    value: null | "attack" | "defend" | "counter",
   ): null | "attack" | "defend" | "counter" {
     this.data.favoredCombat = value;
     this.notify();
@@ -560,7 +560,7 @@ class GameDataStore extends SyncedStore<GameData> {
       this.defaultData.permaCombatLevel,
       this.defaultData.permaElementLevel,
       this.defaultData.settingsSeenHatIds,
-      this.defaultData.settingsSeenGunIds
+      this.defaultData.settingsSeenGunIds,
     );
 
     this.notify();

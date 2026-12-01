@@ -55,7 +55,7 @@ const GameMessagePopup: React.FC<GameMessagePopupProps> = ({
       }
       document.removeEventListener(
         "closeLoadingScreen",
-        handleCloseLoadingScreen
+        handleCloseLoadingScreen,
       );
     };
   }, []);

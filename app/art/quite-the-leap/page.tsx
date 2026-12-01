@@ -16,7 +16,10 @@ const imageMetadata: WrittenContentMetadataProps = {
   artContent: true,
 };
 
-export const metadata = createContentMetadata(imageMetadata, "/art/quite-the-leap/");
+export const metadata = createContentMetadata(
+  imageMetadata,
+  "/art/quite-the-leap/",
+);
 
 export default function Page() {
   return (

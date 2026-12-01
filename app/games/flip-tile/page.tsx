@@ -9,7 +9,10 @@ const gameMetadata: GameMetadataProps = {
   imageAlt: "Flip Tile",
 };
 
-export const metadata = createContentMetadata(gameMetadata, "/games/flip-tile/");
+export const metadata = createContentMetadata(
+  gameMetadata,
+  "/games/flip-tile/",
+);
 
 const Page = () => {
   return <GameComponent />;

@@ -65,14 +65,14 @@ for (const item of contentBoxData) {
     const childDataKey = item.childDataKey;
     if (typeof childDataKey !== "string" || childDataKey.trim() === "") {
       throw new Error(
-        `Comic content box "${item.title}" is missing required 'childDataKey' string.`
+        `Comic content box "${item.title}" is missing required 'childDataKey' string.`,
       );
     }
 
     const children = comicData[childDataKey];
     if (!Array.isArray(children) || children.length === 0) {
       throw new Error(
-        `Comic content box "${item.title}" (key="${childDataKey}") has no corresponding comic data in comicData.`
+        `Comic content box "${item.title}" (key="${childDataKey}") has no corresponding comic data in comicData.`,
       );
     }
 
@@ -113,7 +113,7 @@ const itemsXml = allItems
             ? `<enclosure url="${entry.imageUrl}" length="0" type="image/webp" />`
             : ""
         }
-    </item>`
+    </item>`,
   )
   .join("\n\t");
 

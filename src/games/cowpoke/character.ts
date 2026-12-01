@@ -62,7 +62,7 @@ export class Character extends GameObject {
     scene: MainGameScene,
     screenWidth: number,
     screenHeight: number,
-    type: number
+    type: number,
   ) {
     // Initialize GameObject with physics, and rigid body
     super("Character", new Vec2(0, 0), true, true);
@@ -175,7 +175,7 @@ export class Character extends GameObject {
   subscribeToEvents() {
     document.addEventListener(
       "playerEquipmentChanged",
-      this.handlePlayerEquipmentChanged
+      this.handlePlayerEquipmentChanged,
     );
     document.addEventListener("permanentUpgrade", this.handlePermanentUpgrade);
   }
@@ -183,18 +183,18 @@ export class Character extends GameObject {
   unsubscribeFromEvents() {
     document.removeEventListener(
       "playerEquipmentChanged",
-      this.handlePlayerEquipmentChanged
+      this.handlePlayerEquipmentChanged,
     );
     document.removeEventListener(
       "permanentUpgrade",
-      this.handlePermanentUpgrade
+      this.handlePermanentUpgrade,
     );
   }
 
   handleWindowResize(newX: number, newY: number) {
     if (newX == null || newY == null) {
       console.warn(
-        "obj.handleWindowResize: newX or newY is null. Skipping resize handling."
+        "obj.handleWindowResize: newX or newY is null. Skipping resize handling.",
       );
       return;
     }
@@ -227,25 +227,25 @@ export class Character extends GameObject {
 
       if (type === "health") {
         this.permanentHealthBonus = gameDataStore.setPermaHealthLevel(
-          this.permanentHealthBonus + 1
+          this.permanentHealthBonus + 1,
         );
       } else if (type === "damage") {
         this.permanentDamageBonus = gameDataStore.setPermaDamageLevel(
-          this.permanentDamageBonus + 1
+          this.permanentDamageBonus + 1,
         );
       } else if (type === "combat") {
         this.permanentCombatBonus = gameDataStore.setPermaCombatLevel(
-          this.permanentCombatBonus + 1
+          this.permanentCombatBonus + 1,
         );
       } else if (type === "element") {
         this.permanentElementBonus = gameDataStore.setPermaElementLevel(
-          this.permanentElementBonus + 1
+          this.permanentElementBonus + 1,
         );
       }
 
       // Update upgrade points
       this.upgradePoints = gameDataStore.setPlayerUpgradePoints(
-        this.upgradePoints - 1
+        this.upgradePoints - 1,
       );
     }
   };
@@ -289,7 +289,7 @@ export class Character extends GameObject {
 
   updateContainerChildSprite(
     childSprite: Phaser.GameObjects.Sprite | null,
-    newSpriteName: string
+    newSpriteName: string,
   ) {
     if (childSprite) {
       (this.graphic as Phaser.GameObjects.Container).remove(childSprite);
@@ -300,7 +300,7 @@ export class Character extends GameObject {
 
     // Add back to container
     (this.graphic as Phaser.GameObjects.Container).add(
-      childSprite as Phaser.GameObjects.Sprite
+      childSprite as Phaser.GameObjects.Sprite,
     );
 
     childSprite!.setOrigin(0.5, 1); // bottom middle pivot point
@@ -312,14 +312,14 @@ export class Character extends GameObject {
     // Add body
     this.bodySprite = this.updateContainerChildSprite(
       this.bodySprite,
-      "body-default"
+      "body-default",
     );
     this.bodySprite!.setDepth(6);
 
     // Add head
     this.headSprite = this.updateContainerChildSprite(
       this.headSprite,
-      "head-chill-guy"
+      "head-chill-guy",
     );
     this.headSprite!.setDepth(7);
 
@@ -349,7 +349,7 @@ export class Character extends GameObject {
     // Add body
     this.bodySprite = this.updateContainerChildSprite(
       this.bodySprite,
-      "body-default"
+      "body-default",
     );
     this.bodySprite!.setDepth(6);
 
@@ -357,11 +357,11 @@ export class Character extends GameObject {
     const randomHeadSpriteName = this.getRandomSprite(
       "head-",
       this.scene!.textures.getTextureKeys(),
-      this.scene!.random
+      this.scene!.random,
     );
     this.headSprite = this.updateContainerChildSprite(
       this.headSprite,
-      randomHeadSpriteName as string
+      randomHeadSpriteName as string,
     );
     this.headSprite!.setDepth(7);
 
@@ -380,9 +380,9 @@ export class Character extends GameObject {
       this.updateLevel(
         this.scene!.random.getRandomInt(
           Math.max(Math.round(this.scene!.player!.level * 0.55), 8),
-          Math.max(Math.round(this.scene!.player!.level * 0.9), 12)
+          Math.max(Math.round(this.scene!.player!.level * 0.9), 12),
         ),
-        true
+        true,
       );
     }
 
@@ -397,17 +397,17 @@ export class Character extends GameObject {
     ];
     const randomTitleIndex = this.scene!.random.getRandomInt(
       0,
-      randomTitleOptions.length
+      randomTitleOptions.length,
     );
     const randomNameOptions = ["Bob", "Sally", "Rick", "Dan", "Gus"];
     const randomNameIndex = this.scene!.random.getRandomInt(
       0,
-      randomNameOptions.length
+      randomNameOptions.length,
     );
 
     // Update name
     this.name = gameDataStore.setEnemyName(
-      `${randomTitleOptions[randomTitleIndex]} ${randomNameOptions[randomNameIndex]}`
+      `${randomTitleOptions[randomTitleIndex]} ${randomNameOptions[randomNameIndex]}`,
     );
 
     // Setup the character
@@ -428,10 +428,10 @@ export class Character extends GameObject {
       this.getRandomMsgFromList(
         this.type === CHARACTER_TYPES.PLAYER
           ? PLAYER_DIALOG_QUIPS
-          : ENEMY_DIALOG_QUIPS
+          : ENEMY_DIALOG_QUIPS,
       ),
       this.name,
-      this.getFeedMessageAlignment()
+      this.getFeedMessageAlignment(),
     );
   }
 
@@ -443,24 +443,24 @@ export class Character extends GameObject {
 
     this.hatSprite = this.updateContainerChildSprite(
       this.hatSprite,
-      HAT_LOOT_MAP[id].spriteName as string
+      HAT_LOOT_MAP[id].spriteName as string,
     );
     this.hatSprite!.setDepth(8);
 
     if (HAT_LOOT_MAP[id].rarity === RARITY.COMMON) {
       this.hatStarSprite = this.updateContainerChildSprite(
         this.hatStarSprite,
-        "rarity-star-1"
+        "rarity-star-1",
       );
     } else if (HAT_LOOT_MAP[id].rarity === RARITY.RARE) {
       this.hatStarSprite = this.updateContainerChildSprite(
         this.hatStarSprite,
-        "rarity-star-2"
+        "rarity-star-2",
       );
     } else if (HAT_LOOT_MAP[id].rarity === RARITY.LEGENDARY) {
       this.hatStarSprite = this.updateContainerChildSprite(
         this.hatStarSprite,
-        "rarity-star-3"
+        "rarity-star-3",
       );
     }
     this.hatStarSprite!.setDepth(9);
@@ -491,24 +491,24 @@ export class Character extends GameObject {
 
     this.gunSprite = this.updateContainerChildSprite(
       this.gunSprite,
-      GUN_LOOT_MAP[id].spriteName as string
+      GUN_LOOT_MAP[id].spriteName as string,
     );
     this.gunSprite!.setDepth(10);
 
     if (GUN_LOOT_MAP[id].rarity === RARITY.COMMON) {
       this.gunStarSprite = this.updateContainerChildSprite(
         this.gunStarSprite,
-        "rarity-star-1"
+        "rarity-star-1",
       );
     } else if (GUN_LOOT_MAP[id].rarity === RARITY.RARE) {
       this.gunStarSprite = this.updateContainerChildSprite(
         this.gunStarSprite,
-        "rarity-star-2"
+        "rarity-star-2",
       );
     } else if (GUN_LOOT_MAP[id].rarity === RARITY.LEGENDARY) {
       this.gunStarSprite = this.updateContainerChildSprite(
         this.gunStarSprite,
-        "rarity-star-3"
+        "rarity-star-3",
       );
     }
     this.gunStarSprite!.setDepth(11);
@@ -535,7 +535,7 @@ export class Character extends GameObject {
     const commonLoot = LOOT_MAP.filter((item) => item.rarity === RARITY.COMMON);
     const rareLoot = LOOT_MAP.filter((item) => item.rarity === RARITY.RARE);
     const legendaryLoot = LOOT_MAP.filter(
-      (item) => item.rarity === RARITY.LEGENDARY
+      (item) => item.rarity === RARITY.LEGENDARY,
     );
 
     // Set chances for each rarity
@@ -678,7 +678,7 @@ export class Character extends GameObject {
       this.tweenCounter();
     } else {
       console.warn(
-        `Character: Unknown combatSelected "${this.combatSelected}" in attack.`
+        `Character: Unknown combatSelected "${this.combatSelected}" in attack.`,
       );
       return;
     }
@@ -697,7 +697,7 @@ export class Character extends GameObject {
     // "Block" by temporarily overriding gun sprite to shield
     this.gunSprite = this.updateContainerChildSprite(
       this.gunSprite,
-      "shield-block"
+      "shield-block",
     );
   }
 
@@ -705,7 +705,7 @@ export class Character extends GameObject {
     // "Unblock" by restoring the gun sprite
     this.gunSprite = this.updateContainerChildSprite(
       this.gunSprite,
-      GUN_LOOT_MAP[this.equippedGunId].spriteName as string
+      GUN_LOOT_MAP[this.equippedGunId].spriteName as string,
     );
   }
 
@@ -716,13 +716,13 @@ export class Character extends GameObject {
           sendFeedMessage(
             "Take that! <b>(+" + dmgValue + " dmg)</b>",
             this!.name,
-            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
           );
         } else {
           sendFeedMessage(
             "I musta missed... <b>(0 dmg)</b>",
             this!.name,
-            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
           );
         }
         break;
@@ -733,13 +733,13 @@ export class Character extends GameObject {
               dmgValue +
               " dmg)</b>",
             this!.name,
-            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
           );
         } else {
           sendFeedMessage(
             "I ain't afraid of you! <b>(0 dmg)</b>",
             this!.name,
-            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
           );
         }
         break;
@@ -748,19 +748,19 @@ export class Character extends GameObject {
           sendFeedMessage(
             "You can't hit me! <b>(+" + dmgValue + " dmg)</b>",
             this!.name,
-            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
           );
         } else {
           sendFeedMessage(
             "I musta missed... <b>(0 dmg)</b>",
             this!.name,
-            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right"
+            this!.type == CHARACTER_TYPES.PLAYER ? "left" : "right",
           );
         }
         break;
       default:
         console.warn(
-          `Unknown attack type "${this.combatSelected}" in sendAttackMessage.`
+          `Unknown attack type "${this.combatSelected}" in sendAttackMessage.`,
         );
     }
   }
@@ -797,7 +797,7 @@ export class Character extends GameObject {
 
     // Set green +health or red -health text
     this.floatingText!.setText(
-      `${healthChangeAmount > 0 ? "+" : "-"}${Math.abs(healthChangeAmount)}`
+      `${healthChangeAmount > 0 ? "+" : "-"}${Math.abs(healthChangeAmount)}`,
     );
     this.floatingText!.setColor(healthChangeAmount > 0 ? "#10b981" : "#ef4444");
 
@@ -866,11 +866,11 @@ export class Character extends GameObject {
 
     if (this.type === CHARACTER_TYPES.PLAYER) {
       this.upgradePoints = gameDataStore.setPlayerUpgradePoints(
-        this.upgradePoints + 1
+        this.upgradePoints + 1,
       );
     } else if (this.type === CHARACTER_TYPES.ENEMY) {
       this.upgradePoints = gameDataStore.setEnemyUpgradePoints(
-        this.upgradePoints + 1
+        this.upgradePoints + 1,
       );
     }
 
@@ -887,7 +887,7 @@ export class Character extends GameObject {
       sendFeedMessage(
         "Good goin', son. You've reached level " + this.level,
         "Cowpoke Jack's Ghost",
-        "center"
+        "center",
       );
     }
   }
@@ -930,7 +930,7 @@ export class Character extends GameObject {
         this.getRandomMsgFromList(CHARACTER_KILL_QUIPS) +
           ` <b>(+${addXp} XP)</b>`,
         this.name,
-        this.getFeedMessageAlignment()
+        this.getFeedMessageAlignment(),
       );
 
       // Gain xp
@@ -956,7 +956,7 @@ export class Character extends GameObject {
                 GUN_LOOT_MAP[otherCharacter.equippedGunId].name
               }</b>!`,
               "Cowpoke Jack's Ghost",
-              "center"
+              "center",
             );
 
             this.addNewOwnedGun(otherCharacter.equippedGunId);
@@ -981,7 +981,7 @@ export class Character extends GameObject {
                 HAT_LOOT_MAP[otherCharacter.equippedHatId].name
               }</b>!`,
               "Cowpoke Jack's Ghost",
-              "center"
+              "center",
             );
 
             this.addNewOwnedHat(otherCharacter.equippedHatId);
@@ -995,7 +995,7 @@ export class Character extends GameObject {
       sendFeedMessage(
         this.getRandomMsgFromList(CHARACTER_KILL_QUIPS),
         this.name,
-        this.getFeedMessageAlignment()
+        this.getFeedMessageAlignment(),
       );
     }
 
@@ -1124,7 +1124,7 @@ export class Character extends GameObject {
     this.floatingText!.setScale(
       // Flip text on enemy across x
       this.type === CHARACTER_TYPES.PLAYER ? 1.2 : -1.2,
-      1.2
+      1.2,
     );
     this.floatingText!.y = -1 * this.bodySprite!.displayHeight * 1.05;
     this.floatingText!.setVisible(true);

@@ -22,7 +22,7 @@ const GameComponent: React.FC = () => {
     document.body.classList.add("better-boids-game-background");
 
     return startPhaserGame(
-      () => import("@/src/games/better-boids/scenes/main-game-scene")
+      () => import("@/src/games/better-boids/scenes/main-game-scene"),
     );
   }, []);
 

@@ -193,7 +193,7 @@ export class MainGameScene extends Generic2DGameScene {
     } else {
       // Fall back to easy mode if not determined
       console.error(
-        `Invalid difficulty level provided of ${customEvent.detail.difficulty}. Defaulting to easy mode.`
+        `Invalid difficulty level provided of ${customEvent.detail.difficulty}. Defaulting to easy mode.`,
       );
       tilePatternAttrs.difficultyLevel = difficulty.EASY;
       tilePatternAttrs.qtyStatesBeingUsed = 2;
@@ -253,10 +253,13 @@ export class MainGameScene extends Generic2DGameScene {
       }
 
       // After x seconds, reveal the next puzzle
-      this.solvedTimeoutID = setTimeout(() => {
-        this.newTilePattern();
-        this.solvedTimeoutID = null; // Reset the timeout ID after execution
-      }, sharedTileAttrs.solvedTimer * 1.1 * 1000); // slightly longer than tile celebration anim
+      this.solvedTimeoutID = setTimeout(
+        () => {
+          this.newTilePattern();
+          this.solvedTimeoutID = null; // Reset the timeout ID after execution
+        },
+        sharedTileAttrs.solvedTimer * 1.1 * 1000,
+      ); // slightly longer than tile celebration anim
     }
   }
 
@@ -317,11 +320,11 @@ export class MainGameScene extends Generic2DGameScene {
     document.removeEventListener("newTilePattern", this.handleNewTilePattern);
     document.removeEventListener(
       "resetTilePattern",
-      this.handleResetTilePattern
+      this.handleResetTilePattern,
     );
     document.removeEventListener(
       "difficultyChange",
-      this.handleDifficultyChange
+      this.handleDifficultyChange,
     );
     document.removeEventListener("toggleSolution", this.handleToggleSolution);
   }
@@ -337,7 +340,7 @@ export class MainGameScene extends Generic2DGameScene {
       this.lastKnownWindowSize.y == null
     ) {
       console.warn(
-        "lastKnownWindowSize is not properly initialized. Skipping resize handling."
+        "lastKnownWindowSize is not properly initialized. Skipping resize handling.",
       );
       return;
     } else {
