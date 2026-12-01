@@ -54,6 +54,9 @@ export const dispatchGameStartedEvent = (gameName: string) => {
  * @param gameName - The name of the game (e.g. "Better Boids").
  */
 export const dispatchCloseLoadingScreenEvent = (gameName: string) => {
+  // Remember the close request so a loading screen that mounts (or remounts)
+  // after this event still closes instead of covering the game forever.
+  document.documentElement.dataset.loadingScreenClosed = "true";
   document.dispatchEvent(
     new CustomEvent("closeLoadingScreen", {
       detail: {
