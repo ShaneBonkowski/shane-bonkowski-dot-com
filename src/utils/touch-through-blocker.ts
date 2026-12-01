@@ -48,6 +48,7 @@ export function installTouchThroughBlocker(): void {
     /* eslint-disable no-restricted-syntax */
     window.removeEventListener("pointerup", handlePointerUp);
     window.removeEventListener("pointercancel", handlePointerUp);
+    document.removeEventListener("visibilitychange", cleanup);
     /* eslint-enable no-restricted-syntax */
 
     if (touchThroughBlocker) {
@@ -78,5 +79,6 @@ export function installTouchThroughBlocker(): void {
   /* eslint-disable no-restricted-syntax */
   window.addEventListener("pointerup", handlePointerUp);
   window.addEventListener("pointercancel", handlePointerUp);
+  document.addEventListener("visibilitychange", cleanup);
   /* eslint-enable no-restricted-syntax */
 }

@@ -249,7 +249,9 @@ const SettingsContainer: React.FC = () => {
               id="boids-settings-description"
             >
               <h1>
-                {selectedSetting ? settingsConfig[selectedSetting].title : "Settings"}
+                {selectedSetting
+                  ? settingsConfig[selectedSetting].title
+                  : "Settings"}
               </h1>
               <p>
                 {selectedSetting
@@ -285,163 +287,163 @@ const SettingsContainer: React.FC = () => {
             tabIndex={0}
             aria-label="Settings controls"
           >
-              {/* Controls */}
-              <div
-                className="w-full p-4 landscape:p-8 landscape:pt-20"
-                id="boids-settings-controls"
-              >
-                {Object.entries(settingsConfig).map(([key, config]) => {
-                  const currentValue = settings[key as keyof typeof settings];
+            {/* Controls */}
+            <div
+              className="w-full p-4 landscape:p-8 landscape:pt-20"
+              id="boids-settings-controls"
+            >
+              {Object.entries(settingsConfig).map(([key, config]) => {
+                const currentValue = settings[key as keyof typeof settings];
 
-                  // Handle Boid Mix section rendering
-                  if (config.type === "section") {
-                    return (
-                      <div
-                        key={key}
-                        className="space-y-4"
-                        onPointerDown={() => setSelectedSetting(key)}
-                        onFocusCapture={() => setSelectedSetting(key)}
-                      >
-                        {/* Good Boids */}
-                        <div>
-                          <label
-                            htmlFor={`boids-slider-goodBoidCount`}
-                            className="block text-sm font-medium mb-2"
-                          >
-                            Good Boids: {settings.goodBoidCount}
-                          </label>
-                          <input
-                            id={`boids-slider-goodBoidCount`}
-                            type="range"
-                            min={0}
-                            max={MAX_BOIDS_PER_TYPE}
-                            step={1}
-                            value={settings.goodBoidCount}
-                            onChange={(e) => {
-                              settings.setGoodBoidCount(
-                                parseFloat(e.target.value),
-                              );
-                            }}
-                            className="game-interactive-control w-full"
-                          />
-                        </div>
-
-                        {/* Bad Boids */}
-                        <div>
-                          <label
-                            htmlFor={`boids-slider-badBoidCount`}
-                            className="block text-sm font-medium mb-2"
-                          >
-                            Bad Boids: {settings.badBoidCount}
-                          </label>
-                          <input
-                            id={`boids-slider-badBoidCount`}
-                            type="range"
-                            min={0}
-                            max={MAX_BOIDS_PER_TYPE}
-                            step={1}
-                            value={settings.badBoidCount}
-                            onChange={(e) => {
-                              settings.setBadBoidCount(
-                                parseFloat(e.target.value),
-                              );
-                            }}
-                            className="game-interactive-control w-full"
-                          />
-                        </div>
-
-                        {/* Obstacles */}
-                        <div>
-                          <label
-                            htmlFor={`boids-slider-obstacleCount`}
-                            className="block text-sm font-medium mb-2"
-                          >
-                            Obstacles: {settings.obstacleCount}
-                          </label>
-                          <input
-                            id={`boids-slider-obstacleCount`}
-                            type="range"
-                            min={0}
-                            max={MAX_BOIDS_PER_TYPE}
-                            step={1}
-                            value={settings.obstacleCount}
-                            onChange={(e) => {
-                              settings.setObstacleCount(
-                                parseFloat(e.target.value),
-                              );
-                            }}
-                            className="game-interactive-control w-full"
-                          />
-                        </div>
-
-                        <div className="text-xs text-gray-600 mt-2">
-                          Total:{" "}
-                          {settings.goodBoidCount +
-                            settings.badBoidCount +
-                            settings.obstacleCount}{" "}
-                          / {MAX_BOIDS_PER_TYPE * 3}
-                        </div>
-                      </div>
-                    );
-                  }
-
+                // Handle Boid Mix section rendering
+                if (config.type === "section") {
                   return (
                     <div
                       key={key}
-                      className={key === "alignmentFactor" ? "pt-4" : ""}
+                      className="space-y-4"
                       onPointerDown={() => setSelectedSetting(key)}
                       onFocusCapture={() => setSelectedSetting(key)}
                     >
-                      {config.type === "checkbox" ? (
+                      {/* Good Boids */}
+                      <div>
                         <label
-                          htmlFor={`boids-setting-${key}`}
-                          className="inline-flex items-center gap-4 py-4 text-sm font-medium"
+                          htmlFor={`boids-slider-goodBoidCount`}
+                          className="block text-sm font-medium mb-2"
                         >
-                          {config.title}
-                          {/* Make clickable area larger */}
-                          <input
-                            id={`boids-setting-${key}`}
-                            type="checkbox"
-                            checked={currentValue as boolean}
-                            onChange={(e) => {
-                              handleCheckboxChange(key, e.target.checked);
-                            }}
-                          />
+                          Good Boids: {settings.goodBoidCount}
                         </label>
-                      ) : (
-                        <>
-                          <label
-                            htmlFor={`boids-slider-${key}`}
-                            className="block text-sm font-medium mb-2"
-                          >
-                            {config.title}: {currentValue as number}
-                          </label>
-                          {/* Make clickable area larger */}
-                          <div className="pt-1 pb-2">
-                            <input
-                              id={`boids-slider-${key}`}
-                              type="range"
-                              min={config.lowerBound}
-                              max={config.upperBound}
-                              step={config.step}
-                              value={currentValue as number}
-                              onChange={(e) =>
-                                handleSliderChange(
-                                  key,
-                                  parseFloat(e.target.value),
-                                )
-                              }
-                              className="game-interactive-control w-full"
-                            />
-                          </div>
-                        </>
-                      )}
+                        <input
+                          id={`boids-slider-goodBoidCount`}
+                          type="range"
+                          min={0}
+                          max={MAX_BOIDS_PER_TYPE}
+                          step={1}
+                          value={settings.goodBoidCount}
+                          onChange={(e) => {
+                            settings.setGoodBoidCount(
+                              parseFloat(e.target.value),
+                            );
+                          }}
+                          className="game-interactive-control w-full"
+                        />
+                      </div>
+
+                      {/* Bad Boids */}
+                      <div>
+                        <label
+                          htmlFor={`boids-slider-badBoidCount`}
+                          className="block text-sm font-medium mb-2"
+                        >
+                          Bad Boids: {settings.badBoidCount}
+                        </label>
+                        <input
+                          id={`boids-slider-badBoidCount`}
+                          type="range"
+                          min={0}
+                          max={MAX_BOIDS_PER_TYPE}
+                          step={1}
+                          value={settings.badBoidCount}
+                          onChange={(e) => {
+                            settings.setBadBoidCount(
+                              parseFloat(e.target.value),
+                            );
+                          }}
+                          className="game-interactive-control w-full"
+                        />
+                      </div>
+
+                      {/* Obstacles */}
+                      <div>
+                        <label
+                          htmlFor={`boids-slider-obstacleCount`}
+                          className="block text-sm font-medium mb-2"
+                        >
+                          Obstacles: {settings.obstacleCount}
+                        </label>
+                        <input
+                          id={`boids-slider-obstacleCount`}
+                          type="range"
+                          min={0}
+                          max={MAX_BOIDS_PER_TYPE}
+                          step={1}
+                          value={settings.obstacleCount}
+                          onChange={(e) => {
+                            settings.setObstacleCount(
+                              parseFloat(e.target.value),
+                            );
+                          }}
+                          className="game-interactive-control w-full"
+                        />
+                      </div>
+
+                      <div className="text-xs text-gray-600 mt-2">
+                        Total:{" "}
+                        {settings.goodBoidCount +
+                          settings.badBoidCount +
+                          settings.obstacleCount}{" "}
+                        / {MAX_BOIDS_PER_TYPE * 3}
+                      </div>
                     </div>
                   );
-                })}
-              </div>
+                }
+
+                return (
+                  <div
+                    key={key}
+                    className={key === "alignmentFactor" ? "pt-4" : ""}
+                    onPointerDown={() => setSelectedSetting(key)}
+                    onFocusCapture={() => setSelectedSetting(key)}
+                  >
+                    {config.type === "checkbox" ? (
+                      <label
+                        htmlFor={`boids-setting-${key}`}
+                        className="inline-flex items-center gap-4 py-4 text-sm font-medium"
+                      >
+                        {config.title}
+                        {/* Make clickable area larger */}
+                        <input
+                          id={`boids-setting-${key}`}
+                          type="checkbox"
+                          checked={currentValue as boolean}
+                          onChange={(e) => {
+                            handleCheckboxChange(key, e.target.checked);
+                          }}
+                        />
+                      </label>
+                    ) : (
+                      <>
+                        <label
+                          htmlFor={`boids-slider-${key}`}
+                          className="block text-sm font-medium mb-2"
+                        >
+                          {config.title}: {currentValue as number}
+                        </label>
+                        {/* Make clickable area larger */}
+                        <div className="pt-1 pb-2">
+                          <input
+                            id={`boids-slider-${key}`}
+                            type="range"
+                            min={config.lowerBound}
+                            max={config.upperBound}
+                            step={config.step}
+                            value={currentValue as number}
+                            onChange={(e) =>
+                              handleSliderChange(
+                                key,
+                                parseFloat(e.target.value),
+                              )
+                            }
+                            className="game-interactive-control w-full"
+                          />
+                        </div>
+                      </>
+                    )}
+                  </div>
+                );
+              })}
             </div>
           </div>
+        </div>
       </GameUiWindow>
     </>
   );
