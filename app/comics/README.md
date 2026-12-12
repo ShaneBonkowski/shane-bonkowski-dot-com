@@ -1,40 +1,58 @@
-## Creating a new `comic` page
+## Publishing a comic
 
-### 1. Setup
+Each series has one page, one cover, and one home page card. Each installment has its own image, number, date, and direct link. Prepare the image first, then follow either [the steps for an existing series](#adding-a-comic-to-an-existing-series) or [the steps for a new series](#creating-a-new-series-or-a-one-off-comic).
 
-- Make sure you have a .png file for the original comic called e.g. `{comic-name}.png`.
-- For the actual comic, size does not matter. Only the cover image "thumbnail" needs to be a particular size. See below for details.
-- Store this in `/public/pngs`.
-- Use [image_convert.py](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_convert.py) to convert the image to a .webp image. Store this image in `/public/webps`. For comics, it is advised to convert with the `--lossless` flag, so that no detail is lost.
+### Prepare the comic image
 
-### 2. Create OR append the comic `page`.
+Install [file-utilities](https://github.com/ShaneBonkowski/file-utilities#installation) for the image commands. If you used a virtual environment, activate it before running the commands from the website root.
 
-If creating a new comic series, or a one-off comic:
+1. Save the full-size PNG in `public/pngs/comics/`. Only the series cover needs to be 500 × 422 pixels.
+2. Convert the comic to WebP using [image_convert](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_convert.py) with `--lossless` to keep lettering and linework sharp. This example uses a file named `my-comic-1.png`.
 
-- Duplicate one of the existing comic pages in `/app/comic`.
-- Rename the duplicated comic directory to `{comic-series-name}`.
-- Update the `comicMetadata` variable in the `page.tsx` with information about your new comic series.
-- Go into `/src/data/comic-data` and add a new entry in the `comicData` record for your new comic series. This is where in the future you can add any new comic into the series. In other words, each element in the list that corresponds your record is a comic in your series. For now, just add the first comic you intend to create here.
-- Update the `ComicContentLoader` call to use the record you added to `comicData`.
+   ```sh
+   image_convert public/pngs/comics/my-comic-1.png webp --lossless -o public/webps/comics/
+   ```
 
-If adding to an existing comic series:
+3. Use the WebP path, such as `/webps/comics/my-comic-1.webp`, for the comic's `imageUrl`. Record its actual pixel dimensions in `contentImageWidth` and `contentImageHeight`.
 
-- Add the information for your new "child" comic to top of the `/src/data/comic-data` record that corresponds to your series.
-- It should be as simple as that! No need to do any further steps!
+### Adding a comic to an existing series
 
-### 3. Create a cover image for the comic series.
+1. In [comic-data.ts](../../src/data/comic-data.ts), find the series and copy its newest entry to the top of the same array.
+2. Update the image path and dimensions, `captionOrTitle`, and `dateISO` (`YYYY/MM/DD`). The series card uses the most recent publication date.
+3. Set `comicNum` to one more than the highest number in the series. The reader uses these numbers for navigation and treats the highest number as the latest comic. Keep existing numbers unchanged so links to older comics still work.
+4. Run `npm run dev` and open the series with the new number in the URL. For example, use `/comics/southward-falls/?comic=27` for comic 27. Check the caption and image, then use the previous button to make sure it takes you to comic 26.
+5. Check the existing series card on the home page. It should keep its cover and use the latest publication date for sorting. The next build creates an RSS entry linking directly to the new comic. You can stop here.
 
-If creating a new comic series, or a one-off comic:
+### Creating a new series or a one-off comic
 
-- It is likely that your comic (or desired cover image) is not the required cover image size of 500x422.
-- Use [image_resize.py](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_resize.py) to convert **A DUPLICATE** of the existing .webp file you have in `/public/webps` of your comic to a 500x422 .webp image called e.g. `{comic-series-name}-cover-art.webp`. This will be the cover image for the comic series.
-- Or, you can have an entirely custom image for the cover image of the series. Up to you!
+#### 1. Add the series data
 
-### 4. Create a content box for the comic in `/src/data/content-box-data.ts`.
+In [comic-data.ts](../../src/data/comic-data.ts), choose a new key such as `my_series` and give it an array containing the first comic. Copy the fields from an existing entry and update the image path, dimensions, `captionOrTitle`, and `dateISO` (`YYYY/MM/DD`). Start with `comicNum: 1`. A one-off comic uses an array with one entry.
 
-If creating a new comic series, or a one-off comic:
+Keep track of both names as you work. In this example, `my_series` is the lookup key in the data files. The directory `my-series` gives readers the URL `/comics/my-series/`.
 
-- For comic series, the content box is populated in a slightly more unique way than other forms of content. It is advised to copy and paste an existing comic series and use that as a reference when making a new comic content box.
-- Fill in the data accordingly, updating the links, title, description, etc.
-- NOTE: This will link to the comic cover image for the series (e.g. `{comic-series-name}-cover-art.webp`), not the actual comic!
-- **IMPORTANT:** Make sure the `childDataKey` is provided! This is needed for mapping the comic series and children data sources together. This is just the key that was chosen for the record added to `comicData` above.
+#### 2. Create the series page
+
+1. Duplicate an existing directory under `app/comics/` and rename it, for example to `my-series`. In `page.tsx`, update the title, subtitle, and description in `comicMetadata`.
+2. Set `comicMetadata.firstComicShown` to choose which comic opens when the URL has no `?comic=` number. `"FIRST"` always opens the first comic and `"LAST"` opens the latest. Southward Falls uses `"FIRST_IF_NOT_SEEN_THEN_LAST"` to open the first comic until the reader has seen it, then the latest.
+3. Set the sharing URL with `export const metadata = createContentMetadata(comicMetadata, "/comics/my-series/");`. Replace `my-series` with the directory name.
+4. Pass `comicMetadata={comicMetadata}` and `childrenComicsData={comicData["my_series"]}` to `ComicContentLoader`. Use the key you chose in step 1.
+5. Keep the loader inside `Suspense` because it reads the comic number from the URL. See [Southward Falls](southward-falls/page.tsx) for an example of how to use the `fallback` prop to show a message while the comic loads.
+
+#### 3. Create the series cover
+
+Create a custom 500 × 422 WebP or use [image_resize](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_resize.py) to resize a copy of the first comic. Use a different output filename so the full-size comic stays intact.
+
+```sh
+image_resize public/webps/comics/my-comic-1.webp 500 422 -o public/webps/comics/my-series-cover-art.webp
+```
+
+Set `comicMetadata.coverImageUrl` to the series cover, for example `/webps/comics/my-series-cover-art.webp`.
+
+#### 4. Add the series to the home page
+
+1. Copy an existing comic series card to the top of `contentBoxData` in [content-box-data.ts](../../src/data/content-box-data.ts). Update its title, description, and search tags.
+2. Set `linkUrl` to the series route (for example, `/comics/my-series`) and `imageUrl` to the series cover.
+3. Set `childDataKey: "my_series"` using the key from step 1. The page reads `childrenComicsData`, while the RSS generator uses `childDataKey` to find the installments. A copied key can send subscribers entries from a different series even when the page looks right.
+4. Update the `comicData["my_series"]` lookup inside `dateISO` to use the same key. Keep the date calculation so the next installment automatically moves the series up the home page.
+5. Run `npm test` to check that the series exists and that the page and card use the same key. Run `npm run dev` and open the card to confirm the page displays the full-size comic. Check the date lookup yourself because the key check does not inspect that calculation.

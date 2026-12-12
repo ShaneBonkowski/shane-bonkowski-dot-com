@@ -51,9 +51,14 @@ export default function RootLayout({
       </Head>
       {/* Add components to the body of the website */}
       <body className="flex flex-col min-h-screen" id="website-body">
+        {/* Set --app-vh and --app-vw before React starts so the layout fits the
+            visible screen. Update them when the phone rotates or the browser
+            toolbar changes size. On game pages, apply the touch and scroll
+            rules immediately so they work even while the game is loading. */}
         <Script
           id="viewport-height"
           strategy="beforeInteractive"
+          // eslint-disable-next-line no-restricted-syntax -- This script contains only code we wrote. No user input is inserted.
           dangerouslySetInnerHTML={{
             __html: `
               (() => {
@@ -96,7 +101,8 @@ export default function RootLayout({
             `,
           }}
         />
-        {/* Add Google Analytics  */}
+        {/* Load Google Analytics and give it the current path so the first
+            page view is attributed to the page the visitor opened. */}
         <Script
           strategy="beforeInteractive"
           src={`https://www.googletagmanager.com/gtag/js?id=G-ZM9N1BE5ET`}
@@ -104,7 +110,7 @@ export default function RootLayout({
         <Script
           id="google-analytics"
           strategy="beforeInteractive"
-          // eslint-disable-next-line no-restricted-syntax
+          // eslint-disable-next-line no-restricted-syntax -- The browser passes the path to gtag as data. We never insert it into the script text.
           dangerouslySetInnerHTML={{
             __html: `
                   window.dataLayer = window.dataLayer || [];

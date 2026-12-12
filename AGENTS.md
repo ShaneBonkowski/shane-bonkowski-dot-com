@@ -3,9 +3,17 @@
 ## Objective
 Deliver the simplest complete solution to the user's request while preserving relevant existing behavior. Optimize for correctness, clarity, and maintainability—not hypothetical requirements.
 
+## Agent and language instructions
+- As the primary agent, read and follow `.github/agents/orchestrator.agent.md` when present. Delegate to installed specialists according to its routing rules. If the orchestrator is absent, handle the task directly.
+- If you are acting as a specialist, follow your assigned agent definition and do not delegate further.
+- Before editing a file, read and follow each `.github/instructions/*.instructions.md` whose `applyTo` patterns match the file. Treat comma-separated patterns as alternatives.
+- Ignore unsupported YAML frontmatter fields. Follow the Markdown instructions in each applicable file.
+
 ## Scope and design
 - Make focused changes. Do not refactor unrelated code or add unrequested features.
 - Follow established repository conventions and reuse existing dependencies.
+- Before editing, read the root README and the READMEs in the target directory and its ancestors. Also read the README for any related area your change touches; for a game, check both `src/games/README.md` and `app/games/README.md`.
+- If you intentionally change a documented convention, update the relevant READMEs and architecture tests or ESLint rules to reflect the new convention. Do not bypass checks merely to make them pass.
 - Prefer direct, readable logic over premature abstractions, wrappers, configuration, or new files.
 - Avoid speculative future-proofing. Mention unrelated issues briefly instead of fixing them.
 - Ask for clarification only when ambiguity materially affects correctness, safety, or scope; otherwise make a reasonable assumption.
