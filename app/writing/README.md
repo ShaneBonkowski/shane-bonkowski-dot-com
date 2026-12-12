@@ -1,8 +1,10 @@
 ## Creating a new `writing` page
 
+The document converter turns the story body into JSX that you can paste into `page.tsx`. You enter the title, author, and date separately so the page can display them once above the story. The home page card also has its own description and search tags.
+
 ### 0. Write the story in the required format
 
-This website uses a custom tool to convert `.docx` files into React components for seamless integration.
+Install [file-utilities](https://github.com/ShaneBonkowski/file-utilities#installation) for the document and image commands. If you used a virtual environment, activate it before running the commands.
 
 **Requirements:**
 
@@ -27,31 +29,42 @@ Shane Bonkowski
 - **Reminder:** Stories published here are typically "justified" or "centered". Make sure that the format of the text on the document makes sense prior to moving on to the next steps. If the text is "left" or "right" alignment, it is probably wrong.
 - **Export:** Save as `.docx` format and download locally.
 
-**Note:** The converter will automatically parse this header format and apply the appropriate styling to your story content. See the steps below for more information.
+Put the date on its own line using hyphens, as in `7-6-24`. The converter discards everything through the first paragraph containing a date in this format. If it finds no match, the header stays in the story body.
+
+Use blank lines consistently. If the converter finds a single blank paragraph between two blocks of text, it treats blank paragraphs as separators throughout the body. Consecutive lines within a block then become line breaks in one paragraph. This is useful for a poem with several lines per stanza. For prose, check that an accidental blank line hasn't combined several paragraphs.
 
 ### 1. Create the story `page`.
 
 - Duplicate one of the existing stories in `/app/writing`.
 - Rename the duplicated story directory to `{story-name}`.
-- Update the `storyMetadata` variable.
-- Replace the title, date, etc.
+- Enter the title, author (`subtitle`), date, and description in `storyMetadata` yourself. The converter only generates the story body.
+- Export `metadata` for the page title and sharing preview. For example, a story in `app/writing/my-story/` uses `export const metadata = createContentMetadata(storyMetadata, "/writing/my-story/");`.
+- Pass `storyMetadata.title` as the `pageName` for `ResumeScrollProgress`. The browser stores the reading position under that title. Leaving a copied title in place would make two stories share a saved position.
+- Place each `WrittenContentParagraphElement` directly inside a `WrittenContentParagraphGroup` within the loader. The group sets `isFirst` and `isLast` for you to remove extra space above and below the story. See [The Moon](the-moon/page.tsx) for an example of how to group several paragraphs and italicize one of them.
 
-**Converting content:**
+#### Convert and insert the story body
 
-- Delete all content between (and including) `<WrittenContentLoader {...storyMetadata}>` tags.
-- Run [docx_to_written_content.py](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/docx_to_written_content.py) on your `.docx` file.
-- Copy the generated React components from the output `.txt` file.
-- Paste them where you deleted the `<WrittenContentLoader>` content.
-
-**Note:** The converter automatically handles paragraph styling (`fontStyle`, `textAlign`) based on your document formatting.
+1. From the folder containing the exported document, run [docx_to_written_content](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/docx_to_written_content.py). For example, `docx_to_written_content my-story.docx` creates `my-story_written_content.txt` beside the document.
+2. Copy the entire generated block from the text file, including the opening and closing `WrittenContentLoader` tags.
+3. In `page.tsx`, replace the old loader and everything inside it with that block. Leave `ResumeScrollProgress` in place above the loader.
+4. Check that the new block starts with `<WrittenContentLoader {...storyMetadata}>` and that the generated `fontStyle` and `textAlign` values match your document.
+5. If a whole paragraph is bold, replace `fontStyle="bold"` with `className="font-bold"` on that paragraph. The converter uses `fontStyle` for whole paragraphs, but CSS controls bold text through font weight.
 
 ### 2. Create a cover image for the story.
 
-- Create a 500x422 .png image that will be the cover image for the story.
-- Use [image_resize.py](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_resize.py) to resize to 500x422 if needed.
-- Store this image in `/public/pngs`.
-- Use [image_convert.py](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_convert.py) to convert the image to a .webp image. Store this image in `/public/webps`.
+1. Save the PNG in `public/pngs/writing/`. If it is already 500 × 422 pixels, save it as `my-story.png` and run only the conversion command below. Otherwise, use [image_resize](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_resize.py) with `-o` to resize a copy and preserve the original.
+2. Use [image_convert](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_convert.py) to save the cover as a WebP. For example, run these commands from the website root for a larger source image.
+
+   ```sh
+   image_resize public/pngs/writing/my-story-original.png 500 422 -o public/pngs/writing/my-story.png
+   image_convert public/pngs/writing/my-story.png webp -o public/webps/writing/
+   ```
+
+3. In `storyMetadata`, set `coverImageUrl` to `/webps/writing/my-story.webp` for sharing previews. Set `contentImageUrl` to the image readers will see above the story. If you use the same cover, set `contentImageWidth` to `500` and `contentImageHeight` to `422`. If you use a different illustration, enter that illustration's actual dimensions.
 
 ### 3. Create a content box for the writing in `/src/data/content-box-data.ts`.
 
-- Fill in the data accordingly, updating the link to the image page, title, description, etc.
+1. Copy a story entry to the top of `contentBoxData` in [content-box-data.ts](../../src/data/content-box-data.ts). Update the title, description, `dateISO` (`YYYY/MM/DD`), and search tags.
+2. Set `linkUrl` to `/writing/{story-name}` and `imageUrl` to the WebP cover from step 2.
+3. Run `npm test` to check the card link, metadata, and paragraph structure. Run `npm run dev` and open the story from the home page. Compare the first and last paragraphs with the document, check the alignment and emphasis, and make sure the header appears only once.
+4. For a story long enough to scroll, check the saved reading position. For example, [The Moon](the-moon/page.tsx) uses `threshold={200}`. Scroll more than 200 pixels, leave the page, and reopen it in the same browser. Choose **Yes** when asked to pick up where you left off and check that you return to the saved position.

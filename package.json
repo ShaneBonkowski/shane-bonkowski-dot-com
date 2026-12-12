@@ -4,10 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "prebuild": "npm run lint && npm run test",
     "build": "next build",
     "postbuild": "tsx src/scripts/generate-rss.ts && tsx src/scripts/generate-sitemap.ts",
     "start": "next start",
-    "lint": "eslint app src"
+    "lint": "eslint app src tests",
+    "test": "node --test"
   },
   "dependencies": {
     "dompurify": "^3.4.17",

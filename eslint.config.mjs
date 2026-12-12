@@ -9,74 +9,76 @@ const compat = new FlatCompat({
   baseDirectory: __dirname,
 });
 
+// Explain what can go wrong and how to fix it where the developer sees the
+// warning. When a selector can't tell whether a safeguard exists, ask them to check.
+const customRulePrefix = "[Custom eslint.config.mjs rule] ";
+const browserGuardException =
+  "If this code already runs only in the browser, use `eslint-disable-next-line no-restricted-syntax` and explain where that is guaranteed.";
+
 // Shared rules that apply to all files
 const commonRestrictedSyntaxRules = [
   {
     selector: "BinaryExpression[operator='instanceof']",
-    message: `[Custom eslint.config.mjs rule] Avoid using 'instanceof'. Use duck 
-typing or alternative checks instead. There is a known issue with 'instanceof' 
-in Next.js local dev mode that can lead to unexpected behavior, especially with 
-Hot Module Replacement (HMR).
-    `,
+    message:
+      customRulePrefix +
+      "Avoid `instanceof`. During local Next.js development, Hot Module Replacement (HMR) can replace a class, causing `instanceof` to return `false` for objects created before the reload. " +
+      "Use duck typing by checking for the property or method you need. For example, use `typeof sprite?.play === 'function'` before calling `sprite.play()`.",
   },
   {
     selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
-    message: `[Custom eslint.config.mjs rule] Use of dangerouslySetInnerHTML 
-detected. Make sure to sanitize HTML with sanitizeHtml() instead of 
-DOMPurify.sanitize() to ensure client-side logic is handled properly. NOTE: 
-this is only allowed with client-side rendering (e.g. "use client") files. 
-Add eslint-disable comment if already protected upstream, or if dispositioned.`,
+    message:
+      customRulePrefix +
+      "`dangerouslySetInnerHTML` bypasses React's escaping and can expose users to cross-site scripting. Render plain text as `{text}`. " +
+      "For dynamic HTML, use `sanitizeHtml()` from `@/src/utils/sanitize` instead of calling `DOMPurify.sanitize()` directly. " +
+      "Sanitize and insert the HTML only in the browser, after mount. Next.js can prerender `'use client'` components on the server, where `sanitizeHtml()` returns the input unchanged. " +
+      "If the HTML was sanitized upstream or the content is a trusted static script, use `eslint-disable-next-line no-restricted-syntax` and explain why this specific use is safe.",
   },
   {
     selector:
       "JSXElement[children.length=0][closingElement][openingElement.name.name!=br]",
-    message: `[Custom eslint.config.mjs rule] Empty JSX elements should use 
-self-closing syntax (/>) instead of separate opening and closing tags.`,
+    message:
+      customRulePrefix +
+      "This JSX element has no children. Use a self-closing tag like `<Panel />` so readers can see at a glance that the element is empty.",
   },
   {
     selector:
       "JSXElement[children.length=1][closingElement] > JSXText[value=/^\\s*$/]",
-    message: `[Custom eslint.config.mjs rule] JSX elements containing only 
-whitespace should use self-closing syntax (/>).`,
+    message:
+      customRulePrefix +
+      "This JSX element contains only whitespace. Keep the same tag and make the spacing explicit. For example, use `<Panel />` for an empty panel or `<Panel>{' '}</Panel>` for a panel containing one space.",
   },
   {
     selector:
       "CallExpression[callee.object.name='localStorage'][callee.property.name=/^(getItem|setItem|removeItem|clear)$/]",
-    message: `[Custom eslint.config.mjs rule] localStorage usage detected. This 
-is not allowed with SSR. Any client-side code that uses localStorage must be 
-protected with a check for SSR. This means adding "if (typeof window === \\"undefined\\") return;" 
-upstream of any localStorage calls. Additional note for games: it is advised
-to use a 'dataStore' for game-specific data that interacts w/ localStorage. See
-examples in this codebase for more context. Add eslint-disable comment if already 
-protected upstream, or if dispositioned. `,
+    message:
+      customRulePrefix +
+      "`localStorage` is unavailable during server rendering (SSR). Move this call into `useEffect` or guard the function before accessing storage, for example with `if (typeof window === 'undefined') return;`. " +
+      "For game data, prefer the game's data store. See `src/games/cowpoke/game-data-store.ts` for an example of how to load saved settings with `getLocalStorage()`. " +
+      browserGuardException,
   },
   {
     selector: "MethodDefinition[kind='constructor']",
-    message: `[Custom eslint.config.mjs rule] use of 'constructor()' detected. 
-Class construction on this website should be handled client-side. To be safe, 
-it is heavily encouraged to add "if (typeof window === \\"undefined\\") return;" 
-at the beginning of the constructor for SSR protection. NOTE: If using "super()", 
-this must be called prior to returning. Add eslint-disable comment if already 
-protected upstream, or if dispositioned.`,
+    message:
+      customRulePrefix +
+      "Next.js can run constructors during the static build. If this class needs browser APIs, create it on the client or guard browser setup at the start of the constructor. For example, use `if (typeof window === 'undefined') return;`. " +
+      "In a subclass, call `super()` before returning early. If the constructor is safe on the server, use `eslint-disable-next-line no-restricted-syntax` and explain why.",
   },
   {
     selector: "MemberExpression[object.name='window']",
-    message: `'[Custom eslint.config.mjs rule] window' object usage detected. 
-Since this site is static, make sure to add "if (typeof window === \\"undefined\\") return;" 
-check before 'window' usage to prevent SSR errors. Add eslint-disable comment 
-if already protected, upstream or if dispositioned.`,
+    message:
+      customRulePrefix +
+      "Next.js prerenders this static site during the build. Even `'use client'` components can run on the server, where `window` is `undefined`. " +
+      "Access `window` in `useEffect` or an event handler, or guard the function before accessing it. For example, use `if (typeof window === 'undefined') return;` in a function that can return early. " +
+      browserGuardException,
   },
   {
     selector:
       "ExpressionStatement > CallExpression[callee.type='MemberExpression'][callee.object.name=/Store$/][callee.property.name=/^set[A-Z]/]",
-    message: `[Custom eslint.config.mjs rule] Store setter methods must be assigned to update local variables. 
-Example: 
-❌ gameDataStore.setPlayerHealth(newHealth);
-✅ this.health = gameDataStore.setPlayerHealth(newHealth);
-This enforces the pattern of keeping local properties in sync with store updates.
-This is a common source of bugs if not followed, since there is often a delay
-between store updates and local property updates. Add eslint-disable comment if 
-dispositioned.`,
+    message:
+      customRulePrefix +
+      "Assign the store setter's return value to the local property. Otherwise the next line can read a stale value while the local copy waits for a subscriber update. " +
+      "For example, when updating a score, replace `gameDataStore.setScore(newScore)` with `this.score = gameDataStore.setScore(newScore)`. " +
+      "If no local copy needs updating, use `eslint-disable-next-line no-restricted-syntax` and explain why.",
   },
 ];
 
@@ -87,18 +89,18 @@ const tsRestrictedSyntaxRules = [];
 const tsxRestrictedSyntaxRules = [
   {
     selector: "ExpressionStatement > CallExpression[callee.name='setTimeout']",
-    message: `[Custom eslint.config.mjs rule] setTimeout must be assigned to a variable or ref so 
-    it can be cleared on cleanup. See examples in this codebase for more context. 
-    Add eslint-disable comment if already protected.`,
+    message:
+      customRulePrefix +
+      "This `setTimeout` discards the timer ID, so its callback can still run after the component unmounts. Save the ID in a variable or ref. For example, pair `const id = setTimeout(update, 500);` with `clearTimeout(id);` during cleanup. " +
+      "See `src/games/game-template/components/UiOverlay.tsx` for an example of how to cancel a pending timer. If cleanup is already handled, explain how in an `eslint-disable-next-line no-restricted-syntax` comment.",
   },
   {
     selector:
       'JSXOpeningElement[name.name="input"]:has(JSXAttribute[name.name="type"][value.value="text"])',
-    message: `[Custom eslint.config.mjs rule] Text inputs should have an 'onKeyDown' 
-    handler for mobile keyboard management. This ensures proper virtual keyboard 
-    handling on mobile devices (such as hiding the keyboard when "submit" is 
-    pressed). See other uses of text inputs in this codebase for examples. Add 
-    eslint-disable comment if this has been addressed or dispositioned.`,
+    message:
+      customRulePrefix +
+      "Check that submitting this input dismisses the mobile keyboard so it doesn't cover the results. See `src/components/ContentSearchBar.tsx` for an example of how to handle Enter in `onKeyDown` and call `blur()` on mobile. " +
+      "This check flags every text input. If the input or form already handles submission, use `eslint-disable-next-line no-restricted-syntax` and explain how it dismisses the keyboard.",
   },
 ];
 
@@ -107,14 +109,21 @@ const tsxRestrictedSyntaxRulesNotAppDir = [
   {
     selector:
       "Program:not(:has(ExpressionStatement:first-child > Literal[value='use client']))",
-    message: `[Custom eslint.config.mjs rule] This file has no "use client" 
-directive, so it renders as a Server Component. That is fine (and preferred) for 
-purely presentational files. If this file uses hooks, event handlers, or browser 
-APIs, add "use client" at the top. Otherwise, if you are confident it does not 
-need it, add "/* eslint-disable no-restricted-syntax -- <reason> */" as the first 
-line of the file. NOTE: This does not apply to files in the '/app' directory.`,
+    message:
+      customRulePrefix +
+      "This check applies to `.tsx` files outside `app/`. Prefer Server Components for purely presentational markup. " +
+      "If this file needs client hooks, event handlers or browser APIs and has no parent client boundary, add `'use client'` above the imports. " +
+      "If no directive is needed, explain why on line 1, for example with `// eslint-disable-line no-restricted-syntax -- Only renders markup`. This keeps checks active on later lines.",
   },
 ];
+
+const sanitizerRestrictedImport = {
+  name: "dompurify",
+  allowTypeImports: true,
+  message:
+    customRulePrefix +
+    "Import `sanitizeHtml` from `@/src/utils/sanitize` instead of `DOMPurify` directly. The helper checks for a browser and preserves link attributes such as `target` and `rel`. It returns the input unchanged on the server, so never use it to make untrusted HTML safe there.",
+};
 
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
@@ -150,6 +159,40 @@ const eslintConfig = [
         "warn",
         ...commonRestrictedSyntaxRules,
         ...tsxRestrictedSyntaxRules,
+      ],
+    },
+  },
+  // Restrict DOMPurify imports to the shared sanitizer
+  {
+    files: ["app/**/*.{js,jsx,ts,tsx}", "src/**/*.{js,jsx,ts,tsx}"],
+    ignores: ["src/utils/sanitize.ts"],
+    rules: {
+      "no-restricted-imports": [
+        "error",
+        { paths: [sanitizerRestrictedImport] },
+      ],
+    },
+  },
+  // Apply additional Phaser import restrictions to game entry points
+  {
+    files: ["src/games/*/components/GameComponent.tsx"],
+    rules: {
+      // Flat-config rule options replace rather than merge earlier options, so
+      // repeat the sanitizer restriction alongside the game-specific rule.
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            sanitizerRestrictedImport,
+            {
+              name: "phaser",
+              allowTypeImports: true,
+              message:
+                customRulePrefix +
+                "A static Phaser import can load browser-only code during the Next.js build. Call `startPhaserGame` from `@/src/utils/phaser-loading` inside `useEffect` and return its cleanup function. If you only need types, use a type-only import such as `import type Phaser from 'phaser';`.",
+            },
+          ],
+        },
       ],
     },
   },

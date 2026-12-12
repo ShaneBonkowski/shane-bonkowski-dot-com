@@ -1,29 +1,73 @@
 ## Creating a new `art` page
 
-### 1. Setup
+Prepare two images. Readers see the full-size artwork when they open the page. The home page card and sharing preview use a smaller cover so you can choose a different crop without cutting anything off the artwork itself.
 
-- Make sure you have a .png file for the original artwork called e.g. `{art-name}.png`.
-- For the actual artwork, size does not matter. Only the cover image "thumbnail" needs to be a particular size. See below for details.
-- Store this in `/public/pngs`.
-- Use [image_convert.py](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_convert.py) to convert the image to a .webp image. Store this image in `/public/webps`. For art, it is advised to convert with the `--lossless` flag, so that no detail is lost.
+### 1. Prepare the full-size artwork
+
+Install [file-utilities](https://github.com/ShaneBonkowski/file-utilities#installation) for the image commands. If you used a virtual environment, activate it before running the commands from the website root.
+
+1. Save the original PNG in `public/pngs/art/`. Keep its original dimensions. Only the cover needs to be 500 × 422 pixels.
+2. Use [image_convert](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_convert.py) with `--lossless` to preserve fine details. Replace `my-art` in the examples with your artwork's filename without the extension.
+
+```sh
+image_convert public/pngs/art/my-art.png webp --lossless -o public/webps/art/
+```
 
 ### 2. Create the art `page`.
 
-- Duplicate one of the existing artwork pages in `/app/art`.
-- Rename the duplicated art directory to `{art-name}`.
-- Update the contents of the `imageMetadata`.
-- Make sure `artContent: true`.
-- If you want text included with the image, use the `WrittenContentParagraphGroup` tags like the `strange-love` artwork does for example.
-- If you just want the image to be shown, delete the `WrittenContentParagraphGroup` tags and their children if they are present. Should only have the `WrittenContentLoader` tag in this case.
-- Link to the **actual** art image that will be displayed on the page.
-- Make sure `width` and `height` match the **actual** size of the image.
+- Copy an existing artwork directory in `app/art/`, including its `page.tsx`. For example, [Quite the Leap](quite-the-leap/page.tsx) shows where to enter the image details for a portrait-oriented piece.
+- Rename the duplicated art directory to `{art-name}`, for example `my-art`.
+- Update `imageMetadata` with the title, artist (`subtitle`), description, date, and image details. Set `artContent: true` so the loader fits the artwork to the viewport and skips the reading-time estimate used for stories.
+- Set `contentImageUrl` to the full-size WebP, for example `/webps/art/my-art.webp`. Set `contentImageWidth` and `contentImageHeight` to its actual pixel dimensions. These tell the browser how much space to reserve while the image loads. For example, Quite the Leap uses `1080` and `1350` here even though its cover is 500 × 422.
+- Export `metadata` with the page's `/art/{art-name}/` path as shown below. Next.js uses this for the page title and sharing preview.
+- Pass `imageMetadata` to `WrittenContentLoader`. The loader already displays the title, subtitle, artwork, and date.
+
+#### Without a caption
+
+If you have no extra text to show below the artwork, remove the copied paragraph group and everything inside it. Use a self-closing loader as shown below. Even an empty group counts as content and would leave divider lines below the image.
+
+```tsx
+export const metadata = createContentMetadata(imageMetadata, "/art/my-art/");
+
+export default function Page() {
+  return <WrittenContentLoader {...imageMetadata} />;
+}
+```
+
+#### With a caption
+
+Keep the same `metadata` export. In `Page`, add a paragraph group inside the loader for the caption below the artwork.
+
+```tsx
+export default function Page() {
+  return (
+    <WrittenContentLoader {...imageMetadata}>
+      <WrittenContentParagraphGroup>
+        <WrittenContentParagraphElement>
+          A caption for the artwork.
+        </WrittenContentParagraphElement>
+      </WrittenContentParagraphGroup>
+    </WrittenContentLoader>
+  );
+}
+```
+
+For a second paragraph, add another `WrittenContentParagraphElement` right after the first one in the same group. Use the group even in the case of a single paragraph. An example of this can be seen in [Strange Love](strange-love/page.tsx).
+
+The group sets `isFirst` and `isLast` automatically. This keeps the spacing between paragraphs and removes extra space above and below the caption. Avoid wrapping the paragraphs in a `<div>` because the group would pass those settings to the `<div>` instead.
 
 ### 3. Create a cover image for the artwork.
 
-- It is likely that your artwork is not the required cover image size of 500x422.
-- Use [image_resize.py](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_resize.py) to convert **A DUPLICATE** of the existing .webp file you have in `/public/webps` of your artwork to a 500x422 .webp image called e.g. `{art-name}-cover-art.webp`. This will be the cover image for the artwork.
+Use [image_resize](https://github.com/ShaneBonkowski/file-utilities/blob/main/src/file_utilities/tools/image_resize.py) to make a 500 × 422 cover. Give `-o` a separate filename so resizing leaves the full-size artwork intact. The command stretches the input to those dimensions. If the proportions differ, crop a copy to the cover's proportions first and use that copy as the input.
+
+```sh
+image_resize public/webps/art/my-art.webp 500 422 -o public/webps/art/my-art-cover-art.webp
+```
+
+Set `imageMetadata.coverImageUrl` to `/webps/art/my-art-cover-art.webp` so sharing previews use the smaller image.
 
 ### 4. Create a content box for the art in `/src/data/content-box-data.ts`.
 
-- Fill in the data accordingly, updating the link to the image page, title, description, etc.
-- NOTE: This will link to the artwork cover image (e.g. `{art-name}-cover-art.webp`), not the actual artwork! The actual artworks and the cover image will typically be different sizes.
+1. Copy an artwork entry to the top of `contentBoxData` in [content-box-data.ts](../../src/data/content-box-data.ts). Update the title, description, `dateISO` (`YYYY/MM/DD`), and search tags.
+2. Set `linkUrl` to `/art/{art-name}` and `imageUrl` to the same cover path you used for `coverImageUrl`.
+3. Run `npm test` to check the metadata path, card link, and caption structure. Then run `npm run dev` and open the card on the home page. Check that the cover looks right at card size, that the full artwork is visible on the page, and that divider lines appear only when there is a caption.

@@ -1,21 +1,49 @@
 ## Games Source Code
 
-This directory contains the source code for games on the website, including the React Components, scenes, and specific styles for each game. The intent is to make each game as self-contained as possible within their directory.
+### Game Template
 
-## Game Template
+1. Copy [game-template](game-template/) to `src/games/<game-name>/`. Search the copy for `FIXME` and `game-template`. The imports start with `@/src/games/`, so copying the directory leaves them pointing at the original scene, components, styles, and data store. Update each path to use your game's directory.
+2. Copy `app/games/game-template/` to `app/games/<game-name>/`. Use the same directory name in both places so the page and game source stay paired.
+3. In the new `page.tsx`, import `GameComponent` from `@/src/games/<game-name>/components/GameComponent` and return `<GameComponent />`. See [the template page](../../app/games/game-template/page.tsx) for an example of how to render the game and set its metadata.
+4. Update the metadata path to `/games/<game-name>/`. Follow the [game page guide](../../app/games/README.md) to prepare the cover and add the home page card.
 
-There is an example of how to make a game in the `game-template` directory. Users should copy this template and use it as a framework to create their own games. The template provides a basic structure and necessary components to get started quickly.
+### Adapting the game
 
-Be sure to find all `FIXME` comments in the source code, which outline key areas to pay close attention to when creating a new game.
+Keep each game's scenes, components, styles, and data together in `src/games/<game-name>/`. This lets you change one game without changing another game's controls or appearance. Put reusable website components and utilities in `src/components` and `src/utils`.
 
-### Running the game on a local development server
+1. In your copy of [GameComponent](game-template/components/GameComponent.tsx), replace the instructions in `GameInfoContainer` and the `coverImage` on `GameLoadingScreen`. Adapt the optional overlay and settings to your game. Keep the element with `id="phaser-game"` because Phaser attaches its canvas there.
+2. In [the game stylesheet](game-template/styles/game.css), replace the template background image and give the body class a unique name such as `flip-tile-game-background`. Add that same class in `GameComponent`. Keep `game-background` in the name so cleanup can find and remove it when the player leaves.
+3. In [the main scene](game-template/scenes/main-game-scene.ts), keep the named export `MainGameScene`. The [Phaser loader](../utils/phaser-loading.ts) looks up that exact name in the imported module. Replace the sample ball setup in `create()` with your game's initial state.
+4. Once the scene is ready, call `dispatchCloseLoadingScreenEvent` and `dispatchGameStartedEvent` with your game's name. The [close helper](../events/game-events.ts) records the request before sending the event. That lets [GameLoadingScreen](../components/GameLoadingScreen.tsx) fade out even if the scene finished loading before React attached the listener.
 
-Run the following command to start the development server:
+### Starting and stopping Phaser
+
+Keep the scene import inside the client-side effect. Phaser needs browser APIs that are unavailable when Next.js generates the static page. For example, a game in `src/games/my-game/` would return this from its effect after setting the background.
+
+```tsx
+return startPhaserGame(
+  () => import("@/src/games/my-game/scenes/main-game-scene"),
+);
+```
+
+The `return` gives React the cleanup function. When a player navigates away, it destroys the running game or cancels startup if the scene is still loading. It also removes the game's background classes and clears the body's inline background color so the next page gets its own styling.
+
+### Sharing data with React
+
+For an example of how to keep a score display in sync, follow a ball being added in [the template scene](game-template/scenes/main-game-scene.ts). The scene calls `this.score = gameDataStore.setScore(this.balls.length)`. The [data store](game-template/game-data-store.ts) saves the score and notifies subscribers. [UseGameData](game-template/components/UseGameData.tsx) lets the React overlay read the new value.
+
+When adding subscriptions or input listeners, pair them with cleanup. The template uses `shutdown()` to unsubscribe from the store and `unsubscribeFromEvents()` to remove the pointer handler. Otherwise a player returning to the game can trigger the same action more than once.
+
+### Automated checks
+
+`npm test` checks the matching game directories and the entry points' shared component and lifecycle structure. ESLint also rejects static runtime imports of Phaser in game entry points. These are structural checks, not a substitute for reviewing cleanup or testing game behavior. If a game genuinely needs a different architecture, document the reason and update the checks deliberately rather than working around them.
+
+### Running the game locally
+
+From the repository root, start the development server.
 
 ```sh
 npm run dev
 ```
 
-Then, open a web browser and go to http://localhost:3000/games/game-template/ (or replace "game-template" with the name of your game).
-
-NOTE: If you are building your own game, you will also need to create a page for it. See the `app/games/README.md` for more information.
+Open [the template game](http://localhost:3000/games/game-template/) or replace `game-template` in the URL with your game's directory name. Check that the loading screen closes and the game responds to input. Navigate away and back to check that the previous game and its event handlers have been cleaned up.

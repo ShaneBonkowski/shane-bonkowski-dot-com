@@ -1,27 +1,25 @@
 ## Next.js App
 
-This directory organizes the main files and components for the Next.js application (Next.js App Router). It follows specific naming conventions to maintain consistency and readability, ensuring the codebase remains organized and easy to navigate.
-
 ### File Naming Conventions
 
-All app pages must be named `page.tsx`, placed within a directory named after the page (e.g., `app/about/page.tsx`).
+App Router pages are named `page.tsx`. Their directory determines the URL. For example, `app/main/about/page.tsx` is `/main/about/`. The home page is `app/page.tsx`.
 
-### React Components
+- Use PascalCase for React components, including the page itself. For example, `export default function Page() { ... }`.
+- Use camelCase for other functions, including event handlers and utilities. For example, `function fetchUserData() { ... }`.
 
-Use PascalCase for all React components, such as the main function that exports the contents of the page.
+### Site-wide structure
 
-Example:
+- [The root layout](layout.tsx) remains a server component so it can export metadata. Put interactive behavior in a client component inside the layout. For example, [PointerInputProvider](../src/components/PointerInputProvider.tsx) wraps the shared header, footer, cookie notice, route content, and client helpers so they agree on when to show hover effects as someone switches between touch and a mouse.
+- The layout already wraps the current route in `<main>`. Return the page's own content from `page.tsx` so each page shares the same header, footer, and main content area.
+- [The home page](page.tsx) uses [content box data](../src/data/README.md) for search, cards, and pagination.
+- The [main pages](main/README.md) and not-found page use the shared `written-content-container`.
 
-```js
-export default function About() { ... }
-```
+### Content pages
 
-### Function Naming Conventions
+For [stories](writing/README.md), [artwork](art/README.md), [comics](comics/README.md), and [games](games/README.md), export the result of `createContentMetadata` as `metadata`. Pass the page's data object and its route with a trailing slash. Next.js uses this export for the page title, description, and social previews.
 
-Use camelCase for regular JavaScript or TypeScript functions, including API handler functions and utilities.
+The [static export configuration](../next.config.ts) uses trailing slashes. For example, a story in `app/writing/the-moon/` passes `"/writing/the-moon/"` to `createContentMetadata`. Check this argument after copying a page. Renaming the folder changes where the page loads, but the old argument would still send the original URL to social sites.
 
-Example:
+If the page uses a loader, pass it the original data object. The [metadata helper](../src/utils/content-metadata.ts) uses `coverImageUrl` for previews, while the loader can display a different image on the page. See the [art guide](art/README.md#without-a-caption) for an example of how to use `imageMetadata` for both.
 
-```js
-function fetchUserData() { ... }
-```
+Run `npm test` from the repository root. The tests automatically pick up new pages in these four directories and check their metadata paths and home page links. Run `npm run dev` and open the page from its card to check the images and layout in a browser.
