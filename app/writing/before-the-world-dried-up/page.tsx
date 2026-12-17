@@ -12,6 +12,8 @@ const storyMetadata: WrittenContentMetadataProps = {
   date: "June 20, 2024",
   coverImageUrl: "/webps/writing/before-the-world-dried-up.webp",
   contentImageUrl: "/webps/writing/before-the-world-dried-up.webp",
+  contentImageAlt:
+    "An abandoned boat rests in the middle of a dry, rocky plain. There are mountains in the distance.",
   contentImageWidth: 500,
   contentImageHeight: 422,
 };

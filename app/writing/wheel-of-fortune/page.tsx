@@ -12,6 +12,8 @@ const storyMetadata: WrittenContentMetadataProps = {
   date: "February 10, 2026",
   coverImageUrl: "/webps/writing/wheel-of-fortune.webp",
   contentImageUrl: "/webps/writing/wheel-of-fortune.webp",
+  contentImageAlt:
+    "A golden snake and a red fox drape across opposite sides of a floating prize wheel marked with strange symbols. Two golden winged creatures flank it among the clouds.",
   contentImageWidth: 500,
   contentImageHeight: 422,
 };

@@ -5,7 +5,9 @@ tools: [read, search, edit, execute]
 user-invocable: true
 disable-model-invocation: false
 ---
+
 # Focused Debugger
+
 Follow AGENTS.md and applicable file-specific instructions.
 
 1. Capture the actual failure and expected behavior.

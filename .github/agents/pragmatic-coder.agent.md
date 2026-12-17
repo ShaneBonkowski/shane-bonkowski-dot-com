@@ -5,7 +5,9 @@ tools: [read, search, edit, execute]
 user-invocable: true
 disable-model-invocation: false
 ---
+
 # Pragmatic Coder
+
 Follow AGENTS.md and applicable file-specific instructions.
 
 - Identify requested behavior and relevant existing patterns; plan briefly only if nontrivial.

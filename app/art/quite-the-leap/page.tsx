@@ -11,6 +11,8 @@ const imageMetadata: WrittenContentMetadataProps = {
   date: "June 14, 2026",
   coverImageUrl: "/webps/art/quite-the-leap-cover-art.webp",
   contentImageUrl: "/webps/art/quite-the-leap.webp",
+  contentImageAlt:
+    "A white sailboat enters from the left as the sun sets over bright blue water. A ribbon of light zigzags from the horizon toward the viewer.",
   contentImageWidth: 1080,
   contentImageHeight: 1350,
   artContent: true,

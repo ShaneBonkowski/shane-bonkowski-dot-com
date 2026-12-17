@@ -62,6 +62,8 @@ Use blank lines consistently. If the converter finds a single blank paragraph be
 
 3. In `storyMetadata`, set `coverImageUrl` to `/webps/writing/my-story.webp` for sharing previews. Set `contentImageUrl` to the image readers will see above the story. If you use the same cover, set `contentImageWidth` to `500` and `contentImageHeight` to `422`. If you use a different illustration, enter that illustration's actual dimensions.
 
+4. Set `contentImageAlt` to a description of the illustration above the story. Screen readers use this alt text to describe the image to someone who cannot see it. Focus on the visual details and avoid repeating the story title because screen readers can read it from the page heading. For example, the alt text in [The Moon](the-moon/page.tsx) describes a golden moon with a face hanging between two towers.
+
 ### 3. Create a content box for the writing in `/src/data/content-box-data.ts`.
 
 1. Copy a story entry to the top of `contentBoxData` in [content-box-data.ts](../../src/data/content-box-data.ts). Update the title, description, `dateISO` (`YYYY/MM/DD`), and search tags.

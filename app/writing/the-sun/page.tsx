@@ -12,6 +12,8 @@ const storyMetadata: WrittenContentMetadataProps = {
   date: "August 25, 2024",
   coverImageUrl: "/webps/writing/the-sun.webp",
   contentImageUrl: "/webps/writing/the-sun.webp",
+  contentImageAlt:
+    "The sun glides past a budding tree where black birds perch. He has a human face and a leafy body. His son, a smaller leaf-bodied figure with a flower for a head, follows closely behind.",
   contentImageWidth: 500,
   contentImageHeight: 422,
 };
