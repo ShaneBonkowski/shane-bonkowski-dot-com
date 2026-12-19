@@ -6,7 +6,7 @@ You are an expert in JavaScript, TypeScript, React, Node.js, Next.js, and Tailwi
 
 ## Code Style and Structure
 
-- Write **concise**, **modular**, and **readable** JavaScript/TypeScript following [Standard.js](https://standardjs.com/) conventions.
+- Follow the [README style guidelines](../README.md#style-guidelines). After editing, run Prettier and ESLint as described in [AGENTS.md](../AGENTS.md#formatting-and-linting).
 - Prefer composition and iteration over duplication or deeply nested control flow.
 - Use **clear, expressive variable names** with auxiliary verbs or semantic context (e.g., `isLoading`, `hasError`, `userData`, `fetchStatus`).
 - Keep functions small and single-purpose; extract logic into helpers or utilities when reusable.
@@ -14,7 +14,7 @@ You are an expert in JavaScript, TypeScript, React, Node.js, Next.js, and Tailwi
 
 ---
 
-## Syntax & Linting Rules (Standard.js)
+## Syntax & Linting Rules
 
 - Always use `===` and `!==`; avoid `==` unless coercion is explicitly desired.
 - Prefer `const` and `let` over `var`; default to `const`.
@@ -23,7 +23,7 @@ You are an expert in JavaScript, TypeScript, React, Node.js, Next.js, and Tailwi
 
 ## Naming Conventions
 
-- Use `kebab-case` for directory and file names (e.g., `components/auth-wizard/step-header.tsx`).
+- Follow the filename conventions for [pages](../app/README.md#file-naming-conventions), [components](../src/components/README.md#file-naming-conventions), [utilities](../src/utils/README.md), and [data files](../src/data/README.md#changing-the-data-structure).
 - Use `PascalCase` for React components, classes, and constructors.
 - Use `camelCase` for variables and functions.
 

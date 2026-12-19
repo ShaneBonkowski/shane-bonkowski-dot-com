@@ -354,7 +354,7 @@ function readLocalBoxes() {
 const localBoxes = readLocalBoxes();
 
 test("local content box links match the published pages", () => {
-  // A page can build without appearing in search, on the home page or in RSS.
+  // A page can build without appearing in search, on the home page, or in RSS.
   // The game template is a working example that we deliberately keep unlisted.
   const published = pages
     .map(({ route }) => route)

@@ -1,6 +1,6 @@
 # Shane's Games (aka shane-bonkowski-dot-com)
 
-This is a collection of source code and content created by Shane Bonkowski for [shanebonkowski.com](https://shanebonkowski.com/), from writing, to art, to games and more.
+This repository contains the source code for [shanebonkowski.com](https://shanebonkowski.com/), along with Shane's writing, art, games, and more.
 
 Bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
@@ -13,7 +13,7 @@ This project uses the following technologies:
 
 ## Publishing content
 
-Start with the guide for what you're adding. Each one walks through the files to copy, the images to prepare, and how to check the result locally.
+Start with the guide that is designed for the particular piece of content you're adding. Each one walks through the files to copy, the images to prepare, and how to check the result locally.
 
 - [Stories](app/writing/README.md) covers converting a Word document into a story and preserving the reader's place.
 - [Artwork](app/art/README.md) explains how to show the full-size image with or without a caption and prepare a separate cover.
@@ -68,6 +68,20 @@ Each push to `main` starts a GitHub Actions workflow that builds the site and pu
 
 ## Style Guidelines
 
-Use `Prettier - Code Formatter` for JavaScript, HTML, and CSS. Follow the existing formatting and see the relevant folder README for local conventions, including [app pages](app/README.md), [game source](src/games/README.md), [shared components](src/components/README.md), and [content data](src/data/README.md).
+### Formatting and linting
 
-Use comments to explain decisions that someone editing the code could easily undo by mistake. For example, explain why a scene loads inside a browser effect and what would break if the import moved to the top of the file. If you deliberately change a convention, update the relevant README and the ESLint rule or architecture test that enforces it.
+Use the project's version of Prettier so your editor settings don't introduce unrelated changes. [`.prettierrc`](.prettierrc) sets CRLF line endings. The project uses Prettier's defaults for everything else, including two-space indentation, semicolons, and a preference for double quotes in JavaScript and TypeScript.
+
+You can use the `Prettier - Code Formatter` editor extension to format as you work. Otherwise, after editing, run Prettier from the repository root and pass only the files you changed. For example, if you changed the home page and its styles, run the following command to format both files:
+
+```bash
+npm run format -- app/page.tsx src/styles/globals.css
+```
+
+Then, run ESLint on the JavaScript and TypeScript files you changed to validate all lint rules. In this example, you would run `npx eslint app/page.tsx`. Note, running the build automatically runs ESLint, but it doesn't check Prettier formatting.
+
+### Readability
+
+Follow the naming and layout conventions in the README closest to the code you're editing. Start with [app pages](app/README.md) or the [source directory guide](src/README.md) to find the relevant instructions. If you deliberately change a convention, update the relevant README and the ESLint rule or architecture test that enforces it.
+
+As you code, it is important to add useful comments, especially in areas where the code is unique, brittle, or hard to follow. Where applicable, explain why a decision matters and what could break if someone changes that particular line.

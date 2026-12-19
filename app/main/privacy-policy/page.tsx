@@ -17,7 +17,7 @@ export default function Page() {
       <h1>Privacy Policy</h1>
       <p>
         This Privacy Policy describes Our policies and procedures on the
-        collection, use and disclosure of Your information when You use the
+        collection, use, and disclosure of Your information when You use the
         Service and tells You about Your privacy rights and how the law protects
         You.
       </p>
@@ -48,9 +48,9 @@ export default function Page() {
           or parts of our Service.
         </li>
         <li>
-          Affiliate means an entity that controls, is controlled by or is under
+          Affiliate means an entity that controls, is controlled by, or is under
           common control with a party, where &quot;control&quot; means ownership
-          of 50% or more of the shares, equity interest or other securities
+          of 50% or more of the shares, equity interest, or other securities
           entitled to vote for election of directors or other managing
           authority.
         </li>
@@ -60,7 +60,7 @@ export default function Page() {
         </li>
         <li>
           Company (referred to as either &quot;the Company&quot;,
-          &quot;We&quot;, &quot;Us&quot; or &quot;Our&quot; in this Agreement)
+          &quot;We&quot;, &quot;Us&quot;, or &quot;Our&quot; in this Agreement)
           refers to Shanes Games.
         </li>
         <li>
@@ -68,7 +68,7 @@ export default function Page() {
         </li>
         <li>
           Cookies are small files that are placed on Your computer, mobile
-          device or any other device by a website, containing the details of
+          device, or any other device by a website, containing the details of
           Your browsing history on that website among its many uses.
         </li>
         <li>Country refers to: California, United States</li>
@@ -80,7 +80,7 @@ export default function Page() {
         </li>
         <li>
           Device means any device that can access the Service such as a
-          computer, a cellphone or a digital tablet.
+          computer, a cellphone, or a digital tablet.
         </li>
         <li>GDPR refers to EU General Data Protection Regulation.</li>
         <li>
@@ -89,9 +89,10 @@ export default function Page() {
         </li>
         <li>
           For the purposes of GDPR, Personal Data means any information relating
-          to You such as a name, an identification number, location data, online
-          identifier or to one or more factors specific to the physical,
-          physiological, genetic, mental, economic, cultural or social identity.
+          to You, such as a name, an identification number, location data, an
+          online identifier, or one or more factors specific to the physical,
+          physiological, genetic, mental, economic, cultural, or social
+          identity.
         </li>
         <li>Service refers to the Application or the Website or both.</li>
         <li>
@@ -99,7 +100,7 @@ export default function Page() {
           data on behalf of the Company. It refers to third-party companies or
           individuals employed by the Company to facilitate the Service, to
           provide the Service on behalf of the Company, to perform services
-          related to the Service or to assist the Company in analyzing how the
+          related to the Service, or to assist the Company in analyzing how the
           Service is used. For the purpose of the GDPR, Service Providers are
           considered Data Processors.
         </li>
@@ -137,7 +138,7 @@ export default function Page() {
         Usage Data may include information such as Your Device&apos;s Internet
         Protocol address (e.g. IP address), browser type, browser version, the
         pages of our Service that You visit, the time and date of Your visit,
-        the time spent on those pages, unique device identifiers and other
+        the time spent on those pages, unique device identifiers, and other
         diagnostic data.
       </p>
       <p>
@@ -145,7 +146,7 @@ export default function Page() {
         collect certain information automatically, including, but not limited
         to, the type of mobile device You use, Your mobile device unique ID, the
         IP address of Your mobile device, Your mobile operating system, the type
-        of mobile Internet browser You use, unique device identifiers and other
+        of mobile Internet browser You use, unique device identifiers, and other
         diagnostic data.
       </p>
       <p>
@@ -234,7 +235,7 @@ export default function Page() {
           individual visitor. This is because the information collected is
           typically linked to a pseudonymous identifier associated with the
           device you use to access the Website. We may also use these Cookies to
-          test new pages, features or new functionality of the Website to see
+          test new pages, features, or new functionality of the Website to see
           how our users react to them.
         </li>
       </ul>
@@ -272,8 +273,8 @@ export default function Page() {
           a registered user.
         </li>
         <li>
-          For the performance of a contract: the development, compliance and
-          undertaking of the purchase contract for the products, items or
+          For the performance of a contract: the development, compliance, and
+          undertaking of the purchase contract for the products, items, or
           services You have purchased or of any other contract with Us through
           the Service.
         </li>
@@ -281,15 +282,15 @@ export default function Page() {
           To contact You: To contact You by email, telephone calls, SMS, or
           other equivalent forms of electronic communication, such as a mobile
           application&apos;s push notifications regarding updates or informative
-          communications related to the functionalities, products or contracted
+          communications related to the functionalities, products, or contracted
           services, including the security updates, when necessary or reasonable
           for their implementation.
         </li>
         <li>
-          To provide You with news, special offers and general information about
-          other goods, services and events which we offer that are similar to
-          those that you have already purchased or enquired about unless You
-          have opted not to receive such information.
+          To provide You with news, special offers, and general information
+          about other goods, services, and events which we offer that are
+          similar to those that you have already purchased or enquired about
+          unless You have opted not to receive such information.
         </li>
         <li>
           To manage Your requests: To attend and manage Your requests to Us.
@@ -304,9 +305,10 @@ export default function Page() {
         </li>
         <li>
           For other purposes: We may use Your information for other purposes,
-          such as data analysis, identifying usage trends, determining the
-          effectiveness of our promotional campaigns and to evaluate and improve
-          our Service, products, services, marketing and your experience.
+          such as analyzing data, identifying usage trends, determining the
+          effectiveness of our promotional campaigns, and evaluating and
+          improving our Service, products, services, marketing, and your
+          experience.
         </li>
       </ul>
       <p>We may share Your personal information in the following situations:</p>
@@ -327,12 +329,12 @@ export default function Page() {
           With Affiliates: We may share Your information with Our affiliates, in
           which case we will require those affiliates to honor this Privacy
           Policy. Affiliates include Our parent company and any other
-          subsidiaries, joint venture partners or other companies that We
+          subsidiaries, joint venture partners, or other companies that We
           control or that are under common control with Us.
         </li>
         <li>
           With business partners: We may share Your information with Our
-          business partners to offer You certain products, services or
+          business partners to offer You certain products, services, or
           promotions.- With other users: when You share personal information or
           otherwise interact in the public areas with other users, such
           information may be viewed by all users and may be publicly distributed
@@ -365,7 +367,7 @@ export default function Page() {
         Company&apos;s operating offices and in any other places where the
         parties involved in the processing are located. It means that this
         information may be transferred to and maintained on computers located
-        outside of Your state, province, country or other governmental
+        outside of Your state, province, country, or other governmental
         jurisdiction where the data protection laws may differ than those from
         Your jurisdiction.
       </p>
@@ -403,7 +405,7 @@ export default function Page() {
       <h2>Disclosure of Your Personal Data</h2>
       <h3>Business Transactions</h3>
       <p>
-        If the Company is involved in a merger, acquisition or asset sale, Your
+        If the Company is involved in a merger, acquisition, or asset sale, Your
         Personal Data may be transferred. We will provide notice before Your
         Personal Data is transferred and becomes subject to a different Privacy
         Policy.
@@ -442,7 +444,7 @@ export default function Page() {
       <h2>Detailed Information on the Processing of Your Personal Data</h2>
       <p>
         The Service Providers We use may have access to Your Personal Data.
-        These third-party vendors collect, store, use, process and transfer
+        These third-party vendors collect, store, use, process, and transfer
         information about Your activity on Our Service in accordance with their
         Privacy Policies.
       </p>
@@ -463,7 +465,7 @@ export default function Page() {
         You can opt-out of having made your activity on the Service available to
         Google Analytics by installing the Google Analytics opt-out browser
         add-on. The add-on prevents the Google Analytics JavaScript (ga.js,
-        analytics.js and dc.js) from sharing information with Google Analytics
+        analytics.js, and dc.js) from sharing information with Google Analytics
         about visits activity.
       </p>
       <p>
@@ -593,9 +595,9 @@ export default function Page() {
       </p>
       <ul>
         <li>
-          Request access to Your Personal Data. The right to access, update or
+          Request access to Your Personal Data. The right to access, update, or
           delete the information We have on You. Whenever made possible, you can
-          access, update or request deletion of Your Personal Data directly
+          access, update, or request deletion of Your Personal Data directly
           within Your account settings section. If you are unable to perform
           these actions yourself, please contact Us to assist You. This also
           enables You to receive a copy of the Personal Data We hold about You.
@@ -635,7 +637,7 @@ export default function Page() {
       </ul>
       <h3>Exercising of Your GDPR Data Protection Rights</h3>
       <p>
-        You may exercise Your rights of access, rectification, cancellation and
+        You may exercise Your rights of access, rectification, cancellation, and
         opposition by contacting Us. Please note that we may ask You to verify
         Your identity before responding to such requests. If You make a request,
         We will try our best to respond to You as soon as possible.
@@ -671,7 +673,7 @@ export default function Page() {
       </p>
       <p>
         We have no control over and assume no responsibility for the content,
-        privacy policies or practices of any third party sites or services.
+        privacy policies, or practices of any third party sites or services.
       </p>
       <h2>Changes to this Privacy Policy</h2>
       <p>
