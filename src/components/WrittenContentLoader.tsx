@@ -11,6 +11,7 @@ interface WrittenContentLoaderProps {
   subtitle: string;
   date: string;
   contentImageUrl: string;
+  contentImageAlt: string;
   contentImageWidth?: number;
   contentImageHeight?: number;
   artContent?: boolean;
@@ -22,6 +23,7 @@ const WrittenContentLoader: React.FC<WrittenContentLoaderProps> = ({
   subtitle,
   date,
   contentImageUrl,
+  contentImageAlt,
   contentImageWidth = 500,
   contentImageHeight = 422,
   artContent = false,
@@ -39,12 +41,14 @@ const WrittenContentLoader: React.FC<WrittenContentLoaderProps> = ({
     }
   }, [children, wordCount]);
 
+  // Use <article> so screen readers can identify this as a self-contained
+  // piece of content. Use aria-labelledby to announce its title, and omit
+  // aria-describedby to avoid reading the entire story up front.
   return (
-    <div
+    <article
       className={`max-w-3xl mx-auto written-content-container`}
       id={title.toLowerCase().replace(/\s+/g, "-")}
       aria-labelledby="story-content-title"
-      aria-describedby="story-content-body"
     >
       {/* Header */}
       <h1 id="story-content-title" className="text-center">
@@ -63,7 +67,7 @@ const WrittenContentLoader: React.FC<WrittenContentLoaderProps> = ({
       >
         <Image
           src={contentImageUrl}
-          alt={title}
+          alt={contentImageAlt}
           width={contentImageWidth}
           height={contentImageHeight}
           className="object-contain"
@@ -94,7 +98,7 @@ const WrittenContentLoader: React.FC<WrittenContentLoaderProps> = ({
       <p className="text-center text-secondary-text-color-light dark:text-secondary-text-color mt-0">
         {date}
       </p>
-    </div>
+    </article>
   );
 };
 

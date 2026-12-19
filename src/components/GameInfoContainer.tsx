@@ -6,7 +6,6 @@ import GameInfoWindow from "@/src/components/GameInfoWindow";
 import { dispatchMenuEvent } from "@/src/events/game-events";
 import { FaInfoCircle } from "react-icons/fa";
 import Fade from "@/src/components/Fade";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
 
 const GameInfoContainer: React.FC<{
   lightModeDark?: boolean;
@@ -39,8 +38,6 @@ const GameInfoContainer: React.FC<{
       onOpen();
     }
 
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(true);
 
     // no need to show tutorial text anymore since player has clicked the button
@@ -49,8 +46,6 @@ const GameInfoContainer: React.FC<{
   };
 
   const closeInfoWindow = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(false);
     dispatchMenuEvent("Info", "close");
   };
@@ -104,8 +99,7 @@ const GameInfoContainer: React.FC<{
             fadeType="out"
             duration={fadeOutDuration}
             onFadeComplete={() => setShowTutorialText(false)}
-            className="game-instructions-banner bg-green-500 text-white text-sm font-bold px-2 py-1 rounded-full pointer-events-none"
-            aria-live="polite"
+            className="game-instructions-banner bg-green-700 text-white text-sm font-bold px-2 py-1 rounded-full pointer-events-none"
           >
             {tutorialText}
           </Fade>
@@ -113,23 +107,19 @@ const GameInfoContainer: React.FC<{
 
         {/* Info button */}
         <GameIconButton
-          onPointerDown={openInfoWindow}
+          onClick={openInfoWindow}
           icon={<FaInfoCircle size={30} />}
-          ariaLabel="Game Information"
+          ariaLabel="Game instructions"
           className={`${isButtonVisible ? "" : "hidden"}`}
           lightModeDark={lightModeDark}
           darkModeLight={darkModeLight}
           whiteBackground={whiteBackground}
           blackShadow={blackShadow}
-          title="Game Information"
+          title="Game instructions"
         />
       </div>
 
-      <GameInfoWindow
-        isVisible={isVisible}
-        onClose={closeInfoWindow}
-        aria-label="Game information window"
-      >
+      <GameInfoWindow isVisible={isVisible} onClose={closeInfoWindow}>
         {children}
       </GameInfoWindow>
     </>

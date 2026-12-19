@@ -9,7 +9,6 @@ interface FadeProps {
   onFadeComplete?: (() => void) | null;
   className?: string;
   id?: string;
-  ariaLabel?: string;
   children: React.ReactNode;
 }
 
@@ -28,7 +27,6 @@ const Fade: React.FC<FadeProps> = ({
   onFadeComplete,
   className = "",
   id = "fade-component",
-  ariaLabel = "Fade component",
   children,
 }) => {
   const [visible, setVisible] = useState(fadeType === "in" ? false : true);
@@ -77,7 +75,6 @@ const Fade: React.FC<FadeProps> = ({
       `}
       style={{ transitionDuration: `${duration}ms` }}
       id={id}
-      aria-label={ariaLabel}
     >
       {children}
     </div>

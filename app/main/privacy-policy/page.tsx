@@ -12,7 +12,6 @@ export default function Page() {
     <div
       className="max-w-3xl mx-auto written-content-container"
       id={"privacy-policy"}
-      aria-label={`Page content for 'privacy-policy'`}
     >
       <h1>Privacy Policy</h1>
       <p>

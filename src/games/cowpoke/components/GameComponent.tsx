@@ -49,11 +49,7 @@ const GameComponent: React.FC = () => {
           }
         }}
       >
-        <div
-          className="written-content-container"
-          id={"info-window"}
-          aria-label={`Page content for 'info-window'`}
-        >
+        <div className="written-content-container" id={"info-window"}>
           <h1>Cowpoke</h1>
           <p>
             Follow&apos;n in the footsteps of Cowpoke Jack, you&apos;re

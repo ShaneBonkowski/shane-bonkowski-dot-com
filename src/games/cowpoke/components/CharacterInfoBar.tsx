@@ -45,7 +45,6 @@ export default function CharacterInfoBar({
     <div
       className={`interactive-control game-interactive-control relative w-full z-20 flex flex-col ${positionClasses}`}
       id="character-info-bar"
-      aria-label="Character Info Bar"
     >
       <span className="mb-1 leading-4 font-bold text-primary-text-color-light">
         {name}: lvl {level}

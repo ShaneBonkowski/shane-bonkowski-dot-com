@@ -22,7 +22,7 @@ const GameFakeIconButton: React.FC<GameFakeIconButtonProps> = ({
       className={`p-[8px] z-20 flex items-center justify-center ${
         invisible ? "invisible" : ""
       }`}
-      aria-label="Fake Button (Spacer)"
+      aria-hidden="true"
     >
       {icon ?? <FaUndo size={sizeFallback} />}
     </div>

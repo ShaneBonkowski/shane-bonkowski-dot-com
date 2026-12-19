@@ -8,7 +8,6 @@ import { GiRabbit, GiSnail, GiCoffin } from "react-icons/gi";
 import GameIconButton from "@/src/components/GameIconButton";
 import { UseGameData } from "@/src/games/cowpoke/components/UseGameData";
 import YesNoBox from "@/src/components/YesNoBox";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
 
 export default function UpperHud() {
   const [isVisible, setIsVisible] = useState(true);
@@ -34,14 +33,10 @@ export default function UpperHud() {
       setAutoMode(false);
     }
 
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setSelectGameOverVisible(true);
   };
 
   const onYesGameOver = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setSelectGameOverVisible(false);
 
     // Dispatch the event to end the game manually
@@ -49,8 +44,6 @@ export default function UpperHud() {
   };
 
   const onNoGameOver = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setSelectGameOverVisible(false);
   };
 
@@ -78,7 +71,6 @@ export default function UpperHud() {
         className={`cowpoke-upper-hud interactive-control game-interactive-control w-full max-w-[85vw] flex flex-row items-end justify-between p-2 gap-4 ${
           isVisible ? "" : "hidden"
         }`}
-        aria-label="Game upper HUD"
       >
         <CharacterInfoBar
           characterType={CHARACTER_TYPES.PLAYER}
@@ -88,28 +80,29 @@ export default function UpperHud() {
         <div
           className="flex flex-row items-center mb-1 gap-0"
           id="hud-controls"
-          aria-label="HUD controls"
         >
           <GameIconButton
-            onPointerDown={handleToggleAutoMode}
+            onClick={handleToggleAutoMode}
             icon={
               autoMode ? <FaHandPointer size={30} /> : <FaRobot size={30} />
             }
             ariaLabel="Toggle Auto Mode"
+            ariaPressed={autoMode}
             darkModeLight={true} // Use light mode colors even in dark mode since it looks better on the bkg
             title="Toggle Auto Mode"
             className="pb-0" // override from GameIconButton
           />
           <GameIconButton
-            onPointerDown={handleToggleFastMode}
+            onClick={handleToggleFastMode}
             icon={fastMode ? <GiSnail size={30} /> : <GiRabbit size={30} />}
             ariaLabel="Toggle Fast Mode"
+            ariaPressed={fastMode}
             darkModeLight={true} // Use light mode colors even in dark mode since it looks better on the bkg
             title="Toggle Fast Mode"
             className="pb-0" // override from GameIconButton
           />
           <GameIconButton
-            onPointerDown={handleTryToEndGame}
+            onClick={handleTryToEndGame}
             icon={<GiCoffin size={30} />}
             ariaLabel="End Game"
             darkModeLight={true} // Use light mode colors even in dark mode since it looks better on the bkg
@@ -139,6 +132,7 @@ export default function UpperHud() {
           onYes={onYesGameOver}
           onNo={onNoGameOver}
           id="select-end-game"
+          label="End game"
           gameOnly
         >
           <p className="text-left py-2 my-0">

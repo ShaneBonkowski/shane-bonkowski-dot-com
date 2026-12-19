@@ -70,14 +70,10 @@ const Header: React.FC = () => {
 
   return (
     <header
-      // 'app-mode' is necessary to prevent for example pinch-zooming on mobile
-      // devices, which breaks things on games. This is needed here because the
-      // header is used in games and other app-like experiences.
-      className={`z-50 app-mode pointer-events-none flex justify-between items-center ${
+      className={`z-50 pointer-events-none flex justify-between items-center ${
         isButtonVisible ? "" : "hidden"
-      } ${isGamesPath ? "fixed top-3 left-4" : "p-common-p sm:p-common-p-sm"}`}
+      } ${isGamesPath ? "app-mode fixed top-3 left-4" : "p-common-p sm:p-common-p-sm"}`}
       id="header"
-      aria-label="Header"
     >
       {/* Left Section: Logo & Title */}
       <Link
@@ -93,11 +89,10 @@ const Header: React.FC = () => {
           className={`shanes-games-logo space-x-1 sm:space-x-3 ${
             isGamesPath ? "p-[8px] pr-[12px]" : "p-[0px]"
           }`}
-          aria-label="Logo and title"
         >
           <Image
             src="/webps/mars-logo-small.webp"
-            alt="Logo"
+            alt=""
             width={120}
             height={120}
             className={`interactive-control ${
@@ -131,10 +126,13 @@ const Header: React.FC = () => {
       {!isGamesPath && (
         <nav
           className="pointer-events-auto flex space-x-1 sm:space-x-2"
-          aria-label="Navigation"
+          aria-label="Main"
         >
+          {/* The icon changes with the theme. aria-pressed tells screen
+              readers whether dark mode is currently on. */}
           <button
-            onPointerDown={toggleDarkMode}
+            onClick={toggleDarkMode}
+            aria-pressed={isDarkMode}
             className={`px-[6px] py-[10px] text-primary-text-color-light dark:text-primary-text-color ${
               isHoverable
                 ? "hover:text-secondary-text-color-light dark:hover:text-secondary-text-color"

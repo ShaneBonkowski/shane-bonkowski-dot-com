@@ -12,7 +12,6 @@ export default function Page() {
     <div
       className="max-w-3xl mx-auto written-content-container"
       id={"cookie-policy"}
-      aria-label={`Page content for 'cookie-policy'`}
     >
       <h1>Cookie Policy</h1>
       <p>

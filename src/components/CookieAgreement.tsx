@@ -4,9 +4,8 @@ import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import useIsGamesPath from "@/src/hooks/useIsGamesPath";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
 
-// Only returning visitors without a saved choice ever render the banner, so
+// Only visitors without a saved choice ever render the banner, so
 // keep its UI out of the initial bundle.
 const YesNoBox = dynamic(() => import("@/src/components/YesNoBox"));
 
@@ -19,8 +18,6 @@ const CookieAgreement: React.FC = () => {
     // eslint-disable-next-line no-restricted-syntax
     localStorage.setItem("cookieConsent", "true");
 
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(false);
   };
 
@@ -30,8 +27,6 @@ const CookieAgreement: React.FC = () => {
     localStorage.setItem("cookieConsent", "false");
     disableTracking();
 
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(false);
   };
 
@@ -68,8 +63,7 @@ const CookieAgreement: React.FC = () => {
         onYes={enableCookies}
         onNo={disableCookies}
         id="cookie-agreement"
-        aria-labelledby="cookie-agreement-title"
-        aria-describedby="cookie-agreement-description"
+        label="Cookie preferences"
       >
         <p id="cookie-agreement-description" className="text-left py-2 my-0">
           This website uses cookies to ensure you get the best experience. By

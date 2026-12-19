@@ -8,8 +8,10 @@ import GameUiWindow from "@/src/components/GameUiWindow";
 import { dispatchMenuEvent } from "@/src/events/game-events";
 import LootContainer from "@/src/games/cowpoke/components/LootContainer";
 import { UseGameData } from "@/src/games/cowpoke/components/UseGameData";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
 
+// Upgrades and equipment use a native click so players can confirm with
+// Enter or Space. Only the game controls that need an immediate response
+// handle pointer presses separately.
 const UpgradeButton = ({
   type,
   icon,
@@ -17,7 +19,7 @@ const UpgradeButton = ({
   upgradePoints,
   borderColor,
   textColor,
-  onPointerDown,
+  onUpgrade,
 }: {
   type: "Health" | "Damage" | "Combat" | "Element";
   icon: React.ReactNode;
@@ -25,10 +27,10 @@ const UpgradeButton = ({
   upgradePoints: number;
   borderColor: string;
   textColor: string;
-  onPointerDown: () => void;
+  onUpgrade: () => void;
 }) => (
   <button
-    onPointerDown={onPointerDown}
+    onClick={onUpgrade}
     disabled={upgradePoints <= 0}
     className={`
         game-interactive-control min-w-36 min-h-24 border-2 bg-black bg-opacity-50
@@ -43,13 +45,13 @@ const UpgradeButton = ({
       upgradePoints > 0 ? " - Click to upgrade!" : " - Need upgrade points"
     }`}
   >
-    <div className="text-lg mb-1">{icon}</div>
-    <div>Level {level}</div>
-    <div
+    <span className="text-lg mb-1">{icon}</span>
+    <span>Level {level}</span>
+    <span
       className={`text-xs ${upgradePoints > 0 ? textColor : "text-gray-400"}`}
     >
       {`+1 ${type}`}
-    </div>
+    </span>
   </button>
 );
 
@@ -136,15 +138,11 @@ const SettingsContainer: React.FC = () => {
       setAutoMode(false);
     }
 
-    // Prevent touch-through on mobile devices when the window opens.
-    installTouchThroughBlocker();
     setIsVisible(true);
     dispatchMenuEvent("Settings", "open");
   };
 
   const closeWindow = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(false);
     updateSeenLoot(); // Update seen loot before closing
     dispatchMenuEvent("Settings", "close");
@@ -220,7 +218,7 @@ const SettingsContainer: React.FC = () => {
     <>
       <div className="z-20 fixed bottom-3 left-3 flex flex-row items-center gap-2">
         <GameIconButton
-          onPointerDown={openWindow}
+          onClick={openWindow}
           icon={<FaCog size={30} />}
           ariaLabel="Settings"
           className={`min-w-14 min-h-14 ${isButtonVisible ? "" : "hidden"}`}
@@ -260,7 +258,7 @@ const SettingsContainer: React.FC = () => {
                 upgradePoints={playerUpgradePoints}
                 borderColor="border-green-500"
                 textColor="text-green-400"
-                onPointerDown={handlePermaHealthUpgrade}
+                onUpgrade={handlePermaHealthUpgrade}
               />
 
               <UpgradeButton
@@ -270,7 +268,7 @@ const SettingsContainer: React.FC = () => {
                 upgradePoints={playerUpgradePoints}
                 borderColor="border-red-500"
                 textColor="text-red-400"
-                onPointerDown={handlePermaDamageUpgrade}
+                onUpgrade={handlePermaDamageUpgrade}
               />
 
               <UpgradeButton
@@ -280,7 +278,7 @@ const SettingsContainer: React.FC = () => {
                 upgradePoints={playerUpgradePoints}
                 borderColor="border-purple-500"
                 textColor="text-purple-400"
-                onPointerDown={handlePermaElementUpgrade}
+                onUpgrade={handlePermaElementUpgrade}
               />
 
               <UpgradeButton
@@ -290,7 +288,7 @@ const SettingsContainer: React.FC = () => {
                 upgradePoints={playerUpgradePoints}
                 borderColor="border-blue-500"
                 textColor="text-blue-400"
-                onPointerDown={handlePermaCombatUpgrade}
+                onUpgrade={handlePermaCombatUpgrade}
               />
             </div>
           </div>
@@ -306,7 +304,7 @@ const SettingsContainer: React.FC = () => {
                   lootType="gun"
                   isEquipped={gunId === playerEquippedGunId}
                   isNew={isGunNew(gunId)}
-                  onPointerDown={() => handleEquipGun(gunId)}
+                  onEquip={() => handleEquipGun(gunId)}
                 />
               ))}
             </div>
@@ -323,7 +321,7 @@ const SettingsContainer: React.FC = () => {
                   lootType="hat"
                   isEquipped={hatId === playerEquippedHatId}
                   isNew={isHatNew(hatId)}
-                  onPointerDown={() => handleEquipHat(hatId)}
+                  onEquip={() => handleEquipHat(hatId)}
                 />
               ))}
             </div>

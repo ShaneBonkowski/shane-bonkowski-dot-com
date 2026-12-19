@@ -3,7 +3,6 @@
 import React, { useState, useEffect } from "react";
 import YesNoBox from "@/src/components/YesNoBox";
 import { debounce } from "@/src/utils/debounce";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
 
 interface ResumeScrollProgressProps {
   pageName: string;
@@ -36,8 +35,6 @@ const ResumeScrollProgress: React.FC<ResumeScrollProgressProps> = ({
       if (scrollValue > threshold) {
         setScrollProgress(scrollValue);
 
-        // Prevent touch-through on mobile devices when window is toggled.
-        installTouchThroughBlocker();
         setIsVisible(true);
       }
     }
@@ -69,17 +66,21 @@ const ResumeScrollProgress: React.FC<ResumeScrollProgressProps> = ({
   }, [pageName, threshold]);
 
   const handleYes = () => {
-    // eslint-disable-next-line no-restricted-syntax
-    window.scrollTo({ top: scrollProgress, behavior: "smooth" });
+    // Respect the reader's motion preference when returning to a long story.
+    // eslint-disable-next-line no-restricted-syntax -- Runs when the reader chooses Yes.
+    const reduceMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    // eslint-disable-next-line no-restricted-syntax -- Runs in the same browser click handler.
+    window.scrollTo({
+      top: scrollProgress,
+      behavior: reduceMotion ? "instant" : "smooth",
+    });
 
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(false);
   };
 
   const handleNo = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(false);
   };
 
@@ -92,8 +93,7 @@ const ResumeScrollProgress: React.FC<ResumeScrollProgressProps> = ({
         onNo={handleNo}
         id="resume-scroll-progress"
         bottomRight={true}
-        aria-labelledby="resume-scroll-progress-title"
-        aria-describedby="resume-scroll-progress-description"
+        label="Resume reading"
       >
         <p
           id="resume-scroll-progress-description"

@@ -136,6 +136,8 @@ export default function GameControls() {
       }`}
     >
       {/* Controls */}
+      {/* Use "instant" so that the action fires the moment the player presses
+          a choice, and holding the button longer can't change the outcome. */}
       <div className="h-8 flex flex-row gap-3 justify-center items-stretch">
         <MovingSliderBar
           sliderId={"win-element"}
@@ -149,7 +151,8 @@ export default function GameControls() {
         />
         <div className="flex flex-row gap-0 items-center justify-center">
           <GameIconButton
-            onPointerDown={selectRock}
+            instant
+            onClick={selectRock}
             icon={<GiRock size={30} />}
             ariaLabel="Select Rock"
             darkModeLight={true} // Want the black buttons this game! Since bkg is light.
@@ -162,7 +165,8 @@ export default function GameControls() {
             title="Shortcut: Press 1 for rock" // tooltip
           />
           <GameIconButton
-            onPointerDown={selectPaper}
+            instant
+            onClick={selectPaper}
             icon={<GiPaper size={30} />}
             ariaLabel="Select Paper"
             darkModeLight={true} // Want the black buttons this game! Since bkg is light.
@@ -175,7 +179,8 @@ export default function GameControls() {
             title="Shortcut: Press 2 for paper" // tooltip
           />
           <GameIconButton
-            onPointerDown={selectScissors}
+            instant
+            onClick={selectScissors}
             icon={<GiScissors size={30} />}
             ariaLabel="Select Scissors"
             darkModeLight={true} // Want the black buttons this game! Since bkg is light.
@@ -203,7 +208,8 @@ export default function GameControls() {
         />
         <div className="flex flex-row gap-0 items-center justify-center">
           <GameIconButton
-            onPointerDown={selectAttack}
+            instant
+            onClick={selectAttack}
             icon={<GiCrossedSwords size={30} />}
             ariaLabel="Select Attack"
             darkModeLight={true} // Want the black buttons this game! Since bkg is light.
@@ -216,7 +222,8 @@ export default function GameControls() {
             title="Shortcut: Press 1 to attack" // tooltip
           />
           <GameIconButton
-            onPointerDown={selectDefend}
+            instant
+            onClick={selectDefend}
             icon={<GiShield size={30} />}
             ariaLabel="Select Defend"
             darkModeLight={true} // Want the black buttons this game! Since bkg is light.
@@ -229,7 +236,8 @@ export default function GameControls() {
             title="Shortcut: Press 2 to defend" // tooltip
           />
           <GameIconButton
-            onPointerDown={selectCounter}
+            instant
+            onClick={selectCounter}
             icon={<GiSprint size={30} />}
             ariaLabel="Select Counter"
             darkModeLight={true} // Want the black buttons this game! Since bkg is light.

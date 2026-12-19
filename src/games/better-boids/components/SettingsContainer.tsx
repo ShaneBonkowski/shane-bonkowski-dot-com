@@ -7,7 +7,6 @@ import GameUiWindow from "@/src/components/GameUiWindow";
 import { dispatchMenuEvent } from "@/src/events/game-events";
 import { UseSettings } from "@/src/games/better-boids/components/UseSettings";
 import Image from "next/image";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
 import { MAX_BOIDS_PER_TYPE } from "@/src/games/better-boids/settings-store";
 
 type SettingConfig =
@@ -142,15 +141,11 @@ const SettingsContainer: React.FC = () => {
   };
 
   const openWindow = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(true);
     dispatchMenuEvent("Settings", "open");
   };
 
   const closeWindow = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(false);
     dispatchMenuEvent("Settings", "close");
   };
@@ -215,14 +210,14 @@ const SettingsContainer: React.FC = () => {
   return (
     <>
       <GameIconButton
-        onPointerDown={openWindow}
+        onClick={openWindow}
         icon={<FaCog size={30} />}
         ariaLabel="Settings"
         className={`fixed bottom-3 left-3 ${isButtonVisible ? "" : "hidden"}`}
         title="Settings"
       />
       <GameIconButton
-        onPointerDown={handleRefreshLayout}
+        onClick={handleRefreshLayout}
         icon={<FaSync size={30} />}
         ariaLabel="Refresh Layout"
         className={`fixed bottom-3 left-16 ${isButtonVisible ? "" : "hidden"}`}
@@ -298,6 +293,7 @@ const SettingsContainer: React.FC = () => {
                 // Handle Boid Mix section rendering
                 if (config.type === "section") {
                   return (
+                    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- Pressing anywhere in the Boid Mix group previews its description. Focusing any slider shows it too.
                     <div
                       key={key}
                       className="space-y-4"
@@ -388,6 +384,7 @@ const SettingsContainer: React.FC = () => {
                 }
 
                 return (
+                  // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- A press previews the setting before focus moves. Keyboard focus on the control shows the same preview.
                   <div
                     key={key}
                     className={key === "alignmentFactor" ? "pt-4" : ""}

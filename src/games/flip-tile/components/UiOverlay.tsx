@@ -87,11 +87,7 @@ const UiOverlay: React.FC = () => {
 
   return (
     // z-20 so that its behind z-30 windows, but above mostly everything else
-    <div
-      className={`z-20 ${isUiVisible ? "" : "hidden"}`}
-      id="ui-overlay"
-      aria-label="Game UI Overlay"
-    >
+    <div className={`z-20 ${isUiVisible ? "" : "hidden"}`} id="ui-overlay">
       {/* Score Text */}
       <div
         id="score-display-container"
@@ -112,21 +108,21 @@ const UiOverlay: React.FC = () => {
       <div
         id="tile-buttons"
         className="z-20 pointer-events-none w-full fixed bottom-3 gap-1 flex flex-row justify-center"
-        aria-label="Tile Buttons"
       >
         {/* Solution Toggle Button */}
         <GameIconButton
-          onPointerDown={handleToggleSolution}
+          onClick={handleToggleSolution}
           icon={
             solutionRevealed ? <FaEyeSlash size={30} /> : <FaEye size={30} />
           }
           ariaLabel="Toggle Solution"
+          ariaPressed={solutionRevealed}
           title="Toggle Solution"
         />
 
         {/* Tile Reset Button */}
         <GameIconButton
-          onPointerDown={handleResetTilePattern}
+          onClick={handleResetTilePattern}
           icon={<FaRedo size={30} />}
           ariaLabel="Reset Tiles"
           title="Reset Tiles"
@@ -134,7 +130,7 @@ const UiOverlay: React.FC = () => {
 
         {/* New Tile Layout Button */}
         <GameIconButton
-          onPointerDown={handleNewTilePattern}
+          onClick={handleNewTilePattern}
           icon={<FaThLarge size={30} />}
           ariaLabel="New Tile Layout"
           title="New Tile Layout"
@@ -145,7 +141,6 @@ const UiOverlay: React.FC = () => {
       <div
         id="difficulty-controls"
         className="z-20 fixed bottom-3 left-3 flex flex-col gap-1"
-        aria-label="Difficulty Selection"
       >
         {[
           { difficulty: "expert", icon: <FaStar size={30} /> },
@@ -154,7 +149,7 @@ const UiOverlay: React.FC = () => {
         ].map(({ difficulty, icon }) => (
           <GameIconButton
             key={difficulty}
-            onPointerDown={() => handleDifficultyChange(difficulty)}
+            onClick={() => handleDifficultyChange(difficulty)}
             icon={icon}
             ariaLabel={`Select ${difficulty} difficulty`}
             title={`Select ${difficulty} difficulty`}

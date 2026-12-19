@@ -8,7 +8,6 @@ import { dispatchMenuEvent } from "@/src/events/game-events";
 import { tileAndBackgroundColors } from "@/src/games/game-of-life/tile-utils";
 import { UseSettings } from "@/src/games/game-of-life/components/UseSettings";
 import { UseGameData } from "@/src/games/game-of-life/components/UseGameData";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
 
 const settingsConfig = {
   updateInterval: {
@@ -76,15 +75,11 @@ const SettingsContainer: React.FC = () => {
   const { discoMode, setDiscoMode } = UseGameData();
 
   const openWindow = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(true);
     dispatchMenuEvent("Settings", "open");
   };
 
   const closeWindow = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(false);
     dispatchMenuEvent("Settings", "close");
   };
@@ -146,7 +141,7 @@ const SettingsContainer: React.FC = () => {
   return (
     <>
       <GameIconButton
-        onPointerDown={openWindow}
+        onClick={openWindow}
         icon={<FaCog size={30} />}
         ariaLabel="Settings"
         className={`fixed bottom-3 left-3 ${isButtonVisible ? "" : "hidden"}`}
@@ -172,6 +167,7 @@ const SettingsContainer: React.FC = () => {
           >
             {Object.entries(settingsConfig).map(([key, config]) => {
               const currentValue = settings[key as keyof typeof settings];
+              const descriptionId = `game-of-life-description-${key}`;
 
               return (
                 <div key={key}>
@@ -182,6 +178,7 @@ const SettingsContainer: React.FC = () => {
                         <div className="pr-4 pb-2">
                           <input
                             id={`game-of-life-setting-${key}`}
+                            aria-describedby={descriptionId}
                             type="checkbox"
                             checked={currentValue as boolean}
                             onChange={(e) =>
@@ -196,7 +193,9 @@ const SettingsContainer: React.FC = () => {
                           {config.title}
                         </label>
                       </div>
-                      <label className="text-sm">{config.desc}</label>
+                      <span id={descriptionId} className="text-sm">
+                        {config.desc}
+                      </span>
                     </div>
                   ) : (
                     <div className="flex flex-col">
@@ -206,11 +205,14 @@ const SettingsContainer: React.FC = () => {
                       >
                         {config.title}: {currentValue as number}
                       </label>
-                      <label className="text-sm mb-2">{config.desc}</label>
+                      <span id={descriptionId} className="text-sm mb-2">
+                        {config.desc}
+                      </span>
                       {/* Make clickable area larger */}
                       <div className="py-4">
                         <input
                           id={`game-of-life-slider-${key}`}
+                          aria-describedby={descriptionId}
                           type="range"
                           min={config.lowerBound}
                           max={config.upperBound}

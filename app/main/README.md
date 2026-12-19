@@ -15,6 +15,6 @@ export const metadata = {
 };
 ```
 
-Wrap the page's `h1` and content in a `written-content-container` for consistent spacing. Give it an `aria-label` and an ID matching the page directory. When copying a page, update both so the old page name does not carry over. See the [About](about/page.tsx) and [Cookie Policy](cookie-policy/page.tsx) pages for examples of how to label the container and arrange headings and paragraphs inside it.
+Wrap the page's `h1` and content in a `written-content-container` for consistent spacing. Give the wrapper an ID matching the page directory. When copying a page, update the ID and heading. The heading identifies the page, so leave the layout `div` unlabeled. See the [About](about/page.tsx) and [Cookie Policy](cookie-policy/page.tsx) pages for examples of how to arrange headings and paragraphs inside the container.
 
-For each page under `app/main`, the architecture tests check the Open Graph settings and look for an `h1` inside a labeled `written-content-container`. The wrapper tag and the rest of the layout can vary by page.
+For each page under `app/main`, the architecture tests check the Open Graph settings and look for an `h1` inside a `written-content-container`. The wrapper tag and the rest of the layout can vary by page.

@@ -101,8 +101,11 @@ const Pagination: React.FC<PaginationProps> = ({
     }
   };
 
+  // Use nav instead of div to give screen reader users a way to jump straight to
+  // the page buttons and distinguish them from the navigation links in the header.
   return (
-    <div
+    <nav
+      aria-label="Content pages"
       className={`flex justify-center items-center py-common-p sm:py-common-p-sm mx-auto gap-1 ${className}`}
     >
       {/* Previous Arrow */}
@@ -112,7 +115,7 @@ const Pagination: React.FC<PaginationProps> = ({
         onClick={handlePrevious}
       />
 
-      {/* Page nummbers */}
+      {/* Page numbers */}
       {(() => {
         // Show neighbors and current
         const neighbors = [
@@ -180,7 +183,7 @@ const Pagination: React.FC<PaginationProps> = ({
         disabled={currentPage === totalPages}
         onClick={handleNext}
       />
-    </div>
+    </nav>
   );
 };
 

@@ -64,18 +64,18 @@ const GameLoadingScreen: React.FC<LoadingScreenProps> = ({
       // z-40 so its most of the way in the front.. but behind e.g. the header at z-50.
       className="app-mode fixed z-40 inset-0 flex items-center justify-center bg-black"
       id="game-loading-screen"
-      aria-label="Game loading screen"
     >
       {/* Game Logo Image */}
       <GameLogoImageWithBackgroundProps coverImage={coverImage} />
 
-      {/* Loading Text */}
+      {/* The dots animate while the game loads. Hide just the dots from
+          screen readers so each update doesn't announce "Loading" again. */}
       <p
         className="z-20 absolute text-left m-0 bottom-5 right-5 text-primary-text-color"
         style={{ width: "10ch", textAlign: "left" }} // Fixed width for consistent alignment
-        aria-live="polite"
+        role="status"
       >
-        Loading{loadingDots}
+        Loading<span aria-hidden="true">{loadingDots}</span>
       </p>
     </Fade>
   );

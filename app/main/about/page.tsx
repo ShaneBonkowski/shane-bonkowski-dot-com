@@ -9,11 +9,7 @@ export const metadata = {
 
 export default function Page() {
   return (
-    <div
-      className="max-w-3xl mx-auto written-content-container"
-      id={"about"}
-      aria-label={`Page content for 'about'`}
-    >
+    <div className="max-w-3xl mx-auto written-content-container" id={"about"}>
       <h1>Shane Bonkowski</h1>
       <h2>Engineering, Games, Art, Writing, and anything in between.</h2>
       <p>

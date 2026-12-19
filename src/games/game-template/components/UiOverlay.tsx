@@ -53,11 +53,7 @@ const UiOverlay: React.FC = () => {
 
   return (
     // z-20 so that its behind z-30 windows, but above mostly everything else
-    <div
-      className={`z-20 ${isUiVisible ? "" : "hidden"}`}
-      id="ui-overlay"
-      aria-label="Game UI Overlay"
-    >
+    <div className={`z-20 ${isUiVisible ? "" : "hidden"}`} id="ui-overlay">
       {/* Score Text */}
       <div
         id="score-display-container"

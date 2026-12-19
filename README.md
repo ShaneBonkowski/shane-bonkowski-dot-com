@@ -72,16 +72,18 @@ Each push to `main` starts a GitHub Actions workflow that builds the site and pu
 
 Use the project's version of Prettier so your editor settings don't introduce unrelated changes. [`.prettierrc`](.prettierrc) sets CRLF line endings. The project uses Prettier's defaults for everything else, including two-space indentation, semicolons, and a preference for double quotes in JavaScript and TypeScript.
 
-You can use the `Prettier - Code Formatter` editor extension to format as you work. Otherwise, after editing, run Prettier from the repository root and pass only the files you changed. For example, if you changed the home page and its styles, run the following command to format both files:
+You can use the `Prettier - Code Formatter` editor extension as you work. After editing, run Prettier from the repository root on the supported files you changed, including Markdown. For example, if you edited the home page and its styles, format both files with the following command.
 
 ```bash
 npm run format -- app/page.tsx src/styles/globals.css
 ```
 
-Then, run ESLint on the JavaScript and TypeScript files you changed to validate all lint rules. In this example, you would run `npx eslint app/page.tsx`. Note, running the build automatically runs ESLint, but it doesn't check Prettier formatting.
+Then run ESLint on the JavaScript and TypeScript files you changed, including tests. In this example, run `npx eslint app/page.tsx`. Use explicit paths for a focused check because `npm run lint` scans all of `app/`, `src/`, and `tests/`. The build runs ESLint but doesn't check Prettier formatting.
 
 ### Readability
 
 Follow the naming and layout conventions in the README closest to the code you're editing. Start with [app pages](app/README.md) or the [source directory guide](src/README.md) to find the relevant instructions. If you deliberately change a convention, update the relevant README and the ESLint rule or architecture test that enforces it.
 
-As you code, it is important to add useful comments, especially in areas where the code is unique, brittle, or hard to follow. Where applicable, explain why a decision matters and what could break if someone changes that particular line.
+Choose names that explain what a value represents, such as `isLoading` or `fetchStatus`. Prefer short functions and early returns when they make the main behavior easier to follow.
+
+Keep useful comments up to date. Explain why a decision matters or what could break if someone changes a line, especially when the code alone doesn't make that clear.
