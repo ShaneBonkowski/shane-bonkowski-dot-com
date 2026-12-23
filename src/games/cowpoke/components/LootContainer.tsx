@@ -15,7 +15,7 @@ interface LootContainerProps {
   lootType: "hat" | "gun";
   isEquipped: boolean;
   isNew?: boolean;
-  onPointerDown: () => void;
+  onEquip: () => void;
 }
 
 const LootContainer: React.FC<LootContainerProps> = ({
@@ -23,7 +23,7 @@ const LootContainer: React.FC<LootContainerProps> = ({
   lootType,
   isEquipped,
   isNew = false,
-  onPointerDown,
+  onEquip,
 }) => {
   const lootMap = lootType === "hat" ? HAT_LOOT_MAP : GUN_LOOT_MAP;
   const lootItem = lootMap[lootId];
@@ -46,7 +46,8 @@ const LootContainer: React.FC<LootContainerProps> = ({
   const isClickable = !isEquipped;
 
   return (
-    <div
+    <button
+      type="button"
       className={`
         max-w-48 max-h-48
         relative border-2 ${borderColorClass} bg-black bg-opacity-50
@@ -54,24 +55,28 @@ const LootContainer: React.FC<LootContainerProps> = ({
         ${isClickable ? "interactive-control game-interactive-control cursor-pointer" : "cursor-not-allowed"}
         flex flex-col items-center justify-center p-2
       `}
-      onPointerDown={isClickable ? onPointerDown : undefined}
+      onClick={onEquip}
+      aria-pressed={isEquipped}
+      disabled={isEquipped}
       title={`${lootItem.name} - ${RARITY[lootItem.rarity]}`}
     >
       {/* Top: Item Art + Stats */}
-      <div className={`flex flex-row items-center justify-center gap-2`}>
+      <span className={`flex flex-row items-center justify-center gap-2`}>
         {/* Left Panel */}
-        <div className={`flex flex-col items-center justify-center`}>
-          {/* Item Image: Using ImageCropper to crop the image to the specific region w/ loot */}
-          <div className="w-24 h-24 relative overflow-hidden flex items-center justify-center">
+        <span className={`flex flex-col items-center justify-center`}>
+          {/* ImageCropper crops the image to the specific region w/ loot.
+              Leave alt empty because the item name below already labels the
+              button, and screen readers would otherwise announce it twice. */}
+          <span className="w-24 h-24 relative overflow-hidden flex items-center justify-center">
             <ImageCropper
               src={lootItem.pathToWebp}
               autoCrop={true}
               padding={5}
-              alt={lootItem.name}
+              alt=""
               className=""
               draggable={false}
             />
-          </div>
+          </span>
 
           {/* Equipped Indicator */}
           {isEquipped && (
@@ -80,15 +85,15 @@ const LootContainer: React.FC<LootContainerProps> = ({
 
           {/* New Item Indicator */}
           {isNew && (
-            <div className="absolute top-0 right-0 bg-red-500 text-white text-xs px-1 rounded-bl">
+            <span className="absolute top-0 right-0 bg-red-500 text-white text-xs px-1 rounded-bl">
               New
-            </div>
+            </span>
           )}
-        </div>
+        </span>
         {/* Right Panel */}
-        <div className={`flex flex-col items-center justify-center`}>
+        <span className={`flex flex-col items-center justify-center`}>
           {/* Stats Overlay */}
-          <div className="top-0 right-0 text-right text-white text-xs flex flex-col">
+          <span className="top-0 right-0 text-right text-white text-xs flex flex-col">
             <span>{`DMG +${lootItem.addDmg}`}</span>
             <span>{`Health +${lootItem.addHealth}`}</span>
             <span>{`Combat +${lootItem.addCombat}`}</span>
@@ -96,14 +101,14 @@ const LootContainer: React.FC<LootContainerProps> = ({
             {lootItem.extraGizmo !== GIZMOS.NONE && (
               <span>{`Gizmo: ${GIZMOS[lootItem.extraGizmo]}`}</span>
             )}
-          </div>
-        </div>
-      </div>
+          </span>
+        </span>
+      </span>
       {/* Bottom: Item Name */}
       <span className="mt-2 text-xs text-center font-medium text-white">
         <b>{lootItem.name}</b>
       </span>
-    </div>
+    </button>
   );
 };
 

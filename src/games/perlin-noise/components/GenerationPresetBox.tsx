@@ -65,10 +65,10 @@ const GenerationPresetBox: React.FC<GenerationPresetBoxProps> = ({
           value={preset.name}
           onChange={onUpdateName}
           maxLength={16}
-          className="w-full p-2 text-center bg-transparent border-b border-transparent focus:border-gray-500 outline-none"
+          className="w-full p-2 text-center bg-transparent border-b border-transparent focus:border-gray-500"
         />
         <GameIconButton
-          onPointerDown={onReset}
+          onClick={onReset}
           icon={<FaUndo size={30} />}
           ariaLabel="Reset Preset"
           title="Reset Preset"
@@ -77,10 +77,11 @@ const GenerationPresetBox: React.FC<GenerationPresetBoxProps> = ({
 
       {/* Octaves Slider */}
       <div className="mb-4">
-        <label>Octaves: {preset.octaves}</label>
+        <label htmlFor="generation-octaves">Octaves</label>: {preset.octaves}
         {/* Make clickable area larger */}
         <div className="pt-2 pb-4">
           <input
+            id="generation-octaves"
             type="range"
             min="1"
             max="4"
@@ -100,12 +101,20 @@ const GenerationPresetBox: React.FC<GenerationPresetBoxProps> = ({
 
           return (
             <div key={tileType} className="flex flex-col">
-              <label>
-                {formatTileTypeName(tileType)}: {value.toFixed(2)}
-              </label>
+              {/* Keep the current value outside the label because the slider
+                  already reports its value to screen readers. This prevents
+                  the value from being announced twice and keeps the setting
+                  name consistent as the slider moves. */}
+              <div>
+                <label htmlFor={`threshold-${tileType}`}>
+                  {formatTileTypeName(tileType)}
+                </label>
+                : {value.toFixed(2)}
+              </div>
               {/* Make clickable area larger */}
               <div className="pt-2 pb-4">
                 <input
+                  id={`threshold-${tileType}`}
                   type="range"
                   min={min}
                   max={max}

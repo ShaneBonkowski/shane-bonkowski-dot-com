@@ -99,7 +99,7 @@ const GameInfoContainer: React.FC<{
             fadeType="out"
             duration={fadeOutDuration}
             onFadeComplete={() => setShowTutorialText(false)}
-            className="game-instructions-banner bg-green-700 text-white text-sm font-bold px-2 py-1 rounded-full pointer-events-none"
+            className="game-instructions-banner bg-green-500 text-white text-sm font-bold px-2 py-1 rounded-full pointer-events-none"
           >
             {tutorialText}
           </Fade>
