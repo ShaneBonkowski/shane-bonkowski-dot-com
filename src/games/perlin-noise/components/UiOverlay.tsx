@@ -121,57 +121,48 @@ const UiOverlay: React.FC = () => {
         isUiVisible ? "" : "hidden"
       }`}
       id="ui-overlay"
-      aria-label="Game UI Overlay"
     >
       {/* Controls */}
       <div className="flex flex-row items-center mx-auto gap-1 sm:gap-4 landscape:w-full landscape:justify-between landscape:px-20">
         <div className="flex flex-row items-center gap-1 sm:gap-4">
           <div className="flex flex-col">
             <GameIconButton
-              onPointerDown={() => setDiscoMode(!discoMode)}
+              onClick={() => setDiscoMode(!discoMode)}
               icon={
                 <GameToggleIcon
                   icon={<FaMagic size={30} />}
                   isActive={discoMode}
                 />
               }
-              ariaLabel={
-                discoMode ? "Turn off Disco Mode" : "Turn on Disco Mode"
-              }
+              ariaLabel="Disco mode"
               ariaPressed={discoMode}
               title="Toggle Disco Mode"
               lightModeDark={true}
               blackShadow={true}
             />
             <GameIconButton
-              onPointerDown={() => setTrippyMode(!trippyMode)}
+              onClick={() => setTrippyMode(!trippyMode)}
               icon={
                 <GameToggleIcon
                   icon={<FaDizzy size={30} />}
                   isActive={trippyMode}
                 />
               }
-              ariaLabel={
-                trippyMode ? "Turn off Trippy Mode" : "Turn on Trippy Mode"
-              }
+              ariaLabel="Trippy mode"
               ariaPressed={trippyMode}
               title="Toggle Trippy Mode"
               lightModeDark={true}
               blackShadow={true}
             />
             <GameIconButton
-              onPointerDown={() => setRandomGenMode(!randomGenMode)}
+              onClick={() => setRandomGenMode(!randomGenMode)}
               icon={
                 <GameToggleIcon
                   icon={<FaMountain size={30} />}
                   isActive={randomGenMode}
                 />
               }
-              ariaLabel={
-                randomGenMode
-                  ? "Turn off RandomGen Mode"
-                  : "Turn on RandomGen Mode"
-              }
+              ariaLabel="Random generation mode"
               ariaPressed={randomGenMode}
               title="Toggle RandomGen Mode"
               lightModeDark={true}
@@ -182,7 +173,8 @@ const UiOverlay: React.FC = () => {
           <div className="gap-0 sm:gap-1 grid grid-cols-3 grid-rows-3 mx-auto">
             <div /> {/* Empty Gap */}
             <GameIconButton
-              onPointerDown={() =>
+              instant
+              onClick={() =>
                 document.dispatchEvent(new CustomEvent("perlinWalkUp"))
               }
               icon={<FaArrowUp size={30} />}
@@ -193,7 +185,8 @@ const UiOverlay: React.FC = () => {
             />
             <div /> {/* Empty Gap */}
             <GameIconButton
-              onPointerDown={() =>
+              instant
+              onClick={() =>
                 document.dispatchEvent(new CustomEvent("perlinWalkLeft"))
               }
               icon={<FaArrowLeft size={30} />}
@@ -203,15 +196,17 @@ const UiOverlay: React.FC = () => {
               blackShadow={true} // Use a black shadow for the button
             />
             <GameIconButton
-              onPointerDown={handleToggleAutoPlay}
+              onClick={handleToggleAutoPlay}
               icon={autoPlay ? <FaPause size={30} /> : <FaRobot size={30} />}
-              ariaLabel="Toggle Auto Mode"
+              ariaLabel="Auto mode"
+              ariaPressed={autoPlay}
               title="Toggle Auto Mode"
               lightModeDark={true} // Use dark mode colors even in light mode since it looks better on the bkg
               blackShadow={true} // Use a black shadow for the button
             />
             <GameIconButton
-              onPointerDown={() =>
+              instant
+              onClick={() =>
                 document.dispatchEvent(new CustomEvent("perlinWalkRight"))
               }
               icon={<FaArrowRight size={30} />}
@@ -222,7 +217,8 @@ const UiOverlay: React.FC = () => {
             />
             <div /> {/* Empty Gap */}
             <GameIconButton
-              onPointerDown={() =>
+              instant
+              onClick={() =>
                 document.dispatchEvent(new CustomEvent("perlinWalkDown"))
               }
               icon={<FaArrowDown size={30} />}
@@ -271,6 +267,7 @@ const UiOverlay: React.FC = () => {
                 max={200}
                 step={1}
                 value={walkSpeedSliderValue}
+                aria-label="Walking speed"
                 onChange={handleWalkSpeedChange}
                 className="game-interactive-control z-20 w-full pointer-events-auto"
               />
@@ -295,6 +292,7 @@ const UiOverlay: React.FC = () => {
                 max={ZOOM_SLIDER_MAX}
                 step={1}
                 value={zoomSliderValue}
+                aria-label="Zoom"
                 onChange={handleZoomChange}
                 className="game-interactive-control z-20 w-full pointer-events-auto"
               />
