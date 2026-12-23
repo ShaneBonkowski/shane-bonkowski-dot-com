@@ -12,7 +12,7 @@ const TILE_ON_SCALE_FACTOR = 1.2;
 
 export class Tile extends GameObject {
   public scene: MainGameScene | null = null;
-  public gridSpaceLoc: Vec2;
+  public gridSpaceLoc: Vec2 = new Vec2(0, 0);
   public initialClickOnThisTile: boolean = false;
   public qtyLivingNeighbors: number = 0;
   public canClick: boolean = true;
@@ -31,12 +31,12 @@ export class Tile extends GameObject {
       false,
     );
 
-    this.gridSpaceLoc = new Vec2(gridX, gridY);
-
     // Return early during SSR/static generation (need to call super first)
     if (typeof window === "undefined") return;
 
     this.scene = scene;
+    this.gridSpaceLoc.x = gridX;
+    this.gridSpaceLoc.y = gridY;
 
     this.graphic = null;
     this.initTile();

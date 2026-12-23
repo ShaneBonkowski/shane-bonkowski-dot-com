@@ -22,6 +22,8 @@ For touch controls and scrollable menus, see [Touch gestures in games](../styles
 
 ### Starting and stopping Phaser
 
+Keep the `typeof window === "undefined"` guard at the start of game constructors, after `super(...)` in subclasses. Even if setup is simple today, this keeps future browser-only work out of server rendering and static builds. Field initializers run before the guard, so keep them safe to run on the server. See [Flip Tile](flip-tile/tile.ts) for an example of how to set coordinates after the guard without allocating a second vector.
+
 Keep the scene import inside the client-side effect. Phaser needs browser APIs that are unavailable when Next.js generates the static page. For example, a game in `src/games/my-game/` would return this from its effect after setting the background.
 
 ```tsx

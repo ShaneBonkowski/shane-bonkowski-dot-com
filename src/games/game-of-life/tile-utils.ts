@@ -196,6 +196,15 @@ export class gameOfLifeShape {
 export class tilespaceSet {
   public tilespace: Set<string> = new Set();
 
+  // eslint-disable-next-line no-restricted-syntax -- This constructor checks for window before any browser-only work.
+  constructor() {
+    // The field above creates the set before this code runs, so no further
+    // setup is needed today. We keep this guard for consistency with other
+    // game constructors. Add future browser-only code below it so the server
+    // skips that code when rendering pages or building the static site.
+    if (typeof window === "undefined") return;
+  }
+
   clear() {
     this.tilespace = new Set();
   }

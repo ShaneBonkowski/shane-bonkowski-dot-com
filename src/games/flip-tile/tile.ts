@@ -12,7 +12,7 @@ import { MainGameScene } from "@/src/games/flip-tile/scenes/main-game-scene";
 export class Tile extends GameObject {
   public scene: MainGameScene | null = null;
   public text: Phaser.GameObjects.Text | null = null;
-  public tileSpaceCoord: Vec2;
+  public tileSpaceCoord: Vec2 = new Vec2(0, 0);
   public gridSize: number = 0;
   public tileState: number = 0;
 
@@ -39,13 +39,13 @@ export class Tile extends GameObject {
       false,
     );
 
-    this.tileSpaceCoord = new Vec2(tileSpaceX, tileSpaceY);
-
     // Return early during SSR/static generation (need to call super first)
     if (typeof window === "undefined") return;
 
     // Store some attributes about this tile
     this.scene = scene;
+    this.tileSpaceCoord.x = tileSpaceX;
+    this.tileSpaceCoord.y = tileSpaceY;
     this.gridSize = gridSize;
     this.tileState = tileState;
 
