@@ -13,6 +13,8 @@ Keep each game's scenes, components, styles, and data together in `src/games/<ga
 
 Pass `onClick` to `GameIconButton`. See [Choosing when a button fires](../components/README.md#choosing-when-a-button-fires) for examples of when to add `instant` and why the template's settings button waits for release.
 
+For touch controls and scrollable menus, see [Touch gestures in games](../styles/README.md#touch-gestures-in-games) for when to use `app-mode` and how it affects zoom and scrolling.
+
 1. In your copy of [GameComponent](game-template/components/GameComponent.tsx), replace the instructions in `GameInfoContainer` and the `coverImage` on `GameLoadingScreen`. Adapt the optional overlay and settings to your game. Keep the element with `id="phaser-game"` because Phaser attaches its canvas there.
 2. In [the game stylesheet](game-template/styles/game.css), replace the template background image and give the body class a unique name such as `flip-tile-game-background`. Add that same class in `GameComponent`. Keep `game-background` in the name so cleanup can find and remove it when the player leaves.
 3. In [the main scene](game-template/scenes/main-game-scene.ts), keep the named export `MainGameScene`. The [Phaser loader](../utils/phaser-loading.ts) looks up that exact name in the imported module. Replace the sample ball setup in `create()` with your game's initial state.
@@ -38,7 +40,7 @@ When adding subscriptions or input listeners, pair them with cleanup. The templa
 
 ### Automated checks
 
-`npm test` checks the matching game directories and the entry points' shared component and lifecycle structure. ESLint also rejects static runtime imports of Phaser in game entry points. These are structural checks, not a substitute for reviewing cleanup or testing game behavior. If a game genuinely needs a different architecture, document the reason and update the checks deliberately rather than working around them.
+`npm test` checks the matching game directories and the entry points' shared component and lifecycle structure. These checks don't run Phaser, so verify startup and cleanup in the browser.
 
 ### Running the game locally
 

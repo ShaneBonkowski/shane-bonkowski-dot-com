@@ -5,7 +5,6 @@ import { FaCog, FaChevronRight, FaChevronLeft } from "react-icons/fa";
 import GameIconButton from "@/src/components/GameIconButton";
 import GameUiWindow from "@/src/components/GameUiWindow";
 import { dispatchMenuEvent } from "@/src/events/game-events";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
 import { UseSettings } from "@/src/games/perlin-noise/components/UseSettings";
 import { TileType } from "@/src/games/perlin-noise/tile-utils";
 import { DEFAULT_COLOR_PRESETS } from "@/src/games/perlin-noise/color-presets";
@@ -169,7 +168,7 @@ const GenerationPresetSettings: React.FC = () => {
       {/* Navigation Controls */}
       <div className="flex items-center gap-4 w-full">
         <GameIconButton
-          onPointerDown={handlePrevious}
+          onClick={handlePrevious}
           icon={<FaChevronLeft size={20} />}
           ariaLabel="Previous preset"
           title="Previous preset"
@@ -181,7 +180,7 @@ const GenerationPresetSettings: React.FC = () => {
           </span>
         </div>
         <GameIconButton
-          onPointerDown={handleNext}
+          onClick={handleNext}
           icon={<FaChevronRight size={20} />}
           ariaLabel="Next preset"
           title="Next preset"
@@ -312,7 +311,7 @@ const ColorPresetSettings: React.FC = () => {
       {/* Navigation Controls */}
       <div className="flex items-center gap-4 w-full">
         <GameIconButton
-          onPointerDown={handlePrevious}
+          onClick={handlePrevious}
           icon={<FaChevronLeft size={20} />}
           ariaLabel="Previous preset"
           title="Previous preset"
@@ -323,7 +322,7 @@ const ColorPresetSettings: React.FC = () => {
           </span>
         </div>
         <GameIconButton
-          onPointerDown={handleNext}
+          onClick={handleNext}
           icon={<FaChevronRight size={20} />}
           ariaLabel="Next preset"
           title="Next preset"
@@ -354,15 +353,11 @@ const SettingsContainer: React.FC = () => {
   const { showSpaceship, setShowSpaceship } = UseSettings();
 
   const openWindow = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(true);
     dispatchMenuEvent("Settings", "open");
   };
 
   const closeWindow = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(false);
     dispatchMenuEvent("Settings", "close");
   };
@@ -387,7 +382,7 @@ const SettingsContainer: React.FC = () => {
   return (
     <>
       <GameIconButton
-        onPointerDown={openWindow}
+        onClick={openWindow}
         icon={<FaCog size={30} />}
         ariaLabel="Settings"
         className={`fixed bottom-3 left-3 ${isButtonVisible ? "" : "hidden"}`}

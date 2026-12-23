@@ -4,9 +4,16 @@ The [root layout](../../app/layout.tsx) imports [globals.css](globals.css) once 
 
 ### Reusing shared styles
 
+- Start with the phone layout, then use Tailwind breakpoints for larger screens. Give neighboring controls enough padding to tap them separately. If several controls need the same set of classes, check for an existing shared style before adding one.
 - Use `written-content-container` for the shared spacing around written pages. See [About](../../app/main/about/page.tsx) for an example of how to add a page-specific width while keeping that spacing.
 - Use the `link` class on Next.js links to pick up the site's light and dark colors. Links underline on hover or press. The shared hover rules check `data-touch-input` so the underline doesn't stick after a tap.
 - Reuse the shared focus styles. They make keyboard focus easy to see and give subtler feedback for clicks and taps. [PointerInputProvider](../components/PointerInputProvider.tsx) tracks presses separately from hover so moving the mouse doesn't hide keyboard focus.
 - The root layout sets `--app-vh` and `--app-vw` to the visible viewport dimensions before React starts and updates them on resize and rotation. If you change a full-screen layout that uses these values, check it in both phone orientations.
 
 Keep game-specific styles in the corresponding [game directory](../games/README.md). For example, the [template stylesheet](../games/game-template/styles/game.css) scopes its background to a class on `body`. The game adds the class when it starts and cleanup removes it when the player leaves, so the background stays off the rest of the site.
+
+### Touch gestures in games
+
+Use `app-mode` on game controls and overlays where repeated taps or a pinch could zoom the page in the middle of a move. In [globals.css](globals.css), `touch-action: pan-x pan-y` allows horizontal and vertical scrolling while restricting touch zoom. On a scrollable menu, `overscroll-behavior: none` keeps a swipe at the edge from scrolling the page behind it.
+
+Keep normal browser zoom available on reading and artwork pages. See [Header](../components/Header.tsx) for an example of how to apply `app-mode` only on game routes. [GameZoomLock](../components/GameZoomLock.tsx) also blocks multi-touch zoom while `game-page-active` is set, so removing `app-mode` from one control won't restore pinch zoom across a game.

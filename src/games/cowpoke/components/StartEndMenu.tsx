@@ -10,7 +10,6 @@ import { dispatchMenuEvent } from "@/src/events/game-events";
 import { UseGameData } from "@/src/games/cowpoke/components/UseGameData";
 import YesNoBox from "@/src/components/YesNoBox";
 import { isMobileDevice } from "@/src/utils/heuristics";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
 
 const StartEndMenu: React.FC = () => {
   const {
@@ -59,9 +58,6 @@ const StartEndMenu: React.FC = () => {
   };
 
   const handleStartLoadingGame = useCallback(() => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
-
     // Clean up the player name before loading the game..
     // Do this here instead of in the input change handler
     // so that the name is only cleaned on submit.
@@ -82,14 +78,10 @@ const StartEndMenu: React.FC = () => {
   }, [localPlayerName, setPlayerName]);
 
   const handleTryToResetStats = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setResetStatsVisible(true);
   };
 
   const onYesReset = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setResetStatsVisible(false);
 
     // Reset the lifetime stats and permanent upgrades
@@ -97,13 +89,21 @@ const StartEndMenu: React.FC = () => {
   };
 
   const onNoReset = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setResetStatsVisible(false);
   };
 
   useEffect(() => {
     const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      // Enter is a global shortcut to start the game, but it also activates
+      // whichever button or link currently has keyboard focus. Ignore the
+      // shortcut when a dialog is open or a button or link is focused so
+      // pressing Enter doesn't perform both actions at once.
+      if (
+        resetStatsVisible ||
+        document.activeElement?.closest("button, a, dialog")
+      )
+        return;
+
       // Start game if Enter is pressed and the menu is visible. Do NOT do this
       // if on mobile, since there is a weird visual bug that can happen when
       // the game starts loading w/ keyboard visible
@@ -125,11 +125,14 @@ const StartEndMenu: React.FC = () => {
       document.removeEventListener("gameStarted", closeWindow);
       document.removeEventListener("keydown", handleGlobalKeyDown);
     };
-  }, [handleStartLoadingGame, isVisible]);
+  }, [handleStartLoadingGame, isVisible, resetStatsVisible]);
 
   useEffect(() => {
-    // Start counting down to auto-restart if enabled and on end menu
-    if (menuType === "end" && autoRestart && isVisible) {
+    // Start the three-second auto-restart countdown when the end menu
+    // is visible. Cancel the countdown while the reset stats confirmation
+    // is open so the game doesn't restart before the player can respond.
+    // Restart the countdown from three when the confirmation closes.
+    if (menuType === "end" && autoRestart && isVisible && !resetStatsVisible) {
       let count = 3;
       setCountdown(count);
 
@@ -160,7 +163,7 @@ const StartEndMenu: React.FC = () => {
         autoRestartIntervalRef.current = null;
       }
     };
-  }, [menuType, autoRestart, isVisible]);
+  }, [menuType, autoRestart, isVisible, resetStatsVisible]);
 
   return (
     <>
@@ -207,7 +210,7 @@ const StartEndMenu: React.FC = () => {
               value={localPlayerName}
               onChange={setLocalPlayerName}
               maxLength={10}
-              className="p-2 flex-grow bg-white dark:bg-white border-2 border-black text-primary-text-color-light focus:outline-none placeholder:text-secondary-text-color-light"
+              className="p-2 flex-grow bg-white dark:bg-white border-2 border-black text-primary-text-color-light placeholder:text-secondary-text-color-light"
             />
           )}
           {/* Cowpoke stats etc. only show on end screen */}
@@ -274,7 +277,7 @@ const StartEndMenu: React.FC = () => {
 
         {/* Start Loading Game Button */}
         <GameIconButton
-          onPointerDown={handleStartLoadingGame}
+          onClick={handleStartLoadingGame}
           icon={<FaPlay size={25} />}
           ariaLabel="Start Loading Game"
           title="Shortcut: Press Enter to begin" // tooltip
@@ -284,7 +287,7 @@ const StartEndMenu: React.FC = () => {
 
         {/* Reset Lifetime Stats Button */}
         <GameIconButton
-          onPointerDown={handleTryToResetStats}
+          onClick={handleTryToResetStats}
           icon={<FaRedo size={30} />}
           ariaLabel="Reset Lifetime Stats"
           darkModeLight={true} // Want the black buttons this game! Since bkg is light.
@@ -301,10 +304,11 @@ const StartEndMenu: React.FC = () => {
           onYes={onYesReset}
           onNo={onNoReset}
           id="reset-lifetime-stats"
+          label="Reset lifetime stats"
           gameOnly
         >
           <p className="text-left py-2 my-0">
-            Are you sure you want to reset your lifetime stats, perma upgrades
+            Are you sure you want to reset your lifetime stats, perma upgrades,
             and loot? This action cannot be undone.
           </p>
         </YesNoBox>

@@ -84,6 +84,14 @@ Then run ESLint on the JavaScript and TypeScript files you changed, including te
 
 Follow the naming and layout conventions in the README closest to the code you're editing. Start with [app pages](app/README.md) or the [source directory guide](src/README.md) to find the relevant instructions. If you deliberately change a convention, update the relevant README and the ESLint rule or architecture test that enforces it.
 
-Choose names that explain what a value represents, such as `isLoading` or `fetchStatus`. Prefer short functions and early returns when they make the main behavior easier to follow.
+Choose names that explain what a value represents, such as `isLoading` or `fetchStatus`. Use the same terms for the same concepts across related projects. Prefer short functions and early returns when they make the main behavior easier to follow.
 
-Keep useful comments up to date. Explain why a decision matters or what could break if someone changes a line, especially when the code alone doesn't make that clear.
+Group constants and types after imports when initialization order allows it. Keep local variables near their use and related methods together. Use blank lines to separate logical steps. Extract a helper when it makes the flow clearer or removes duplication. Leave unrelated code in place when making a focused change.
+
+Use numbered comments to guide readers through distinct steps in a long function. Keep the numbers and explanations current. Explain why a workaround, safeguard, or particular order matters and what could break if it changes. Skip comments that just repeat the code. Preserve useful comments, documentation, `TODO`s, and `FIXME`s until the issue is resolved or the explanation needs updating.
+
+### Documenting shared code
+
+Treat a function, component, or class that other code relies on as an API, even if it's internal. Before changing its behavior or signature, check callers and any classes that extend it. Fill in missing or outdated documentation on the definitions you change. Explain what callers need to provide, what they get back, and any side effects they need to handle.
+
+For hooks and lifecycle methods, explain who calls them, when they run, and who owns cleanup. For example, the [game startup guide](src/games/README.md#starting-and-stopping-phaser) explains why a React effect returns the cleanup function from `startPhaserGame`. If a method is designed to be overridden, describe what the override should do or return and when to call the base implementation.

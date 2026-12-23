@@ -89,11 +89,8 @@ export class MainGameScene extends Generic2DGameScene {
     this.discoModeLastUpdateTime = 0;
     this.autoPlayModeLastUpdateTime = 0;
 
-    this.livingTilespaceSet = new LivingTilespaceSet();
     this.updatePopulation(0);
     this.updateGeneration(0);
-
-    this.gestureManager = new GestureManager();
   }
 
   preload() {

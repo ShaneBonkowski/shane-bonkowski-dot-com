@@ -50,18 +50,16 @@ const ContentSearchBar: React.FC<ContentSearchBarProps> = ({
       className="flex items-stretch px-common-p sm:px-common-p-sm space-x-2 rounded-lg"
       id="content-search-bar"
       role="search"
-      aria-label="Content search bar"
     >
       {/* Dropdown for Content Type */}
       <Dropdown
         options={contentTypeOptions}
         selected={searchContentType}
         setSelected={setSearchContentType}
-        aria-label="Filter by content type"
-        title="Filter by Content Type"
+        title="Filter by content type"
       />
-      {/* Search Input */}
-      {/* eslint-disable-next-line no-restricted-syntax */}
+      {/* min-w-0 lets the input shrink beside the filter on narrow screens. */}
+      {/* eslint-disable-next-line no-restricted-syntax -- Enter dismisses the mobile keyboard below. */}
       <input
         type="text"
         ref={inputRef}
@@ -82,8 +80,8 @@ const ContentSearchBar: React.FC<ContentSearchBarProps> = ({
           }
         }}
         className="
-        p-2 w-full bg-button-color-light dark:bg-button-color  
-        text-primary-text-color-light dark:text-primary-text-color rounded-sm focus:outline-none 
+        p-2 min-w-0 w-full bg-button-color-light dark:bg-button-color
+        text-primary-text-color-light dark:text-primary-text-color rounded-sm
         placeholder:text-secondary-text-color-light dark:placeholder:text-secondary-text-color
         "
         style={{ fontSize: "16px" }} // Font size >= 16px on mobile prevents zooming
