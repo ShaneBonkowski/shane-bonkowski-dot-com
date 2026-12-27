@@ -366,9 +366,28 @@ body,
     min-height: 44px;
   }
 
-  input:focus-visible {
-    outline: 2px solid var(--control-accent);
+  /* Show a blue outline when someone uses the keyboard to navigate. */
+  html:not([data-pointer-focus])
+    :is(a, button, input, select, textarea, summary):focus-visible {
+    outline: 3px solid var(--control-accent);
     outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--control-surface);
+  }
+
+  /* Keep the system's focus outlines in high contrast mode. */
+  @media (forced-colors: none) {
+    /* Hide the focus outline after a click or tap. */
+    html[data-pointer-focus]
+      :is(a, button, input, select, option, textarea, summary):focus {
+      outline: none;
+    }
+
+    /* Keep a gray outline on text fields and dropdowns after a click or tap. */
+    html[data-pointer-focus]
+      :is(input[type="text"]:not([readonly]), select, textarea):focus {
+      outline: 2px solid var(--control-track);
+      outline-offset: 2px;
+    }
   }
 }
 
