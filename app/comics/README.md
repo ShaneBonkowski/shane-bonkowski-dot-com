@@ -15,10 +15,12 @@ Install [file-utilities](https://github.com/ShaneBonkowski/file-utilities#instal
 
 3. Use the WebP path, such as `/webps/comics/my-comic-1.webp`, for the comic's `imageUrl`. Record its actual pixel dimensions in `contentImageWidth` and `contentImageHeight`.
 
+4. Set `imageAlt` to a description of this installment. Screen readers use this alt text to describe the comic to someone who cannot see it. Include the action, dialogue in the image, and visual details the joke depends on. Avoid repeating `captionOrTitle` because screen readers can read the text below the comic. See Southward Falls #26 in [comic-data.ts](../../src/data/comic-data.ts) for an example of how the alt text describes the man's paintbrush and the black stripes dripping off the horse.
+
 ### Adding a comic to an existing series
 
 1. In [comic-data.ts](../../src/data/comic-data.ts), find the series and copy its newest entry to the top of the same array.
-2. Update the image path and dimensions, `captionOrTitle`, and `dateISO` (`YYYY/MM/DD`). The series card uses the most recent publication date.
+2. Update the image path and dimensions, `imageAlt`, `captionOrTitle`, and `dateISO` (`YYYY/MM/DD`). The series card uses the most recent publication date.
 3. Set `comicNum` to one more than the highest number in the series. The reader uses these numbers for navigation and treats the highest number as the latest comic. Keep existing numbers unchanged so links to older comics still work.
 4. Run `npm run dev` and open the series with the new number in the URL. For example, use `/comics/southward-falls/?comic=27` for comic 27. Check the caption and image, then use the previous button to make sure it takes you to comic 26.
 5. Check the existing series card on the home page. It should keep its cover and use the latest publication date for sorting. The next build creates an RSS entry linking directly to the new comic. You can stop here.
@@ -27,7 +29,7 @@ Install [file-utilities](https://github.com/ShaneBonkowski/file-utilities#instal
 
 #### 1. Add the series data
 
-In [comic-data.ts](../../src/data/comic-data.ts), choose a new key such as `my_series` and give it an array containing the first comic. Copy the fields from an existing entry and update the image path, dimensions, `captionOrTitle`, and `dateISO` (`YYYY/MM/DD`). Start with `comicNum: 1`. A one-off comic uses an array with one entry.
+In [comic-data.ts](../../src/data/comic-data.ts), choose a new key such as `my_series` and give it an array containing the first comic. Copy the fields from an existing entry and update the image path, dimensions, `imageAlt`, `captionOrTitle`, and `dateISO` (`YYYY/MM/DD`). Start with `comicNum: 1`. A one-off comic uses an array with one entry.
 
 Keep track of both names as you work. In this example, `my_series` is the lookup key in the data files. The directory `my-series` gives readers the URL `/comics/my-series/`.
 

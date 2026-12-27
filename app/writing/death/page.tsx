@@ -12,6 +12,8 @@ const storyMetadata: WrittenContentMetadataProps = {
   date: "September 10, 2024",
   coverImageUrl: "/webps/writing/death.webp",
   contentImageUrl: "/webps/writing/death.webp",
+  contentImageAlt:
+    "A black-cloaked reaper on a white horse approaches a man with a skull for a head. He is begging for mercy. In the distance, the sun hangs between two towers.",
   contentImageWidth: 500,
   contentImageHeight: 422,
 };

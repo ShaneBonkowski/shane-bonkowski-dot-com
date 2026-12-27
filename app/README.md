@@ -4,8 +4,7 @@
 
 App Router pages are named `page.tsx`. Their directory determines the URL. For example, `app/main/about/page.tsx` is `/main/about/`. The home page is `app/page.tsx`.
 
-- Use PascalCase for React components, including the page itself. For example, `export default function Page() { ... }`.
-- Use camelCase for other functions, including event handlers and utilities. For example, `function fetchUserData() { ... }`.
+- Use PascalCase for the page component, as in `export default function Page() { ... }`. See [naming components and helpers](../src/components/README.md#naming-components-and-helpers) for examples of how to distinguish a component from a function it calls.
 
 ### Site-wide structure
 

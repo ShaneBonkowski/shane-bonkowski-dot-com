@@ -31,11 +31,7 @@ const GameComponent: React.FC = () => {
       {/* UI */}
       <SettingsContainer />
       <GameInfoContainer>
-        <div
-          className="written-content-container"
-          id={"info-window"}
-          aria-label={`Page content for 'info-window'`}
-        >
+        <div className="written-content-container" id={"info-window"}>
           <h1>Better Boids</h1>
           <p>
             The{" "}

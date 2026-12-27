@@ -12,6 +12,8 @@ const storyMetadata: WrittenContentMetadataProps = {
   date: "October 11, 2025",
   coverImageUrl: "/webps/writing/the-devil.webp",
   contentImageUrl: "/webps/writing/the-devil.webp",
+  contentImageAlt:
+    "A towering red golem-like figure wrapped in leather straps stands behind two pale, futuristic figures chained by their ankles to separate posts.",
   contentImageWidth: 500,
   contentImageHeight: 422,
 };

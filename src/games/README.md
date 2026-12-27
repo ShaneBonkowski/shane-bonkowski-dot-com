@@ -11,12 +11,18 @@
 
 Keep each game's scenes, components, styles, and data together in `src/games/<game-name>/`. This lets you change one game without changing another game's controls or appearance. Put reusable website components and utilities in `src/components` and `src/utils`.
 
+Pass `onClick` to `GameIconButton`. See [Choosing when a button fires](../components/README.md#choosing-when-a-button-fires) for examples of when to add `instant` and why the template's settings button waits for release.
+
+For touch controls and scrollable menus, see [Touch gestures in games](../styles/README.md#touch-gestures-in-games) for when to use `app-mode` and how it affects zoom and scrolling.
+
 1. In your copy of [GameComponent](game-template/components/GameComponent.tsx), replace the instructions in `GameInfoContainer` and the `coverImage` on `GameLoadingScreen`. Adapt the optional overlay and settings to your game. Keep the element with `id="phaser-game"` because Phaser attaches its canvas there.
 2. In [the game stylesheet](game-template/styles/game.css), replace the template background image and give the body class a unique name such as `flip-tile-game-background`. Add that same class in `GameComponent`. Keep `game-background` in the name so cleanup can find and remove it when the player leaves.
 3. In [the main scene](game-template/scenes/main-game-scene.ts), keep the named export `MainGameScene`. The [Phaser loader](../utils/phaser-loading.ts) looks up that exact name in the imported module. Replace the sample ball setup in `create()` with your game's initial state.
 4. Once the scene is ready, call `dispatchCloseLoadingScreenEvent` and `dispatchGameStartedEvent` with your game's name. The [close helper](../events/game-events.ts) records the request before sending the event. That lets [GameLoadingScreen](../components/GameLoadingScreen.tsx) fade out even if the scene finished loading before React attached the listener.
 
 ### Starting and stopping Phaser
+
+Keep the `typeof window === "undefined"` guard at the start of game constructors, after `super(...)` in subclasses. Even if setup is simple today, this keeps future browser-only work out of server rendering and static builds. Field initializers run before the guard, so keep them safe to run on the server. See [Flip Tile](flip-tile/tile.ts) for an example of how to set coordinates after the guard without allocating a second vector.
 
 Keep the scene import inside the client-side effect. Phaser needs browser APIs that are unavailable when Next.js generates the static page. For example, a game in `src/games/my-game/` would return this from its effect after setting the background.
 
@@ -36,7 +42,7 @@ When adding subscriptions or input listeners, pair them with cleanup. The templa
 
 ### Automated checks
 
-`npm test` checks the matching game directories and the entry points' shared component and lifecycle structure. ESLint also rejects static runtime imports of Phaser in game entry points. These are structural checks, not a substitute for reviewing cleanup or testing game behavior. If a game genuinely needs a different architecture, document the reason and update the checks deliberately rather than working around them.
+`npm test` checks the matching game directories and the entry points' shared component and lifecycle structure. These checks don't run Phaser, so verify startup and cleanup in the browser.
 
 ### Running the game locally
 
@@ -47,3 +53,5 @@ npm run dev
 ```
 
 Open [the template game](http://localhost:3000/games/game-template/) or replace `game-template` in the URL with your game's directory name. Check that the loading screen closes and the game responds to input. Navigate away and back to check that the previous game and its event handlers have been cleaned up.
+
+Try the game menus with a mouse, touch, and a keyboard. Check that using a menu doesn't also trigger actions in the game behind it. See the [component guide](../components/README.md#checking-an-interactive-component) for how to check keyboard focus and screen reader support.

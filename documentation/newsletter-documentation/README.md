@@ -15,7 +15,7 @@ The site publishes one file at a stable address. An RSS reader checks that addre
 
 ### Why the feed and sitemap have different entries
 
-The feed answers “What was published?” The sitemap lists pages that the build exported. This matters for comics because each series has one page and many installments.
+The feed answers "What was published?" The sitemap lists pages that the build exported. This matters for comics because each series has one page and many installments.
 
 For example, Southward Falls #26 has its own feed entry pointing to `/comics/southward-falls/?comic=26`. The sitemap lists `/comics/southward-falls/` once. Publishing #27 adds a feed entry without creating another route. The feed also uses the full link as the entry identifier (`guid`), so keep published comic numbers stable.
 

@@ -52,7 +52,6 @@ const GamePreventPortraitOrLandscapeMode: React.FC<
     <div
       className="app-mode fixed z-40 inset-0 flex items-center justify-center bg-black"
       id="prevent-portrait-landscape-mode"
-      aria-label="Prevent Portrait or Landscape Mode"
     >
       {/* Game Logo Image */}
       <GameLogoImageWithBackground coverImage={coverImage} />

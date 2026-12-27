@@ -80,7 +80,6 @@ export default function Feed({
       className={`app-mode z-20 w-full ${
         isVisible ? "" : "hidden"
       } p-2 flex flex-col gap-1 cowpoke-panel-white border border-black overflow-y-auto ${heightClass}`}
-      aria-label="Feed Container"
     >
       {feedList.map((item, i) =>
         // Render a horizontal line for "LINE" messages, otherwise render the message

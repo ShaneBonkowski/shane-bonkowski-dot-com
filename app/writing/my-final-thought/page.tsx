@@ -12,6 +12,8 @@ const storyMetadata: WrittenContentMetadataProps = {
   date: "December 8, 2024",
   coverImageUrl: "/webps/writing/my-final-thought.webp",
   contentImageUrl: "/webps/writing/my-final-thought.webp",
+  contentImageAlt:
+    "A narrow dirt path sneaks through understory vegetation and around tall, dark redwood trees that fill a sunlit forest.",
   contentImageWidth: 500,
   contentImageHeight: 422,
 };

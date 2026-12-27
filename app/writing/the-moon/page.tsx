@@ -12,6 +12,8 @@ const storyMetadata: WrittenContentMetadataProps = {
   date: "July 13, 2024",
   coverImageUrl: "/webps/writing/the-moon.webp",
   contentImageUrl: "/webps/writing/the-moon.webp",
+  contentImageAlt:
+    "A golden moon with a side-profile face of somber expression hangs between two towers. Jagged rays extend out from its circumference, as if the moon is eclipsing the sun. Golden ribbons fall from the moon toward a winding path that cuts through the hills around the towers.",
   contentImageWidth: 500,
   contentImageHeight: 422,
 };

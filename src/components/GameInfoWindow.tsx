@@ -18,7 +18,7 @@ const GameInfoWindow: React.FC<GameInfoWindowProps> = ({
     <GameUiWindow
       isVisible={isVisible}
       onClose={onClose}
-      aria-label="Game information window"
+      ariaLabel="Game instructions"
     >
       {children}
     </GameUiWindow>

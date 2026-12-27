@@ -35,11 +35,7 @@ const GameComponent: React.FC = () => {
       <UiOverlay />
       <SettingsContainer />
       <GameInfoContainer>
-        <div
-          className="written-content-container"
-          id={"info-window"}
-          aria-label={`Page content for 'info-window'`}
-        >
+        <div className="written-content-container" id={"info-window"}>
           {/* FIXME: UPDATE THIS TO THE GAME-SPECIFIC GAME INFO */}
           <h1>Game Name</h1>
           <p>Fill in information about the game here</p>

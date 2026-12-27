@@ -1,6 +1,6 @@
 ## Utilities
 
-Keep reusable TypeScript functions here so pages that perform the same task follow the same rules.
+Keep reusable TypeScript functions here so pages that perform the same task follow the same rules. Use kebab-case for multiword filenames and camelCase for functions. For example, [`content-metadata.ts`](content-metadata.ts) exports `createContentMetadata`.
 
 ### Generating page metadata
 

@@ -218,7 +218,7 @@ export const contentBoxData: ContentBoxProps[] = [
     title: "Better Boids",
     dateISO: "2024/05/25",
     description:
-      "A unique twist to the classic Boids algorithm. Player controlled Boid, predator-prey relationships, customizable toggles & more.",
+      "A unique twist on the classic Boids algorithm. Control a Boid, explore predator-prey relationships, customize settings, and more.",
     searchTags: "birds, bird, boid, flying, simulation",
     contentType: "games",
     openInNewTab: false,

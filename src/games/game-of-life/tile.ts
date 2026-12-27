@@ -35,9 +35,10 @@ export class Tile extends GameObject {
     if (typeof window === "undefined") return;
 
     this.scene = scene;
+    this.gridSpaceLoc.x = gridX;
+    this.gridSpaceLoc.y = gridY;
 
     this.graphic = null;
-    this.gridSpaceLoc = new Vec2(gridX, gridY);
     this.initTile();
     this.subscribeToEvents();
   }

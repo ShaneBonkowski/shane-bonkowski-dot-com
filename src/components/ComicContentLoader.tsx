@@ -33,8 +33,9 @@ const ComicIconButton: React.FC<{
   disabled?: boolean;
   icon: React.ReactNode;
   ariaLabel: string;
+  pressed?: boolean;
   isHoverable: boolean;
-}> = ({ onClick, disabled = false, icon, ariaLabel, isHoverable }) => (
+}> = ({ onClick, disabled = false, icon, ariaLabel, pressed, isHoverable }) => (
   <button
     onClick={onClick}
     className={`px-[6px] py-[10px] text-primary-text-color-light dark:text-primary-text-color ${
@@ -47,6 +48,7 @@ const ComicIconButton: React.FC<{
           }`
     } active:text-secondary-text-color-light dark:active:text-secondary-text-color`}
     aria-label={ariaLabel}
+    aria-pressed={pressed}
     disabled={disabled}
   >
     {icon}
@@ -232,18 +234,27 @@ const ComicContentLoader: React.FC<ComicContentLoaderProps> = ({
         { year: "numeric", month: "long", day: "numeric" },
       )}
       contentImageUrl={currentChildComicData.imageUrl}
+      contentImageAlt={currentChildComicData.imageAlt}
       contentImageWidth={currentChildComicData.contentImageWidth}
       contentImageHeight={currentChildComicData.contentImageHeight}
       artContent={true} // comic is art-esque
     >
       <WrittenContentParagraphGroup>
         <WrittenContentParagraphElement fontStyle="italic" textAlign="center">
-          {currentChildComicData.captionOrTitle}
+          {/* Announce the new caption without moving focus off the button.
+              Keep the countdown outside this span so screen readers don't
+              announce every second. */}
+          <span role="status">{currentChildComicData.captionOrTitle}</span>
         </WrittenContentParagraphElement>
       </WrittenContentParagraphGroup>
-      {/* Buttons to cycle through comics if there are multiple */}
+      {/* Give the comic controls a shared name for screen readers. Let the
+          buttons wrap so they still fit on small screens or at high zoom. */}
       {hasMultiple && (
-        <div className="flex gap-2 justify-center mt-4">
+        <div
+          role="group"
+          aria-label="Comic navigation"
+          className="flex flex-wrap gap-2 justify-center mt-4"
+        >
           <ComicIconButton
             onClick={withAutoModeOff(goOldest)}
             icon={<FaStepBackward size={24} />}
@@ -265,13 +276,16 @@ const ComicContentLoader: React.FC<ComicContentLoaderProps> = ({
             ariaLabel="Random"
             isHoverable={isHoverable}
           />
+          {/* The icon changes, but the button keeps the same name. Screen
+              readers use aria-pressed to announce whether auto mode is on. */}
           <ComicIconButton
             onClick={goAutoMode}
             icon={
               autoMode ? <FaHandPointer size={24} /> : <FaRobot size={24} />
             }
             disabled={false}
-            ariaLabel="Toggle Auto Mode"
+            ariaLabel="Automatic comic playback"
+            pressed={autoMode}
             isHoverable={isHoverable}
           />
           <ComicIconButton
@@ -293,7 +307,7 @@ const ComicContentLoader: React.FC<ComicContentLoaderProps> = ({
       {hasMultiple && autoMode && (
         <p
           className="text-center text-secondary-text-color-light dark:text-secondary-text-color mt-2"
-          aria-live="polite"
+          role="timer"
         >
           Next comic in {autoModeCountdown}...
         </p>

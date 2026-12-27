@@ -11,6 +11,8 @@ const imageMetadata: WrittenContentMetadataProps = {
   date: "April 6, 2022",
   coverImageUrl: "/webps/art/strange-love-cover-art.webp",
   contentImageUrl: "/webps/art/strange-love.webp",
+  contentImageAlt:
+    "Two figures sketched in black on lined paper reach toward each other. The figure on the left has something in his hand, perhaps from his head. Red scribbles mark their heads where it appears a piece of them is missing, and an arrow pierces a red heart between them.",
   contentImageWidth: 1194,
   contentImageHeight: 834,
   artContent: true,

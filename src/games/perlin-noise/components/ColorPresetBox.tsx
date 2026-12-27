@@ -42,10 +42,10 @@ const ColorPresetBox: React.FC<ColorPresetBoxProps> = ({
           value={preset.name}
           onChange={onUpdateName}
           maxLength={16}
-          className="w-full p-2 text-center bg-transparent border-b border-transparent focus:border-gray-500 outline-none"
+          className="w-full p-2 text-center bg-transparent border-b border-transparent focus:border-gray-500"
         />
         <GameIconButton
-          onPointerDown={onReset}
+          onClick={onReset}
           icon={<FaUndo size={30} />}
           ariaLabel="Reset Preset"
           title="Reset Preset"

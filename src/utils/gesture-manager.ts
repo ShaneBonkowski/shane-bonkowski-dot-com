@@ -100,7 +100,19 @@ export class GestureManager {
   }
 
   handlePointerDown = (event: PointerEvent) => {
-    // Add to active pointers
+    // Ignore presses on buttons and their icons before counting fingers.
+    // Otherwise, sliding off a button to cancel a tap could drag the board
+    // or count as the second finger in a pinch.
+    const target = event.target;
+    if (
+      target &&
+      "closest" in target &&
+      typeof target.closest === "function" &&
+      target.closest("button")
+    ) {
+      return;
+    }
+
     this.activePointers[event.pointerId] = {
       x: event.clientX,
       y: event.clientY,

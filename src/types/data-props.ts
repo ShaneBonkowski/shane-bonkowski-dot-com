@@ -14,6 +14,7 @@ export interface WrittenContentMetadataProps {
   date: string;
   coverImageUrl: string;
   contentImageUrl: string;
+  contentImageAlt: string;
   contentImageWidth: number;
   contentImageHeight: number;
   artContent?: boolean;

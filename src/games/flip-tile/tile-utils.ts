@@ -36,7 +36,7 @@ export const sharedTileAttrs = {
   tileSpacingFactor: 1.25, // Scale for how much space between tiles
 };
 
-// Pre-computed using \Python-Utils\mat-inv-mod.py, calling `python .\mat-inv-mod.py` from terminal
+// Pre-computed using /Python-Utils/mat-inv-mod.py, calling `python ./mat-inv-mod.py` from terminal
 export const inverseToggleMatrixLookupMod2 = {
   TWO_BY_TWO: [
     [1, 1, 1, 0],

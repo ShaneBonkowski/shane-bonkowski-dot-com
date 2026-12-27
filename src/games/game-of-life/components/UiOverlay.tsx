@@ -86,13 +86,11 @@ const UiOverlay: React.FC = () => {
         isUiVisible ? "" : "hidden"
       }`}
       id="ui-overlay"
-      aria-label="Game UI Overlay"
     >
       {/* Population and Generation Display */}
       <div
         id="game-state-info"
         className="pointer-events-none flex justify-center items-center gap-6"
-        aria-label="Game State Info"
       >
         <p className="mb-0 text-outline-dark text-primary-text-color">
           <b>Population: {population}</b>
@@ -106,11 +104,10 @@ const UiOverlay: React.FC = () => {
       <div
         id="game-of-life-buttons"
         className="pointer-events-none gap-1 flex flex-row justify-center"
-        aria-label="Tile Buttons"
       >
         {/* Disco Button */}
         <GameIconButton
-          onPointerDown={handleToggleDisco}
+          onClick={handleToggleDisco}
           icon={
             <GameToggleIcon icon={<FaMagic size={30} />} isActive={discoMode} />
           }
@@ -123,11 +120,12 @@ const UiOverlay: React.FC = () => {
 
         {/* Auto Mode Button */}
         <GameIconButton
-          onPointerDown={handleToggleAutoMode}
+          onClick={handleToggleAutoMode}
           icon={
             autoPlayMode ? <FaHandPointer size={30} /> : <FaRobot size={30} />
           }
           ariaLabel="Toggle Auto Mode"
+          ariaPressed={autoPlayMode}
           lightModeDark={true} // Use dark mode colors even in light mode since it looks better on the bkg
           blackShadow={true} // Use a black shadow for the button
           title="Toggle Auto Mode"
@@ -135,7 +133,8 @@ const UiOverlay: React.FC = () => {
 
         {/* Pause/Play Button */}
         <GameIconButton
-          onPointerDown={handleTogglePause}
+          instant
+          onClick={handleTogglePause}
           icon={paused ? <FaPlay size={30} /> : <FaPause size={30} />}
           ariaLabel={paused ? "Play" : "Pause"}
           lightModeDark={true} // Use dark mode colors even in light mode since it looks better on the bkg
@@ -145,7 +144,8 @@ const UiOverlay: React.FC = () => {
 
         {/* Advance Button */}
         <GameIconButton
-          onPointerDown={handleAdvance}
+          instant
+          onClick={handleAdvance}
           icon={<FaGreaterThan size={30} />}
           ariaLabel="Advance to Next Generation"
           lightModeDark={true} // Use dark mode colors even in light mode since it looks better on the bkg
@@ -155,7 +155,7 @@ const UiOverlay: React.FC = () => {
 
         {/* Reset Button */}
         <GameIconButton
-          onPointerDown={handleReset}
+          onClick={handleReset}
           icon={<FaRedo size={30} />}
           ariaLabel="Reset Tiles"
           lightModeDark={true} // Use dark mode colors even in light mode since it looks better on the bkg

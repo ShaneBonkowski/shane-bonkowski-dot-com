@@ -12,6 +12,8 @@ const storyMetadata: WrittenContentMetadataProps = {
   date: "March 16, 2024",
   coverImageUrl: "/webps/writing/I-am-immortal.webp",
   contentImageUrl: "/webps/writing/I-am-immortal.webp",
+  contentImageAlt:
+    "A faint glow of rainbow pierces through a gap between billowing white clouds.",
   contentImageWidth: 500,
   contentImageHeight: 422,
 };

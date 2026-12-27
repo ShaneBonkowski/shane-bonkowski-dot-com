@@ -19,6 +19,7 @@ import {
   isContentRecentlyCreated,
 } from "@/src/utils/content-seen";
 
+// If two comics share a publication date, the higher comic number comes last.
 const getNewestComic = (comics: ComicDataProps[] = []): ComicDataProps | null =>
   comics.reduce<ComicDataProps | null>((newestComic, comic) => {
     if (!newestComic) return comic;
@@ -69,10 +70,11 @@ const ContentBox: React.FC<ContentBoxProps> = ({
   openInNewTab,
   childDataKey,
 }) => {
-  const [isHovered, setIsHovered] = useState(false);
   const isHoverable = usePointerHover();
   const [hasSeen, setHasSeen] = useState<boolean | null>(null);
 
+  // A series has one card, but each comic has its own reading history.
+  // Reading an earlier comic should leave the newest one marked "New".
   const newestComic =
     childDataKey === null
       ? null
@@ -89,6 +91,8 @@ const ContentBox: React.FC<ContentBoxProps> = ({
 
     if (typeof window === "undefined") return;
 
+    // Check once when the card appears. Check again if the reader opens the
+    // content in another tab (storage) or returns with the Back button (pageshow).
     updateSeenStatus();
     // eslint-disable-next-line no-restricted-syntax
     window.addEventListener("storage", handleStorage);
@@ -103,52 +107,37 @@ const ContentBox: React.FC<ContentBoxProps> = ({
     };
   }, [seenStorageKey]);
 
+  // Until we check local storage, hasSeen is null. Wait for an explicit false
+  // so the "New" badge doesn't flash on content the reader has already seen.
   const isNew = isContentRecentlyCreated(dateISO) && hasSeen === false;
 
+  // Use the same slug for aria-labelledby and the heading's id. This gives
+  // the link a short name even though it also contains the full description.
+  const slug = title.replace(/\s+/g, "-").toLowerCase();
+
+  // The whole card opens one destination, so it needs just one Tab stop.
+  // The "group" class lets hovering anywhere on the card underline the title
+  // and enlarge the cover. Reduced motion keeps the cover at its usual size.
   return (
-    <div
-      className="
-      w-full flex flex-col items-stretch mx-auto bg-button-color-light dark:bg-button-color 
-      text-primary-text-color-light dark:text-primary-text-color rounded-lg overflow-hidden"
-      id={`content-box-${title.replace(/\s+/g, "-").toLowerCase()}`}
-      role="region"
-      aria-labelledby={`content-box-title-${title
-        .replace(/\s+/g, "-")
-        .toLowerCase()}`}
-      aria-describedby={`content-box-description-${title
-        .replace(/\s+/g, "-")
-        .toLowerCase()}`}
+    <Link
+      href={linkUrl}
+      target={openInNewTab ? "_blank" : "_self"}
+      rel="noopener noreferrer"
+      id={`content-box-${slug}`}
+      aria-labelledby={`content-box-title-${slug}`}
+      className="group flex w-full flex-col mx-auto bg-button-color-light dark:bg-button-color rounded-lg overflow-hidden hover:no-underline active:no-underline"
     >
       <div className="relative">
-        {/* Image on the Top */}
-        <Link
-          href={linkUrl}
-          target={openInNewTab ? "_blank" : "_self"}
-          rel="noopener noreferrer"
-          className="link flex-shrink-0"
-          id="content-box-image-link"
-          aria-label={`View more about ${title}`}
-        >
-          <Image
-            key={`${imageUrl}-${title}`} // Unique key to prevent caching issues
-            src={imageUrl}
-            alt={`Image for ${title}`}
-            width={500}
-            height={422}
-            className={`w-full h-full object-cover transform transition-transform duration-0 ${
-              isHoverable && isHovered ? "scale-105" : "scale-100"
-            } cursor-pointer`}
-            onPointerEnter={(event) =>
-              setIsHovered(event.pointerType !== "touch")
-            }
-            onPointerMove={(event) => {
-              if (event.pointerType !== "touch") setIsHovered(true);
-            }}
-            onPointerLeave={() => setIsHovered(false)}
-          />
-        </Link>
-
-        {/* New Content Indicator */}
+        {/* The heading already identifies the destination. Leave alt empty
+            so screen readers can skip the decorative cover. */}
+        <Image
+          key={`${imageUrl}-${title}`}
+          src={imageUrl}
+          alt=""
+          width={500}
+          height={422}
+          className={`w-full h-full object-cover ${isHoverable ? "motion-safe:group-hover:scale-105" : ""}`}
+        />
         {isNew && (
           <div className="absolute top-0 right-0 bg-red-500 text-white text-sm px-1 rounded-bl">
             New
@@ -156,59 +145,28 @@ const ContentBox: React.FC<ContentBoxProps> = ({
         )}
       </div>
 
-      {/* Content Box on the Bottom */}
-      <div
-        className="w-full flex flex-col flex-grow items-start justify-start my-3 h-auto p-3 sm:p-5 space-y-2 sm:space-y-3"
-        id="content-box-description-container"
-      >
-        {/* Icon + Title */}
-        <div
-          className="flex items-center space-x-2 sm:space-x-3"
-          id="content-box-title-container"
-        >
-          {getIcon(contentType)}
-          <Link
-            href={linkUrl}
-            target={openInNewTab ? "_blank" : "_self"}
-            rel="noopener noreferrer"
-            className="link"
-            onPointerEnter={(event) =>
-              setIsHovered(event.pointerType !== "touch")
-            }
-            onPointerMove={(event) => {
-              if (event.pointerType !== "touch") setIsHovered(true);
-            }}
-            onPointerLeave={() => setIsHovered(false)}
-            aria-labelledby={`content-box-title-${title
-              .replace(/\s+/g, "-")
-              .toLowerCase()}`}
+      <div className="w-full flex flex-col flex-grow items-start my-3 p-3 sm:p-5 space-y-2 sm:space-y-3">
+        <div className="flex items-center space-x-2 sm:space-x-3 text-primary-text-color-light dark:text-primary-text-color">
+          <span aria-hidden="true">{getIcon(contentType)}</span>
+          <h2
+            id={`content-box-title-${slug}`}
+            className={`font-bold m-0 leading-[1.4] text-content-box-title sm:text-content-box-title-sm group-active:underline ${isHoverable ? "group-hover:underline" : ""}`}
           >
-            <h3
-              id={`content-box-title-${title
-                .replace(/\s+/g, "-")
-                .toLowerCase()}`}
-              className={`font-bold m-0 text-content-box-title sm:text-content-box-title-sm ${
-                isHoverable && isHovered
-                  ? "text-primary-text-color-light dark:text-primary-text-color underline decoration-inherit"
-                  : "text-primary-text-color-light dark:text-primary-text-color no-underline"
-              } active:decoration-inherit active:underline`}
-            >
-              {title}
-            </h3>
-          </Link>
+            {title}
+            {/* The visible "New" badge sits outside this heading. Include it
+                here so readers hear it when they Tab to the link. The same
+                approach lets us announce when a link opens a new tab. */}
+            {isNew && <span className="sr-only"> (New)</span>}
+            {openInNewTab && (
+              <span className="sr-only"> (opens in a new tab)</span>
+            )}
+          </h2>
         </div>
-
-        {/* Description */}
-        <p
-          id={`content-box-description-${title
-            .replace(/\s+/g, "-")
-            .toLowerCase()}`}
-          className="text-secondary-text-color-light dark:text-secondary-text-color text-content-box-subtitle sm:text-content-box-subtitle-sm leading-relaxed"
-        >
+        <p className="text-secondary-text-color-light dark:text-secondary-text-color text-content-box-subtitle sm:text-content-box-subtitle-sm leading-relaxed">
           {description}
         </p>
       </div>
-    </div>
+    </Link>
   );
 };
 

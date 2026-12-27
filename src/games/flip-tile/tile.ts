@@ -44,7 +44,8 @@ export class Tile extends GameObject {
 
     // Store some attributes about this tile
     this.scene = scene;
-    this.tileSpaceCoord = new Vec2(tileSpaceX, tileSpaceY);
+    this.tileSpaceCoord.x = tileSpaceX;
+    this.tileSpaceCoord.y = tileSpaceY;
     this.gridSize = gridSize;
     this.tileState = tileState;
 

@@ -1,6 +1,6 @@
 # Shane's Games (aka shane-bonkowski-dot-com)
 
-This is a collection of source code and content created by Shane Bonkowski for [shanebonkowski.com](https://shanebonkowski.com/), from writing, to art, to games and more.
+This repository contains the source code for [shanebonkowski.com](https://shanebonkowski.com/), along with Shane's writing, art, games, and more.
 
 Bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
@@ -13,7 +13,7 @@ This project uses the following technologies:
 
 ## Publishing content
 
-Start with the guide for what you're adding. Each one walks through the files to copy, the images to prepare, and how to check the result locally.
+Start with the guide that is designed for the particular piece of content you're adding. Each one walks through the files to copy, the images to prepare, and how to check the result locally.
 
 - [Stories](app/writing/README.md) covers converting a Word document into a story and preserving the reader's place.
 - [Artwork](app/art/README.md) explains how to show the full-size image with or without a caption and prepare a separate cover.
@@ -68,6 +68,30 @@ Each push to `main` starts a GitHub Actions workflow that builds the site and pu
 
 ## Style Guidelines
 
-Use `Prettier - Code Formatter` for JavaScript, HTML, and CSS. Follow the existing formatting and see the relevant folder README for local conventions, including [app pages](app/README.md), [game source](src/games/README.md), [shared components](src/components/README.md), and [content data](src/data/README.md).
+### Formatting and linting
 
-Use comments to explain decisions that someone editing the code could easily undo by mistake. For example, explain why a scene loads inside a browser effect and what would break if the import moved to the top of the file. If you deliberately change a convention, update the relevant README and the ESLint rule or architecture test that enforces it.
+Use the project's version of Prettier so your editor settings don't introduce unrelated changes. [`.prettierrc`](.prettierrc) sets CRLF line endings. The project uses Prettier's defaults for everything else, including two-space indentation, semicolons, and a preference for double quotes in JavaScript and TypeScript.
+
+You can use the `Prettier - Code Formatter` editor extension as you work. After editing, run Prettier from the repository root on the supported files you changed, including Markdown. For example, if you edited the home page and its styles, format both files with the following command.
+
+```bash
+npm run format -- app/page.tsx src/styles/globals.css
+```
+
+Then run ESLint on the JavaScript and TypeScript files you changed, including tests. In this example, run `npx eslint app/page.tsx`. Use explicit paths for a focused check because `npm run lint` scans all of `app/`, `src/`, and `tests/`. The build runs ESLint but doesn't check Prettier formatting.
+
+### Readability
+
+Follow the naming and layout conventions in the README closest to the code you're editing. Start with [app pages](app/README.md) or the [source directory guide](src/README.md) to find the relevant instructions. If you deliberately change a convention, update the relevant README and the ESLint rule or architecture test that enforces it.
+
+Choose names that explain what a value represents, such as `isLoading` or `fetchStatus`. Use the same terms for the same concepts across related projects. Prefer short functions and early returns when they make the main behavior easier to follow.
+
+Group constants and types after imports when initialization order allows it. Keep local variables near their use and related methods together. Use blank lines to separate logical steps. Extract a helper when it makes the flow clearer or removes duplication. Leave unrelated code in place when making a focused change.
+
+Use numbered comments to guide readers through distinct steps in a long function. Keep the numbers and explanations current. Explain why a workaround, safeguard, or particular order matters and what could break if it changes. Skip comments that just repeat the code. Preserve useful comments, documentation, `TODO`s, and `FIXME`s until the issue is resolved or the explanation needs updating.
+
+### Documenting shared code
+
+Treat a function, component, or class that other code relies on as an API, even if it's internal. Before changing its behavior or signature, check callers and any classes that extend it. Fill in missing or outdated documentation on the definitions you change. Explain what callers need to provide, what they get back, and any side effects they need to handle.
+
+For hooks and lifecycle methods, explain who calls them, when they run, and who owns cleanup. For example, the [game startup guide](src/games/README.md#starting-and-stopping-phaser) explains why a React effect returns the cleanup function from `startPhaserGame`. If a method is designed to be overridden, describe what the override should do or return and when to call the base implementation.

@@ -12,6 +12,7 @@ export interface ContentBoxProps {
 
 export interface ComicDataProps {
   imageUrl: string;
+  imageAlt: string;
   captionOrTitle: string;
   dateISO: string;
   contentImageWidth: number;

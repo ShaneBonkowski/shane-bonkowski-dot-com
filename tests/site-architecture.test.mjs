@@ -354,7 +354,7 @@ function readLocalBoxes() {
 const localBoxes = readLocalBoxes();
 
 test("local content box links match the published pages", () => {
-  // A page can build without appearing in search, on the home page or in RSS.
+  // A page can build without appearing in search, on the home page, or in RSS.
   // The game template is a working example that we deliberately keep unlisted.
   const published = pages
     .map(({ route }) => route)
@@ -475,20 +475,17 @@ for (const slug of directories(path.join(app, "main"))) {
 function checkContentContainer(source) {
   // The shared class controls spacing. A page may also set its own width
   // and margins, so split the class list on whitespace and look for one
-  // complete class name. The label must be on that same element.
+  // complete class name. The h1 identifies the page for screen readers.
   const container = find(source, (node) => {
     if (!ts.isJsxElement(node)) return false;
     const classes = staticString(attribute(node, "className")?.initializer);
-    return (
-      classes?.split(/\s+/).includes("written-content-container") &&
-      attribute(node, "aria-label")
-    );
+    return classes?.split(/\s+/).includes("written-content-container");
   });
   // Searching inside the container allows extra wrappers but rules out a
   // heading that belongs to a different part of the page.
   assert.ok(
     container && find(container, (node) => element(node, "h1")),
-    "Keep the page heading inside a labeled written-content-container",
+    "Keep the page heading inside a written-content-container",
   );
 }
 

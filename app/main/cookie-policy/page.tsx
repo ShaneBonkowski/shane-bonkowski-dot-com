@@ -12,7 +12,6 @@ export default function Page() {
     <div
       className="max-w-3xl mx-auto written-content-container"
       id={"cookie-policy"}
-      aria-label={`Page content for 'cookie-policy'`}
     >
       <h1>Cookie Policy</h1>
       <p>
@@ -124,7 +123,7 @@ export default function Page() {
           individual visitor. This is because the information collected is
           typically linked to a pseudonymous identifier associated with the
           device you use to access the Website. We may also use these Cookies to
-          test new pages, features or new functionality of the Website to see
+          test new pages, features, or new functionality of the Website to see
           how our users react to them.
         </li>
       </ul>

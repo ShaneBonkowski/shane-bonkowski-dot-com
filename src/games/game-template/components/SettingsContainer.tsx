@@ -5,22 +5,17 @@ import { FaCog } from "react-icons/fa";
 import GameIconButton from "@/src/components/GameIconButton";
 import GameUiWindow from "@/src/components/GameUiWindow";
 import { dispatchMenuEvent } from "@/src/events/game-events";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
 
 const SettingsContainer: React.FC = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [isButtonVisible, setIsButtonVisible] = useState(true);
 
   const openWindow = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(true);
     dispatchMenuEvent("Settings", "open");
   };
 
   const closeWindow = () => {
-    // Prevent touch-through on mobile devices when window is toggled.
-    installTouchThroughBlocker();
     setIsVisible(false);
     dispatchMenuEvent("Settings", "close");
   };
@@ -45,7 +40,7 @@ const SettingsContainer: React.FC = () => {
   return (
     <>
       <GameIconButton
-        onPointerDown={openWindow}
+        onClick={openWindow}
         icon={<FaCog size={30} />}
         ariaLabel="Settings"
         className={`fixed bottom-3 left-3 ${isButtonVisible ? "" : "hidden"}`}

@@ -87,6 +87,45 @@ const tsRestrictedSyntaxRules = [];
 
 // TSX-specific rule for all .tsx files (including app directory)
 const tsxRestrictedSyntaxRules = [
+  // Use <button> for actions so the browser handles Tab, Enter, and Space
+  // for us. With <div role="button">, we'd have to add each behavior by hand.
+  // Check lowercase tags here. A name like <SaveButton> doesn't tell us what
+  // HTML it renders. Skip <button> and <input> because both can be buttons.
+  {
+    selector:
+      'JSXOpeningElement[name.name=/^[a-z]/]:not([name.name="button"]):not([name.name="input"]) > JSXAttribute[name.name="role"][value.value="button"]',
+    message:
+      customRulePrefix +
+      'Use a native button for actions, for example `<button type="button" onClick={save}>Save</button>`. ' +
+      'Adding `role="button"` changes what screen readers announce but does not add keyboard focus or activation with Enter and Space.',
+  },
+  // Put aria-label="Close" on the X button itself. If we put it on a div
+  // around the button, someone tabbing to the button may hear only "X".
+  // A div or span can have its own role, such as role="group" for a set
+  // of controls. In that case the label can name the whole group.
+  {
+    selector:
+      'JSXOpeningElement[name.name=/^(div|span)$/]:not(:has(> JSXAttribute[name.name="role"])) > JSXAttribute[name.name=/^aria-label(ledby)?$/]',
+    message:
+      customRulePrefix +
+      "Plain `<div>` and `<span>` elements are layout wrappers that can't take an accessible name. " +
+      'Use the visible text of a link or button, or label the control itself. For example, put `aria-label="Close"` on an icon-only button. ' +
+      "If the controls need a shared name, see `src/components/ComicContentLoader.tsx` for an example of a labeled group.",
+  },
+  // Use onClick for ordinary buttons so people can change their mind by
+  // dragging away before release. onPointerDown runs as soon as they press.
+  // Warn even when both handlers are present because a single tap can run
+  // the action twice. GameIconButton handles this for time-sensitive actions.
+  {
+    selector:
+      'JSXOpeningElement[name.name="button"] > JSXAttribute[name.name="onPointerDown"]',
+    message:
+      customRulePrefix +
+      "Use `onClick` by default, for example `<button onClick={save}>Save</button>`. It supports Enter and Space and lets users cancel by dragging away before release. " +
+      "Calling the same action from both `onPointerDown` and `onClick` can run it twice. " +
+      'When timing matters, such as stopping a moving slider, use `<GameIconButton instant onClick={selectRock} icon={rockIcon} ariaLabel="Select Rock" />`. ' +
+      "If a custom control needs `onPointerDown`, such as holding Backspace on a virtual keyboard, preserve keyboard activation and explain why in an `eslint-disable-next-line no-restricted-syntax` comment above the handler.",
+  },
   {
     selector: "ExpressionStatement > CallExpression[callee.name='setTimeout']",
     message:
@@ -106,13 +145,18 @@ const tsxRestrictedSyntaxRules = [
 
 // TSX-specific rule for all .tsx files NOT IN APP DIRECTORY
 const tsxRestrictedSyntaxRulesNotAppDir = [
+  // Components that use React hooks, event handlers, or browser APIs may
+  // need "use client" at the top of the file. However, if a parent component
+  // already declares "use client", its imports inherit that behavior.
+  // ESLint cannot determine how this component is imported, so this rule
+  // reminds us to check whether the directive is actually needed.
   {
     selector:
       "Program:not(:has(ExpressionStatement:first-child > Literal[value='use client']))",
     message:
       customRulePrefix +
       "This check applies to `.tsx` files outside `app/`. Prefer Server Components for purely presentational markup. " +
-      "If this file needs client hooks, event handlers or browser APIs and has no parent client boundary, add `'use client'` above the imports. " +
+      "If this file needs client hooks, event handlers, or browser APIs and has no parent client boundary, add `'use client'` above the imports. " +
       "If no directive is needed, explain why on line 1, for example with `// eslint-disable-line no-restricted-syntax -- Only renders markup`. This keeps checks active on later lines.",
   },
 ];
@@ -125,8 +169,85 @@ const sanitizerRestrictedImport = {
     "Import `sanitizeHtml` from `@/src/utils/sanitize` instead of `DOMPurify` directly. The helper checks for a browser and preserves link attributes such as `target` and `rel`. It returns the input unchanged on the server, so never use it to make untrusted HTML safe there.",
 };
 
+// The two interaction rules below use this list to catch elements acting
+// like buttons. Checking onClick alone would miss a div that saves as soon
+// as a finger touches it (onTouchStart) or lifts off it (onTouchEnd).
+// We leave out hover and focus so a preview can appear without a click.
+const activationHandlers = {
+  handlers: [
+    "onClick",
+    "onDoubleClick",
+    "onPointerDown",
+    "onPointerUp",
+    "onMouseDown",
+    "onMouseUp",
+    "onTouchStart",
+    "onTouchEnd",
+  ],
+};
+
 const eslintConfig = [
   ...compat.extends("next/core-web-vitals", "next/typescript"),
+  // Use the same rules for declaring variables in JavaScript and TypeScript.
+  // Next.js already checks our TypeScript files. Include .mjs here so our
+  // architecture tests follow the same rules as the code they check.
+  {
+    files: ["{app,src,tests}/**/*.{js,jsx,mjs,cjs}"],
+    rules: {
+      // A variable declared with var inside an if block is still available
+      // after the closing brace. Use let or const to keep it inside the block.
+      "no-var": "error",
+      // Use const if we never reassign the variable. For example, const
+      // still lets us add to an array with items.push(item), but it catches
+      // an accidental replacement like items = [].
+      "prefer-const": "error",
+    },
+  },
+  // Accessibility checks for React components
+  // Screen readers use the HTML tag, its role, and attributes starting
+  // with "aria-" to describe a control. ESLint checks those details here.
+  // We still need to try the control to see whether pressing a key works.
+  {
+    files: ["**/*.tsx"],
+    rules: {
+      // Check the spelling of aria-* attributes. A typo like aria-labl
+      // can leave an icon button without a name for screen readers.
+      "jsx-a11y/aria-props": "error",
+      // Check the value too. For a Mute button, aria-pressed="true" tells
+      // a screen reader that mute is on. "yes" isn't a recognized value.
+      "jsx-a11y/aria-proptypes": "error",
+      // A role tells a screen reader what kind of control to announce.
+      // Catch mistakes like role="buton" before someone has to guess
+      // what the control does.
+      "jsx-a11y/aria-role": "error",
+
+      // Use a button for a clickable icon. Putting onClick on a plain
+      // div or span leaves it out of the Tab order, so someone using
+      // a keyboard can skip right past it.
+      "jsx-a11y/no-static-element-interactions": ["error", activationHandlers],
+      // A heading already helps readers navigate the page. If clicking
+      // the title expands a section, put a button inside the heading so
+      // readers can both find the heading and operate the button.
+      "jsx-a11y/no-noninteractive-element-interactions": [
+        "error",
+        activationHandlers,
+      ],
+
+      // A native checkbox reports its checked state automatically.
+      // If we build our own with role="checkbox", require aria-checked
+      // so the reader can tell whether the box is checked.
+      "jsx-a11y/role-has-required-aria-props": "error",
+      // Make sure the state belongs to the element that reports it.
+      // For example, put aria-pressed on the Mute button. Putting it
+      // on a nearby heading won't tell someone if the button is pressed.
+      "jsx-a11y/role-supports-aria-props": "error",
+
+      // Arrange controls in the order people should reach them with Tab.
+      // Giving a footer link tabIndex={1} would send readers to the bottom
+      // of the page before they reach the first regular link in the header.
+      "jsx-a11y/tabindex-no-positive": "error",
+    },
+  },
   // Apply TS-specific rules to all .ts files
   {
     files: ["**/*.{js,ts}"],

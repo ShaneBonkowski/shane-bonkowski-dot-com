@@ -18,7 +18,6 @@ const Footer: React.FC = () => {
       <footer
         className="flex flex-col items-center p-common-p sm:p-common-p-sm mt-auto"
         id="footer"
-        aria-label="Footer"
       >
         {/* Main Text */}
         <p className="text-center mb-2">Thanks for visiting Shanes Games!</p>
@@ -35,10 +34,7 @@ const Footer: React.FC = () => {
         </p>
 
         {/* Social Icons */}
-        <div
-          className="flex space-x-1 mt-0 mb-0"
-          aria-label="Social Media Links"
-        >
+        <div className="flex space-x-1 mt-0 mb-0">
           <a
             href="https://www.linkedin.com/in/shanebonkowski/"
             target="_blank"
@@ -100,7 +96,6 @@ const Footer: React.FC = () => {
             if (event.pointerType !== "touch") setIsHovered(true);
           }}
           onPointerLeave={() => setIsHovered(false)}
-          aria-label="Privacy Policy"
           title="Privacy Policy"
         >
           <p

@@ -12,6 +12,8 @@ const storyMetadata: WrittenContentMetadataProps = {
   date: "August 12, 2024",
   coverImageUrl: "/webps/writing/the-star.webp",
   contentImageUrl: "/webps/writing/the-star.webp",
+  contentImageAlt:
+    "A kneeling figure pours a glass of water into a small pond beneath a large golden star surrounded by six smaller white stars. Barren plain stretches out around her. A sprout grows nearby.",
   contentImageWidth: 500,
   contentImageHeight: 422,
 };

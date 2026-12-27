@@ -19,6 +19,7 @@ image_convert public/pngs/art/my-art.png webp --lossless -o public/webps/art/
 - Rename the duplicated art directory to `{art-name}`, for example `my-art`.
 - Update `imageMetadata` with the title, artist (`subtitle`), description, date, and image details. Set `artContent: true` so the loader fits the artwork to the viewport and skips the reading-time estimate used for stories.
 - Set `contentImageUrl` to the full-size WebP, for example `/webps/art/my-art.webp`. Set `contentImageWidth` and `contentImageHeight` to its actual pixel dimensions. These tell the browser how much space to reserve while the image loads. For example, Quite the Leap uses `1080` and `1350` here even though its cover is 500 × 422.
+- Set `contentImageAlt` to a description of the artwork. Screen readers use this alternative text (alt text) to describe the image to someone who cannot see it. Describe the subject and the visual details that matter to the piece. Avoid repeating the title or optional caption because screen readers can read both directly from the page. See [Strange Love](strange-love/page.tsx) for an example of how the alt text describes the two figures while the caption adds a line of poetry.
 - Export `metadata` with the page's `/art/{art-name}/` path as shown below. Next.js uses this for the page title and sharing preview.
 - Pass `imageMetadata` to `WrittenContentLoader`. The loader already displays the title, subtitle, artwork, and date.
 

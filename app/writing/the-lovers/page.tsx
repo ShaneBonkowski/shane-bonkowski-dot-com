@@ -12,6 +12,8 @@ const storyMetadata: WrittenContentMetadataProps = {
   date: "January 11, 2025",
   coverImageUrl: "/webps/writing/the-lovers.webp",
   contentImageUrl: "/webps/writing/the-lovers.webp",
+  contentImageAlt:
+    "Two pale, futuristic figures gently reach toward each other between two tall marble columns. Faint doubles of the figures appear against a swirling gray abyss behind them.",
   contentImageWidth: 500,
   contentImageHeight: 422,
 };

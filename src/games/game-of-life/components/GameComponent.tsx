@@ -36,11 +36,7 @@ const GameComponent: React.FC = () => {
         lightModeDark={true} // Use dark mode colors even in light mode since it looks better on the bkg
         blackShadow={true} // Use a black shadow for the button
       >
-        <div
-          className="written-content-container"
-          id={"info-window"}
-          aria-label={`Page content for 'info-window'`}
-        >
+        <div className="written-content-container" id={"info-window"}>
           <h1>Game of Life</h1>
           <p>
             Modern adaptation of the classic 1970 cellular automaton game{" "}
