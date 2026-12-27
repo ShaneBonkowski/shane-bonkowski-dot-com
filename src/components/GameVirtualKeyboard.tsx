@@ -15,6 +15,37 @@ interface GameVirtualKeyboardProps {
 const letterRows = ["qwertyuiop", "asdfghjkl", "zxcvbnm"];
 const symbolRows = ["1234567890", "@#$%&*-+/", "=()!?;:"];
 
+// Each key defines its action once. VirtualKey decides when to run it so
+// tapping a key and pressing Enter on that key always do the same thing.
+type VirtualKeyProps = Omit<
+  React.ButtonHTMLAttributes<HTMLButtonElement>,
+  "onClick" | "onPointerDown"
+> & { onClick: () => void };
+
+function VirtualKey({ onClick, ...props }: VirtualKeyProps) {
+  return (
+    <button
+      {...props}
+      type="button"
+      // eslint-disable-next-line no-restricted-syntax -- Respond as soon as the player touches a key so fast typing doesn't have to wait for release.
+      onPointerDown={(event) => {
+        // Accept a tap or primary click. Ignore right and middle clicks.
+        if (event.button !== 0) return;
+        // Keep focus in the text field so the cursor stays where the player
+        // wants to type, even when they tap a key on the virtual keyboard.
+        event.preventDefault();
+        onClick();
+      }}
+      onClick={(event) => {
+        // A tap already ran the action on press. Ignore the click on release
+        // so one tap on "a" doesn't type "aa". A click count of zero lets
+        // Enter, Space, and assistive technology activate the key directly.
+        if (event.detail === 0) onClick();
+      }}
+    />
+  );
+}
+
 const GameVirtualKeyboard: React.FC<GameVirtualKeyboardProps> = ({
   onCharacter,
   onBackspace,
@@ -83,7 +114,11 @@ const GameVirtualKeyboard: React.FC<GameVirtualKeyboardProps> = ({
 
     event.preventDefault();
     stopBackspaceRepeat();
+    // Send the release back to Backspace even if the finger slides off it.
+    // Otherwise the keyboard could keep deleting after the player lets go.
     event.currentTarget.setPointerCapture(event.pointerId);
+    // A quick tap deletes once. Give the player 400 ms to lift their finger
+    // before a held press starts deleting another character every 80 ms.
     onBackspaceRef.current();
     backspaceDelayRef.current = setTimeout(() => {
       backspaceIntervalRef.current = setInterval(
@@ -91,23 +126,6 @@ const GameVirtualKeyboard: React.FC<GameVirtualKeyboardProps> = ({
         80,
       );
     }, 400);
-  };
-
-  const pressOnPointerDown = (
-    event: React.PointerEvent<HTMLButtonElement>,
-    action: () => void,
-  ) => {
-    if (event.button !== 0) return;
-
-    event.preventDefault();
-    action();
-  };
-
-  const pressOnKeyboardClick = (
-    event: React.MouseEvent<HTMLButtonElement>,
-    action: () => void,
-  ) => {
-    if (event.detail === 0) action();
   };
 
   const toggleShift = () => {
@@ -140,21 +158,15 @@ const GameVirtualKeyboard: React.FC<GameVirtualKeyboardProps> = ({
 
   const renderCharacters = (characters: string, rowIndex: number) =>
     Array.from(characters).map((character, characterIndex) => (
-      <button
+      <VirtualKey
         key={`${rowIndex}-${characterIndex}`}
-        type="button"
         className="game-virtual-key"
-        onPointerDown={(event) =>
-          pressOnPointerDown(event, () => pressCharacter(character))
-        }
-        onClick={(event) =>
-          pressOnKeyboardClick(event, () => pressCharacter(character))
-        }
+        onClick={() => pressCharacter(character)}
       >
         {!isShowingSymbols && (isShifted || isCapsLocked)
           ? character.toUpperCase()
           : character}
-      </button>
+      </VirtualKey>
     ));
 
   return (
@@ -174,17 +186,15 @@ const GameVirtualKeyboard: React.FC<GameVirtualKeyboardProps> = ({
           }`}
         >
           {rowIndex === 2 && !isShowingSymbols && (
-            <button
-              type="button"
+            <VirtualKey
               className="game-virtual-key game-virtual-key-modifier"
               aria-label={isCapsLocked ? "Caps lock" : "Shift"}
               aria-pressed={isShifted || isCapsLocked}
               title={isCapsLocked ? "Caps lock" : "Shift"}
-              onPointerDown={(event) => pressOnPointerDown(event, toggleShift)}
-              onClick={(event) => pressOnKeyboardClick(event, toggleShift)}
+              onClick={toggleShift}
             >
               <FaArrowUp className="game-virtual-key-icon" aria-hidden="true" />
-            </button>
+            </VirtualKey>
           )}
           {renderCharacters(characters, rowIndex)}
           {rowIndex === 2 && (
@@ -193,14 +203,17 @@ const GameVirtualKeyboard: React.FC<GameVirtualKeyboardProps> = ({
               className="game-virtual-key game-virtual-key-modifier"
               aria-label="Backspace"
               title="Backspace"
+              // eslint-disable-next-line no-restricted-syntax -- Backspace needs its own press and release handlers because it repeats while held.
               onPointerDown={startBackspaceRepeat}
               onPointerUp={stopBackspaceRepeat}
               onPointerCancel={stopBackspaceRepeat}
               onLostPointerCapture={stopBackspaceRepeat}
               onBlur={stopBackspaceRepeat}
-              onClick={(event) =>
-                pressOnKeyboardClick(event, () => onBackspaceRef.current())
-              }
+              onClick={(event) => {
+                // As with VirtualKey, allow keyboard and assistive clicks
+                // without deleting one extra character on pointer release.
+                if (event.detail === 0) onBackspaceRef.current();
+              }}
             >
               <FaBackspace
                 className="game-virtual-key-icon"
@@ -212,71 +225,40 @@ const GameVirtualKeyboard: React.FC<GameVirtualKeyboardProps> = ({
       ))}
 
       <div className="game-virtual-keyboard-row">
-        <button
-          type="button"
+        <VirtualKey
           className="game-virtual-key game-virtual-key-modifier"
-          onPointerDown={(event) =>
-            pressOnPointerDown(event, () => {
-              setIsShowingSymbols((showingSymbols) => !showingSymbols);
-              setIsShifted(false);
-              lastShiftTapRef.current = 0;
-            })
-          }
-          onClick={(event) =>
-            pressOnKeyboardClick(event, () => {
-              setIsShowingSymbols((showingSymbols) => !showingSymbols);
-              setIsShifted(false);
-              lastShiftTapRef.current = 0;
-            })
-          }
+          onClick={() => {
+            setIsShowingSymbols((showingSymbols) => !showingSymbols);
+            setIsShifted(false);
+            lastShiftTapRef.current = 0;
+          }}
         >
           {isShowingSymbols ? "ABC" : "?123"}
-        </button>
-        <button
-          type="button"
+        </VirtualKey>
+        <VirtualKey
           className="game-virtual-key game-virtual-key-modifier"
-          onPointerDown={(event) =>
-            pressOnPointerDown(event, () => pressCharacter(","))
-          }
-          onClick={(event) =>
-            pressOnKeyboardClick(event, () => pressCharacter(","))
-          }
+          onClick={() => pressCharacter(",")}
         >
           ,
-        </button>
-        <button
-          type="button"
+        </VirtualKey>
+        <VirtualKey
           className="game-virtual-key game-virtual-key-space"
-          aria-label="Space"
-          onPointerDown={(event) =>
-            pressOnPointerDown(event, () => onCharacter(" "))
-          }
-          onClick={(event) =>
-            pressOnKeyboardClick(event, () => onCharacter(" "))
-          }
+          onClick={() => onCharacter(" ")}
         >
           space
-        </button>
-        <button
-          type="button"
+        </VirtualKey>
+        <VirtualKey
           className="game-virtual-key game-virtual-key-modifier"
-          onPointerDown={(event) =>
-            pressOnPointerDown(event, () => pressCharacter("."))
-          }
-          onClick={(event) =>
-            pressOnKeyboardClick(event, () => pressCharacter("."))
-          }
+          onClick={() => pressCharacter(".")}
         >
           .
-        </button>
-        <button
-          type="button"
+        </VirtualKey>
+        <VirtualKey
           className="game-virtual-key game-virtual-key-done"
-          onPointerDown={(event) => pressOnPointerDown(event, onDone)}
-          onClick={(event) => pressOnKeyboardClick(event, onDone)}
+          onClick={onDone}
         >
           Done
-        </button>
+        </VirtualKey>
       </div>
     </div>
   );
