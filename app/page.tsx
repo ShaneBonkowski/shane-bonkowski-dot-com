@@ -1,6 +1,6 @@
 "use client"; // need this since this component uses useState
 
-import React, { useState, useCallback, useEffect } from "react";
+import React, { useState, useCallback, useEffect, useRef } from "react";
 import ContentSearchBar from "@/src/components/ContentSearchBar";
 import ContentBox from "@/src/components/ContentBox";
 import { ContentBoxProps } from "@/src/types/content-props";
@@ -9,8 +9,8 @@ import Pagination from "@/src/components/Pagination";
 
 const ITEMS_PER_PAGE = 12; // divisible by 2 and 3, so full pg looks nice w/ all grid layouts
 
-// Sort content boxes from NEWEST to OLDEST, so that there is not a flicker when
-// loading the boxes in then sorting them
+// Sort once before the first render so the newest cards appear first.
+// Copy the array to preserve the order of the shared content data.
 const sortedContentBoxData = [...contentBoxData].sort(
   (a, b) => new Date(b.dateISO).getTime() - new Date(a.dateISO).getTime(),
 );
@@ -22,7 +22,12 @@ export default function Home() {
   const [isPageChanging, setIsPageChanging] = useState(false);
   const [renderKey, setRenderKey] = useState(0);
 
-  // Calculate pagination values
+  const resultsGrid = useRef<HTMLDivElement>(null);
+  // Filtering and pagination can both take readers to page 1. Remember
+  // whether they used a page button so we know when to focus the first card.
+  const focusFirstCard = useRef(false);
+
+  // Page numbers start at 1, but array indexes start at 0.
   const totalPages = Math.ceil(filteredContent.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
   const endIndex = startIndex + ITEMS_PER_PAGE;
@@ -31,7 +36,8 @@ export default function Home() {
   const handleFilteredContentChange = useCallback(
     (newContent: ContentBoxProps[]) => {
       setFilteredContent(newContent);
-      // Try to reset to first page when search changes
+      // Keep focus in the search field or dropdown so readers can keep filtering.
+      focusFirstCard.current = false;
       tryToChangePage(1);
     },
     [],
@@ -44,37 +50,50 @@ export default function Home() {
     // previously getting weird bugs where images lingered when changing.
     setCurrentPage((prevPage) => {
       if (prevPage !== page) {
+        // Give each page a fresh grid so React creates new image elements
+        // for its cards. Leave the grid empty during the transition.
         setIsPageChanging(true);
         setRenderKey((prev) => prev + 1);
 
-        // Get 2 full frames to clear the DOM prior to setting "changing" state
-        // back to false.
+        // Animation callbacks run before the browser paints. Scheduling a
+        // second one gives it a chance to paint the empty grid in between.
         requestAnimationFrame(() => {
           requestAnimationFrame(() => {
             setIsPageChanging(false);
           });
         });
 
-        return page; // Update to new page
+        return page;
       }
 
-      return prevPage; // No change needed
+      return prevPage;
     });
   };
 
   const handlePageChange = (page: number) => {
+    focusFirstCard.current = page !== currentPage;
     tryToChangePage(page);
   };
 
-  // useEffect to handle scrolling back to top after currentPage changes
+  useEffect(() => {
+    // The page buttons come after the cards in the Tab order. Once the cards
+    // appear, focus the first link so readers can Tab through the results.
+    if (isPageChanging || !focusFirstCard.current) return;
+
+    // Let the effect below handle scrolling so focus doesn't scroll past Search.
+    resultsGrid.current?.querySelector("a")?.focus({ preventScroll: true });
+    focusFirstCard.current = false;
+  }, [isPageChanging, currentPage]);
+
+  // Jump to the top so readers see Search and the first row of cards together.
   useEffect(() => {
     if (typeof window === "undefined") return;
 
-    // eslint-disable-next-line no-restricted-syntax
+    // eslint-disable-next-line no-restricted-syntax -- This effect runs in the browser after the page number changes.
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: "instant", // do NOT smoothly scroll here
+      behavior: "instant",
     });
   }, [currentPage]);
 
@@ -85,14 +104,23 @@ export default function Home() {
         setFilteredContent={handleFilteredContentChange}
       />
 
+      {/* Keep this status outside the grid so it stays on the page when the
+          cards change. Screen readers can announce a short summary like
+          "20 results. Page 2 of 2." without reading every card aloud. */}
+      <p role="status" className="sr-only">
+        {filteredContent.length === 0
+          ? "No results found."
+          : `${filteredContent.length} ${filteredContent.length === 1 ? "result" : "results"}. Page ${currentPage} of ${totalPages}.`}
+      </p>
+
       <div
+        ref={resultsGrid}
         key={`${currentPage}-${renderKey}`}
         className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 mt-common-p sm:mt-common-p-sm px-common-p sm:px-common-p-sm gap-common-p sm:gap-common-p-sm"
         id="content-boxes"
       >
         {isPageChanging ? (
-          // Render an empty div to clear the DOM. This is so that all images
-          // etc. get cleared from the DOM and re-rendered on page change.
+          // Don't show "No results found" while switching pages.
           <div />
         ) : currentPageContent.length > 0 ? (
           currentPageContent.map((box, index) => (
@@ -102,17 +130,16 @@ export default function Home() {
             />
           ))
         ) : (
-          // Make the message span all columns so that it is centered!
+          // Span every column to center the message across the entire grid.
           <p className="col-span-1 sm:col-span-2 lg:col-span-3 text-small sm:text-small-sm text-secondary-text-color-light dark:text-secondary-text-color text-center">
             No results found.
           </p>
         )}
       </div>
 
-      {/* Spacer to push pagination to bottom of viewport if few content boxes */}
+      {/* Keep the page buttons near the bottom even when only a few cards match. */}
       <div className="flex-grow" />
 
-      {/* Pagination Component */}
       <Pagination
         currentPage={currentPage}
         totalPages={totalPages}
