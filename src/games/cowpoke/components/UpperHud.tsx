@@ -133,7 +133,7 @@ export default function UpperHud() {
           onNo={onNoGameOver}
           id="select-end-game"
           label="End game"
-          gameOnly
+          isModal
         >
           <p className="text-left py-2 my-0">
             Are you sure you want to bite the dust?

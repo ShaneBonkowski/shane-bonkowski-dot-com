@@ -4,7 +4,8 @@ import React from "react";
 import { usePointerHover } from "@/src/components/PointerInputProvider";
 
 interface GameIconButtonProps {
-  onPointerDown: () => void;
+  onClick: () => void;
+  instant?: boolean;
   icon: React.ReactNode;
   ariaLabel: string;
   className?: string;
@@ -18,7 +19,8 @@ interface GameIconButtonProps {
 }
 
 const GameIconButton: React.FC<GameIconButtonProps> = ({
-  onPointerDown,
+  onClick,
+  instant = false, // true -> act immediately on press, rather than waiting for pointer up
   icon,
   ariaLabel,
   className = "",
@@ -31,6 +33,10 @@ const GameIconButton: React.FC<GameIconButtonProps> = ({
   ariaPressed,
 }) => {
   const isHoverable = usePointerHover();
+
+  const handlePointerDown = (event: React.PointerEvent<HTMLButtonElement>) => {
+    if (event.button === 0) onClick();
+  };
 
   // Conditionally build class names
   const lightModeClass = lightModeDark
@@ -59,6 +65,7 @@ const GameIconButton: React.FC<GameIconButtonProps> = ({
   return (
     // z-20 so that its behind z-30 windows, but above mostly everything else
     <button
+      type="button"
       className={
         (whiteBackground ? "bg-white " : "") +
         `app-mode game-interactive-control p-[8px] z-20 pointer-events-auto flex items-center justify-center cursor-pointer
@@ -66,9 +73,14 @@ const GameIconButton: React.FC<GameIconButtonProps> = ({
         ${lightModeClass} ${darkModeClass} ${className}
         ${blackShadow ? "drop-shadow-black" : ""}`
       }
-      onPointerDown={disabled ? undefined : onPointerDown}
+      // eslint-disable-next-line no-restricted-syntax -- Instant buttons trigger when pressed instead of released. For example, Cowpoke's slider must stop at the exact moment the player presses the button.
+      onPointerDown={instant && !disabled ? handlePointerDown : undefined}
       onClick={(event) => {
-        if (event.detail === 0 && !disabled) onPointerDown();
+        // Instant buttons already trigger on pointer down. Ignore the click
+        // that follows pointer release to avoid triggering the action twice.
+        // Still allow clicks from Enter, Space, and assistive technology,
+        // which have a click count (event.detail) of zero.
+        if (!disabled && (!instant || event.detail === 0)) onClick();
       }}
       aria-label={ariaLabel}
       aria-pressed={ariaPressed}

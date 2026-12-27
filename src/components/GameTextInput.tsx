@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import GameVirtualKeyboard from "@/src/components/GameVirtualKeyboard";
 import { isMobileDevice } from "@/src/utils/heuristics";
@@ -30,6 +30,7 @@ const GameTextInput: React.FC<GameTextInputProps> = ({
 }) => {
   const [isTouchDevice, setIsTouchDevice] = useState(true);
   const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
+  const keyboardDialogRef = useRef<HTMLDialogElement>(null);
   const keyboardInputRef = useRef<HTMLInputElement>(null);
   const selectionRef = useRef({ start: value.length, end: value.length });
   const valueRef = useRef(value);
@@ -39,10 +40,12 @@ const GameTextInput: React.FC<GameTextInputProps> = ({
     setIsTouchDevice(isMobileDevice());
   }, []);
 
-  useEffect(() => {
-    if (!isKeyboardOpen || !keyboardInputRef.current) return;
-
-    keyboardInputRef.current.focus({ preventScroll: true });
+  useLayoutEffect(() => {
+    // In Perlin Noise, the settings dialog blocks taps and keyboard focus
+    // outside it. createPortal puts our keyboard outside that dialog, so a
+    // plain div would be unusable. Open a second modal above settings before
+    // the browser paints. The browser then focuses the text field for us.
+    if (isKeyboardOpen) keyboardDialogRef.current?.showModal();
   }, [isKeyboardOpen]);
 
   useEffect(() => {
@@ -61,6 +64,9 @@ const GameTextInput: React.FC<GameTextInputProps> = ({
   };
 
   const closeKeyboard = () => {
+    // Give the browser a chance to return focus to the button that opened
+    // the keyboard before React removes the dialog from the page.
+    keyboardDialogRef.current?.close();
     setIsKeyboardOpen(false);
     onVirtualKeyboardOpenChange?.(false);
   };
@@ -106,7 +112,7 @@ const GameTextInput: React.FC<GameTextInputProps> = ({
 
   if (!isTouchDevice) {
     return (
-      // eslint-disable-next-line no-restricted-syntax
+      // eslint-disable-next-line no-restricted-syntax -- On mobile, Enter blurs the field to dismiss the phone's keyboard.
       <input
         type="text"
         value={value}
@@ -144,22 +150,40 @@ const GameTextInput: React.FC<GameTextInputProps> = ({
       </button>
       {isKeyboardOpen && typeof document !== "undefined"
         ? createPortal(
-            <div
-              className="game-virtual-entry-screen"
-              role="dialog"
-              aria-modal="true"
+            // Remove the browser's default dialog spacing, size limits, and
+            // backdrop so our existing full-screen keyboard styles still apply.
+            // eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions -- Tapping the background closes the keyboard. Escape and Done do the same.
+            <dialog
+              ref={keyboardDialogRef}
+              className="game-virtual-entry-screen m-0 max-h-none max-w-none border-0 p-0 backdrop:bg-transparent"
               aria-label={label}
+              onKeyDown={(event) => {
+                // A modal keeps focus inside, but key presses can still reach
+                // the game's shortcuts on document. For example, Enter should
+                // finish typing without also starting a game.
+                event.stopPropagation();
+              }}
+              onCancel={(event) => {
+                // Handle Escape like Done so React also knows the keyboard
+                // closed. Keep the same Escape from closing settings too.
+                event.preventDefault();
+                event.stopPropagation();
+                closeKeyboard();
+              }}
               onClick={(event) => {
                 if (event.target === event.currentTarget) closeKeyboard();
               }}
             >
+              {/* eslint-disable-next-line jsx-a11y/no-static-element-interactions -- Only a tap in the empty space around the input dismisses the keyboard. Escape and Done remain available. */}
               <div
                 className="game-virtual-entry-field"
                 onClick={(event) => {
+                  // A tap on the input also reaches this wrapper. Only close
+                  // for taps in the empty space so players can move the cursor.
                   if (event.target === event.currentTarget) closeKeyboard();
                 }}
               >
-                {/* eslint-disable-next-line no-restricted-syntax */}
+                {/* eslint-disable-next-line no-restricted-syntax -- Enter and Done close our keyboard. readOnly and inputMode="none" keep the phone's keyboard hidden. */}
                 <input
                   id="game-virtual-entry-input"
                   ref={keyboardInputRef}
@@ -189,7 +213,7 @@ const GameTextInput: React.FC<GameTextInputProps> = ({
                 onBackspace={deleteBeforeCursor}
                 onDone={closeKeyboard}
               />
-            </div>,
+            </dialog>,
             document.body,
           )
         : null}

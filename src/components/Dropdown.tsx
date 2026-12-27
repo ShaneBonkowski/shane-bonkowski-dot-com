@@ -1,113 +1,46 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
-import { installTouchThroughBlocker } from "@/src/utils/touch-through-blocker";
-import { usePointerHover } from "@/src/components/PointerInputProvider";
+import React from "react";
 
 interface DropdownProps {
   options: { value: string; label: string }[];
   selected: string;
   setSelected: (value: string) => void;
-  title?: string | undefined;
+  title: string;
 }
 
 const Dropdown: React.FC<DropdownProps> = ({
   options,
   selected,
   setSelected,
-  title = undefined,
+  title,
 }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const dropdownRef = useRef<HTMLDivElement>(null);
-
-  const isHoverable = usePointerHover();
-
-  // Close dropdown when clicking outside
-  useEffect(() => {
-    function handleClickOutside(event: PointerEvent) {
-      if (
-        dropdownRef.current &&
-        !dropdownRef.current.contains(event.target as Node)
-      ) {
-        setIsOpen(false);
-      }
-    }
-
-    document.addEventListener("pointerdown", handleClickOutside);
-    return () => {
-      document.removeEventListener("pointerdown", handleClickOutside);
-    };
-  }, []);
-
+  // Keep the width at 11ch so it scales with the font and still leaves room
+  // for Search.
   return (
-    <div
-      className="relative"
-      ref={dropdownRef}
-      id="dropdown"
-      aria-haspopup="listbox"
-      aria-expanded={isOpen}
-      title={title}
-    >
-      {/* Selected Value */}
-      <button
-        // w-[11ch] is used to ensure the button is wide enough for the longest
-        // option allowed of 10 char, then adds 1 since the arrow takes up 1 char
-        className={`w-[11ch] h-full p-2 bg-button-color-light dark:bg-button-color 
-          text-small sm:text-small-sm text-primary-text-color-light dark:text-primary-text-color rounded-sm 
-          flex justify-between items-center cursor-pointer ${
-            isHoverable
-              ? "hover:bg-secondary-hover-color-light dark:hover:bg-secondary-hover-color"
-              : ""
-          } active:bg-secondary-hover-color-light dark:active:bg-secondary-hover-color`}
-        onPointerDown={() => {
-          // Prevent touch-through on mobile devices when window is toggled.
-          installTouchThroughBlocker();
-          setIsOpen(!isOpen);
-        }}
-        aria-controls="dropdown-list"
-        aria-label="Select an option"
+    <div className="relative shrink-0">
+      <select
+        value={selected}
+        onChange={(event) => setSelected(event.currentTarget.value)}
+        aria-label={title}
+        title={title}
+        className="content-filter w-[11ch] h-full cursor-pointer rounded-sm p-2 pr-5
+          bg-button-color-light dark:bg-button-color text-primary-text-color-light dark:text-primary-text-color
+          text-small sm:text-small-sm"
       >
-        <span className="truncate">
-          {(
-            options.find((option) => option.value === selected)?.label ||
-            "Select"
-          )
-            .slice(0, 10)
-            .padEnd(10, " ")}
-        </span>
-        <span>{isOpen ? "▲" : "▼"}</span>
-      </button>
-
-      {/* Dropdown List */}
-      {isOpen && (
-        <ul
-          id="dropdown-list"
-          className="w-full z-40 absolute mt-2 p-0 flex flex-col gap-2 list-none bg-button-color-light dark:bg-button-color 
-        rounded-sm shadow-lg overflow-hidden"
-          role="listbox"
-        >
-          {options.map((option) => (
-            <li
-              key={option.value}
-              onPointerDown={() => {
-                setSelected(option.value);
-                // Prevent touch-through on mobile devices when window is toggled.
-                installTouchThroughBlocker();
-                setIsOpen(false);
-              }}
-              className={`interactive-control min-h-11 p-2 my-0 flex items-center text-small sm:text-small-sm cursor-pointer ${
-                isHoverable
-                  ? "hover:bg-secondary-hover-color-light dark:hover:bg-secondary-hover-color"
-                  : ""
-              } active:bg-secondary-hover-color-light dark:active:bg-secondary-hover-color`}
-              role="option"
-              aria-selected={selected === option.value}
-            >
-              {option.label.slice(0, 10).padEnd(10, " ")}
-            </li>
-          ))}
-        </ul>
-      )}
+        {options.map(({ value, label }) => (
+          <option key={value} value={value}>
+            {label}
+          </option>
+        ))}
+      </select>
+      {/* Let taps pass through the arrow to open the select underneath. */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-small sm:text-small-sm text-primary-text-color-light dark:text-primary-text-color"
+      >
+        ▼
+      </span>
     </div>
   );
 };

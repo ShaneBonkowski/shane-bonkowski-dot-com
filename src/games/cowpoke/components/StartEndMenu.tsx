@@ -185,7 +185,7 @@ const StartEndMenu: React.FC = () => {
       {/* --- Start/End Menu Window Content --- */}
       <GameUiWindow
         isVisible={isVisible}
-        onClose={null}
+        isModal={false}
         overrideBgColor="bg-white dark:bg-white bg-opacity-75 dark:bg-opacity-75"
         overrideTextColor="text-primary-text-color-light dark:text-primary-text-color-light"
       >
@@ -305,7 +305,7 @@ const StartEndMenu: React.FC = () => {
           onNo={onNoReset}
           id="reset-lifetime-stats"
           label="Reset lifetime stats"
-          gameOnly
+          isModal
         >
           <p className="text-left py-2 my-0">
             Are you sure you want to reset your lifetime stats, perma upgrades,
