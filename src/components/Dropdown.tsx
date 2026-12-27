@@ -15,33 +15,22 @@ const Dropdown: React.FC<DropdownProps> = ({
   setSelected,
   title,
 }) => {
-  // Keep the width at 11ch so it scales with the font and still leaves room
-  // for Search.
+  // Let the browser size the field for the longest option and draw the arrow.
   return (
-    <div className="relative shrink-0">
-      <select
-        value={selected}
-        onChange={(event) => setSelected(event.currentTarget.value)}
-        aria-label={title}
-        title={title}
-        className="content-filter w-[11ch] h-full cursor-pointer rounded-sm p-2 pr-5
-          bg-button-color-light dark:bg-button-color text-primary-text-color-light dark:text-primary-text-color
-          text-small sm:text-small-sm"
-      >
-        {options.map(({ value, label }) => (
-          <option key={value} value={value}>
-            {label}
-          </option>
-        ))}
-      </select>
-      {/* Let taps pass through the arrow to open the select underneath. */}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-2 flex items-center text-small sm:text-small-sm text-primary-text-color-light dark:text-primary-text-color"
-      >
-        ▼
-      </span>
-    </div>
+    <select
+      value={selected}
+      onChange={(event) => setSelected(event.currentTarget.value)}
+      aria-label={title}
+      title={title}
+      className="shrink-0 cursor-pointer rounded-sm p-2 text-base dark:[color-scheme:dark]
+        bg-button-color-light dark:bg-button-color text-primary-text-color-light dark:text-primary-text-color"
+    >
+      {options.map(({ value, label }) => (
+        <option key={value} value={value}>
+          {label}
+        </option>
+      ))}
+    </select>
   );
 };
 

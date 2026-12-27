@@ -92,7 +92,7 @@ const ResumeScrollProgress: React.FC<ResumeScrollProgressProps> = ({
         onYes={handleYes}
         onNo={handleNo}
         id="resume-scroll-progress"
-        bottomRight={true}
+        bannerClassName="self-center w-full sm:w-auto sm:rounded-lg"
         label="Resume reading"
       >
         <p

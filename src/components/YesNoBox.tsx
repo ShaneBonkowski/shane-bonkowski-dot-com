@@ -13,7 +13,7 @@ interface YesNoBoxProps {
   label: string;
   /** Give each prompt a unique id if more than one can appear on the page. */
   id?: string;
-  bottomRight?: boolean;
+  bannerClassName?: string;
   /** Set isModal to require an answer before visitors can use the rest of the page. */
   isModal?: boolean;
   /** The visible question, also read as the prompt's description. */
@@ -27,7 +27,7 @@ const YesNoBox: React.FC<YesNoBoxProps> = ({
   onNo,
   label,
   id = "yes-no-box",
-  bottomRight = false,
+  bannerClassName = "",
   isModal = false,
   children,
 }) => {
@@ -55,9 +55,8 @@ const YesNoBox: React.FC<YesNoBoxProps> = ({
       ? "hover:bg-secondary-hover-color-light dark:hover:bg-secondary-hover-color"
       : ""
   } active:bg-secondary-hover-color-light dark:active:bg-secondary-hover-color`;
-  const panelClass = `bottom-0 z-40 bg-info-banner-bkg-color-light dark:bg-info-banner-bkg-color text-body text-primary-text-color-light dark:text-primary-text-color p-common-p sm:p-common-p-sm ${
-    bottomRight ? "right-0 w-full sm:w-auto" : "left-0 right-0 w-full"
-  }`;
+  const panelClass =
+    "z-40 bg-info-banner-bkg-color-light dark:bg-info-banner-bkg-color text-body text-primary-text-color-light dark:text-primary-text-color p-common-p sm:p-common-p-sm";
 
   // Both layouts use the same question and buttons. Use onClick so Enter
   // and Space work and a tap finishes before the prompt disappears.
@@ -89,7 +88,7 @@ const YesNoBox: React.FC<YesNoBoxProps> = ({
       <dialog
         id={id}
         ref={dialogRef}
-        className={`${panelClass} fixed top-auto m-0 max-w-none max-h-[80dvh] overflow-y-auto border-0 touch-pan-y backdrop:bg-transparent`}
+        className={`${panelClass} fixed bottom-0 inset-x-0 w-full top-auto m-0 max-w-none max-h-[80dvh] overflow-y-auto border-0 touch-pan-y backdrop:bg-transparent`}
         aria-label={label}
         aria-describedby={`${id}-message`}
         onKeyDown={(event) => event.stopPropagation()}
@@ -105,7 +104,7 @@ const YesNoBox: React.FC<YesNoBoxProps> = ({
   return (
     <aside
       id={id}
-      className={`${panelClass} site-banner`}
+      className={`${panelClass} shrink-0 ${bannerClassName}`}
       aria-label={label}
       aria-describedby={`${id}-message`}
     >

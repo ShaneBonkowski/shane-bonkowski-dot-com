@@ -57,7 +57,10 @@ const CookieAgreement: React.FC = () => {
   return (
     !isGamesPath &&
     isVisible && (
+      // Keep the prompt visible while reading. Sticky lets it scroll above
+      // the footer so readers can reach every link without answering first.
       <YesNoBox
+        bannerClassName="sticky bottom-0"
         yesButtonText="Enable"
         noButtonText="Disable"
         onYes={enableCookies}
