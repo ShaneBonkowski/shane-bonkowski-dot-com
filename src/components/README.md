@@ -23,7 +23,10 @@ For a custom press interaction, keep keyboard activation working and check that 
 
 Check what someone would hear when they focus a control without seeing the page. In the [footer](Footer.tsx), the text "Privacy Policy" already names the link. Repeating it in `aria-label` overrides the visible text and can leave screen readers using an old name after a rename. The GitHub link has only an icon, so it needs a name such as `aria-label="Shane's GitHub"`.
 
-Use a visible `<label>` for a form field when possible. If a control has a visible heading elsewhere, use `aria-labelledby` to refer to its ID. Keep extra instructions separate with `aria-describedby` so they don't become part of the control's name.
+Use a visible `<label>` for a form field when possible. If a heading already names a control, use `aria-labelledby` to refer to its ID. Keep extra instructions separate with `aria-describedby` so they don't become part of the control's name.
+
+- See [ContentBox](ContentBox.tsx) for an example of making a whole card one link. When readers Tab to the card, they can hear the title and decide whether to read the description.
+- See [YesNoBox](YesNoBox.tsx) for an example of giving a prompt a short name with `aria-label` and pointing `aria-describedby` at the full question. If two prompts can appear together, give each a unique `id` so each one refers to the right question.
 
 If related controls need a shared name, see [comic navigation](ComicContentLoader.tsx) for an example of how to label a group.
 
