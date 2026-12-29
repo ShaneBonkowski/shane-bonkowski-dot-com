@@ -45,8 +45,9 @@ body {
   position: relative;
   background-color: theme("colors.primary-color-light");
   background-size: 100% auto;
-  /* Shift up a lil to fix the rendering bug seen on phone with 1px thick line */
-  background-position: center calc(100% - 4px);
+  /* Use dvh so the stars stay in place as pinch zoom changes the body's height.
+     Shift the sky up 4px to hide a bug where there is a 1px thin seam on phones. */
+  background-position: center calc(100dvh - 4px);
   background-repeat: repeat-y;
   height: var(--app-vh);
   min-height: var(--app-vh);
