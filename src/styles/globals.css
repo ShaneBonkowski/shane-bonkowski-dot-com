@@ -55,7 +55,6 @@ body {
 }
 
 html,
-body,
 #website-body {
   min-height: var(--app-vh);
   width: 100%;
@@ -178,7 +177,6 @@ html:not(.game-page-active) #website-body {
   .game-virtual-entry-input {
     box-sizing: border-box;
     width: min(100%, 28rem);
-    min-height: 44px;
     padding: 0.75rem;
     border: 1px solid var(--control-track);
     border-radius: 0.25rem;
@@ -233,8 +231,6 @@ html:not(.game-page-active) #website-body {
     color: var(--control-accent);
     font-size: 1rem;
     box-shadow: 0 1px 1px rgb(0 0 0 / 18%);
-    -webkit-user-select: none;
-    user-select: none;
     transition:
       transform 100ms ease,
       filter 100ms ease,
@@ -567,7 +563,7 @@ html:not(.game-page-active) #website-body {
   }
 
   .written-content-container {
-    @apply my-2 px-common-p px-common-p-sm flex flex-col;
+    @apply my-2 px-common-p flex flex-col;
   }
 
   /* Disables user zoom. This is necessary to prevent for example 
@@ -581,10 +577,6 @@ html:not(.game-page-active) #website-body {
 }
 
 @layer utilities {
-  .text-justify {
-    text-align: justify;
-  }
-
   .text-outline-light {
     text-shadow:
       0 0 2px #c6c6c6,

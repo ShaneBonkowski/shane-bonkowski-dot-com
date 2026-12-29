@@ -60,7 +60,7 @@ export default function RootLayout({
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
       {/* Add components to the body of the website */}
-      <body className="flex flex-col min-h-screen" id="website-body">
+      <body className="min-h-screen" id="website-body">
         {/* Set --app-vh and --app-vw before React starts so the layout fits the
             visible screen. Update them when the phone rotates or the browser
             toolbar changes size. On game pages, apply the touch and scroll
