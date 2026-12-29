@@ -50,7 +50,6 @@ body {
   background-position: center calc(100dvh - 4px);
   background-repeat: repeat-y;
   height: var(--app-vh);
-  min-height: var(--app-vh);
   display: flex;
   flex-direction: column;
 }
@@ -60,6 +59,12 @@ body,
 #website-body {
   min-height: var(--app-vh);
   width: 100%;
+}
+
+/* Pinch zoom shrinks --app-vh, which pulls the footer up on short pages.
+   Use 100dvh to keep it in place. Games still need the visible screen height. */
+html:not(.game-page-active) #website-body {
+  min-height: 100dvh;
 }
 
 @layer base {
