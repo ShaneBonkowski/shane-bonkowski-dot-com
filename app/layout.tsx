@@ -44,8 +44,18 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // Add the dark class to the html so we can toggle light and dark mode
-    <html lang="en" className="dark" data-touch-input="">
+    // Before React starts, the viewport script sets --app-vh and --app-vw
+    // on <html> and adds the game-page-active class on game pages. These
+    // changes cause the HTML to differ from what React expects during
+    // hydration. Since this is intentional, suppress hydration warnings
+    // on <html> only. Child elements are still checked for mismatches.
+    <html
+      lang="en"
+      // Add the dark class to the html so we can toggle light and dark mode
+      className="dark"
+      data-touch-input=""
+      suppressHydrationWarning
+    >
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
       </Head>
