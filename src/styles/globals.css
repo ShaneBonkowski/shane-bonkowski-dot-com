@@ -45,20 +45,25 @@ body {
   position: relative;
   background-color: theme("colors.primary-color-light");
   background-size: 100% auto;
-  /* Shift up a lil to fix the rendering bug seen on phone with 1px thick line */
-  background-position: center calc(100% - 4px);
+  /* Use dvh so the stars stay in place as pinch zoom changes the body's height.
+     Shift the sky up 4px to hide a bug where there is a 1px thin seam on phones. */
+  background-position: center calc(100dvh - 4px);
   background-repeat: repeat-y;
   height: var(--app-vh);
-  min-height: var(--app-vh);
   display: flex;
   flex-direction: column;
 }
 
 html,
-body,
 #website-body {
   min-height: var(--app-vh);
   width: 100%;
+}
+
+/* Pinch zoom shrinks --app-vh, which pulls the footer up on short pages.
+   Use 100dvh to keep it in place. Games still need the visible screen height. */
+html:not(.game-page-active) #website-body {
+  min-height: 100dvh;
 }
 
 @layer base {
@@ -172,7 +177,6 @@ body,
   .game-virtual-entry-input {
     box-sizing: border-box;
     width: min(100%, 28rem);
-    min-height: 44px;
     padding: 0.75rem;
     border: 1px solid var(--control-track);
     border-radius: 0.25rem;
@@ -227,8 +231,6 @@ body,
     color: var(--control-accent);
     font-size: 1rem;
     box-shadow: 0 1px 1px rgb(0 0 0 / 18%);
-    -webkit-user-select: none;
-    user-select: none;
     transition:
       transform 100ms ease,
       filter 100ms ease,
@@ -561,7 +563,7 @@ body,
   }
 
   .written-content-container {
-    @apply my-2 px-common-p px-common-p-sm flex flex-col;
+    @apply my-2 px-common-p flex flex-col;
   }
 
   /* Disables user zoom. This is necessary to prevent for example 
@@ -575,10 +577,6 @@ body,
 }
 
 @layer utilities {
-  .text-justify {
-    text-align: justify;
-  }
-
   .text-outline-light {
     text-shadow:
       0 0 2px #c6c6c6,

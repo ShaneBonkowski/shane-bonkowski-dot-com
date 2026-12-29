@@ -57,12 +57,13 @@ const WrittenContentLoader: React.FC<WrittenContentLoaderProps> = ({
       <h3 className="italic text-center my-0">{subtitle}</h3>
 
       {/* Image */}
+      {/* Limit artContent to 90% of the screen height. Use dvh
+          because --app-vh shrinks as readers pinch to zoom in, which
+          would shrink the image and cancel out the zoom. */}
       {/* NOTE: mb-0 on artwork with body text since there is no date to serve as a buffer */}
       <div
         className={`my-8 mx-auto flex justify-center ${
-          artContent
-            ? "max-h-[calc(var(--app-vh)*0.9)] w-auto"
-            : "w-3/4 h-3/4 sm:w-1/2 sm:h-1/2"
+          artContent ? "max-h-[90dvh] w-auto" : "w-3/4 h-3/4 sm:w-1/2 sm:h-1/2"
         } ${artContent && children !== null ? "mb-0" : ""}`}
       >
         <Image

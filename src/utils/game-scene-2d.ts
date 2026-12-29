@@ -59,10 +59,15 @@ export class Generic2DGameScene extends Phaser.Scene {
     this.events.once(Phaser.Scenes.Events.SHUTDOWN, this.shutdown, this);
     this.events.once(Phaser.Scenes.Events.DESTROY, this.shutdown, this);
 
-    // Request a screen wake lock to keep the screen on during gameplay
-    screenWakeLock.requestWakeLock();
-
     this.subscribeToEvents();
+
+    // Request a screen wake lock to prevent the device from going to sleep
+    // during gameplay. We use handleVisibilityChange() because browsers reject
+    // wake lock requests when the tab is hidden. If the tab is visible, it will
+    // request the wake lock immediately. If the tab is hidden, it will skip the
+    // request. The browser will automatically trigger handleVisibilityChange()
+    // again when the player returns to the tab.
+    this.handleVisibilityChange();
 
     // Make sure canvas is the right size at the start
     this.handleWindowResize();

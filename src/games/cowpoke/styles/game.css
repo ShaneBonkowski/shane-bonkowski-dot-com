@@ -3,9 +3,6 @@ body.cowpoke-game-background {
   /* bkg image is handled in the phaser canvas! */
   background-color: #ffffff;
   background-image: none;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
 }
 
 .cowpoke-panel-white {
