@@ -10,7 +10,7 @@ import { usePointerHover } from "@/src/components/PointerInputProvider";
 const Header: React.FC = () => {
   const isGamesPath = useIsGamesPath();
   const isHoverable = usePointerHover();
-  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [isDarkMode, setIsDarkMode] = useState(true);
   const [isButtonVisible, setIsButtonVisible] = useState(true);
 
   useEffect(() => {
@@ -39,6 +39,13 @@ const Header: React.FC = () => {
   }, []);
 
   useEffect(() => {
+    // Back can leave a game without closing its menu. Show the header
+    // again so the next game starts with its Home button visible.
+    if (!isGamesPath) {
+      setIsButtonVisible(true);
+      return;
+    }
+
     const handleUiMenuOpen = () => setIsButtonVisible(false);
     const handleUiMenuClose = () => setIsButtonVisible(true);
     const handleManualRevealHeader = () => setIsButtonVisible(true);
@@ -55,7 +62,7 @@ const Header: React.FC = () => {
         handleManualRevealHeader,
       );
     };
-  }, []);
+  }, [isGamesPath]);
 
   const toggleDarkMode = () => {
     document.documentElement.classList.toggle("dark");
@@ -71,7 +78,7 @@ const Header: React.FC = () => {
   return (
     <header
       className={`z-50 pointer-events-none flex justify-between items-center ${
-        isButtonVisible ? "" : "hidden"
+        isGamesPath && !isButtonVisible ? "hidden" : ""
       } ${isGamesPath ? "app-mode fixed top-3 left-4" : "p-common-p sm:p-common-p-sm"}`}
       id="header"
     >
