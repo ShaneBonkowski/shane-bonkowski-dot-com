@@ -393,7 +393,7 @@ test("root layout keeps shared site components inside the pointer provider", () 
   // if Header moved above the provider, it could no longer read the shared
   // pointer state. Walk up from each child to find this exact provider node.
   for (const name of [
-    "GameZoomLock",
+    "GamePageSetup",
     "PageVisitTracker",
     "Header",
     "CookieAgreement",

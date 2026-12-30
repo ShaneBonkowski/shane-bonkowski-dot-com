@@ -5,7 +5,7 @@ import "@/src/styles/globals.css";
 import Header from "@/src/components/Header";
 import Footer from "@/src/components/Footer";
 import CookieAgreement from "@/src/components/CookieAgreement";
-import GameZoomLock from "@/src/components/GameZoomLock";
+import GamePageSetup from "@/src/components/GamePageSetup";
 import PageVisitTracker from "@/src/components/PageVisitTracker";
 import PointerInputProvider from "@/src/components/PointerInputProvider";
 import Script from "next/script";
@@ -133,7 +133,7 @@ export default function RootLayout({
           }}
         />
         <PointerInputProvider>
-          <GameZoomLock />
+          <GamePageSetup />
           <PageVisitTracker />
           <Header />
           <main
