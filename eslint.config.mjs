@@ -310,7 +310,7 @@ const eslintConfig = [
               allowTypeImports: true,
               message:
                 customRulePrefix +
-                "A static Phaser import can load browser-only code during the Next.js build. Call `startPhaserGame` from `@/src/utils/phaser-loading` inside `useEffect` and return its cleanup function. If you only need types, use a type-only import such as `import type Phaser from 'phaser';`.",
+                "A static Phaser import can load browser-only code during the Next.js build. Call `startPhaserGame` from `@/src/utils/phaser-loading` inside `useLayoutEffect` and return its cleanup function. If you only need types, use a type-only import such as `import type Phaser from 'phaser';`.",
             },
           ],
         },

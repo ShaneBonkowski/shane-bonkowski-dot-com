@@ -24,7 +24,7 @@ For touch controls and scrollable menus, see [Touch gestures in games](../styles
 
 Keep the `typeof window === "undefined"` guard at the start of game constructors, after `super(...)` in subclasses. Even if setup is simple today, this keeps future browser-only work out of server rendering and static builds. Field initializers run before the guard, so keep them safe to run on the server. See [Flip Tile](flip-tile/tile.ts) for an example of how to set coordinates after the guard without allocating a second vector.
 
-Keep the scene import inside the client-side effect. Phaser needs browser APIs that are unavailable when Next.js generates the static page. For example, a game in `src/games/my-game/` would return this from its effect after setting the background.
+Use `useLayoutEffect` in `GameComponent` so React removes the previous game background and applies the new one before the browser paints the page. Keep the scene import inside this effect. Phaser needs browser APIs that are unavailable when Next.js generates the static page. For example, a game in `src/games/my-game/` would return this from its effect after setting the background.
 
 ```tsx
 return startPhaserGame(
@@ -32,13 +32,15 @@ return startPhaserGame(
 );
 ```
 
-The `return` gives React the cleanup function. When a player navigates away, it destroys the running game or cancels startup if the scene is still loading. It also removes the game's background classes and clears the body's inline background color so the next page gets its own styling.
+The `return` gives React a cleanup function to run when the player leaves. It removes the game's background classes and clears the body's inline background color before the next page appears. If the game is still importing, cleanup cancels startup. If Phaser has already created the game, cleanup asks Phaser to destroy it on its next frame, even during `preload()`.
+
+Register event listeners and store subscriptions in `create()` or `subscribeToEvents()`. The [base scene](../utils/game-scene-2d.ts) registers `shutdown()` when you call `super.create()`. If the player leaves during `preload()`, Phaser can destroy the game before that call happens. Any listeners you added to `window` or `document` earlier could then keep responding to input on other pages.
 
 ### Sharing data with React
 
 For an example of how to keep a score display in sync, follow a ball being added in [the template scene](game-template/scenes/main-game-scene.ts). The scene calls `this.score = gameDataStore.setScore(this.balls.length)`. The [data store](game-template/game-data-store.ts) saves the score and notifies subscribers. [UseGameData](game-template/components/UseGameData.tsx) lets the React overlay read the new value.
 
-When adding subscriptions or input listeners, pair them with cleanup. The template uses `shutdown()` to unsubscribe from the store and `unsubscribeFromEvents()` to remove the pointer handler. Otherwise a player returning to the game can trigger the same action more than once.
+The template uses `shutdown()` to unsubscribe from the store and `unsubscribeFromEvents()` to remove the pointer handler. Without this cleanup, a player returning to the game could trigger the same action more than once.
 
 ### Automated checks
 

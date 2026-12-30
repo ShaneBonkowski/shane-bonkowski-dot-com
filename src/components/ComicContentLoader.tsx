@@ -225,6 +225,10 @@ const ComicContentLoader: React.FC<ComicContentLoaderProps> = ({
   const goRandom = () => pickRandomComic();
   const goAutoMode = () => setAutoMode((prev) => !prev);
 
+  // Wait for the URL or saved reading progress to choose the issue.
+  // Otherwise the browser starts loading issue 1 even for a link to issue 10.
+  if (!initialized) return null;
+
   return (
     <WrittenContentLoader
       title={comicMetadata.title}

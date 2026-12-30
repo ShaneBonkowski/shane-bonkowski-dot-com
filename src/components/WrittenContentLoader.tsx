@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef, useState, useEffect } from "react";
+import React, { useRef, useState, useLayoutEffect } from "react";
 import Image from "next/image";
 
 // Avg WPM source https://www.sciencedirect.com/science/article/abs/pii/S0749596X19300786#:~:text=Based%20on%20the%20analysis%20of,and%20260%20wpm%20for%20fiction.
@@ -30,16 +30,17 @@ const WrittenContentLoader: React.FC<WrittenContentLoaderProps> = ({
   children = null,
 }) => {
   const contentRef = useRef<HTMLDivElement>(null);
-  const [wordCount, setWordCount] = useState(0);
-  const [totalReadDurationMinutes, setTotalReadDurationMinutes] = useState(0);
+  const [totalReadDurationMinutes, setTotalReadDurationMinutes] = useState<
+    number | null
+  >(null);
 
-  useEffect(() => {
-    if (contentRef.current) {
-      const text = contentRef.current?.textContent || "";
-      setWordCount(text.trim().split(/\s+/).length);
+  useLayoutEffect(() => {
+    if (!artContent && contentRef.current) {
+      const text = contentRef.current.textContent || "";
+      const wordCount = text.trim().split(/\s+/).length;
       setTotalReadDurationMinutes(Math.ceil(wordCount / avgWPMReading) + 1);
     }
-  }, [children, wordCount]);
+  }, [artContent, children]);
 
   // Use <article> so screen readers can identify this as a self-contained
   // piece of content. Use aria-labelledby to announce its title, and omit
@@ -75,13 +76,15 @@ const WrittenContentLoader: React.FC<WrittenContentLoaderProps> = ({
         />
       </div>
 
-      {/* Read Duration */}
+      {/* Reserve one line until we can count the story's words in the browser. */}
       {!artContent && (
-        <>
-          <p className="text-center mt-0 mb-0">
-            {totalReadDurationMinutes} minute read
-          </p>
-        </>
+        <p className="text-center mt-0 mb-0">
+          {totalReadDurationMinutes === null ? (
+            <>&nbsp;</>
+          ) : (
+            `${totalReadDurationMinutes} minute read`
+          )}
+        </p>
       )}
 
       {/* Body */}
