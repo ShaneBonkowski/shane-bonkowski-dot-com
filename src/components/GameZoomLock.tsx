@@ -1,35 +1,31 @@
 "use client";
 
-import { useEffect } from "react";
+import { useLayoutEffect } from "react";
 
 const ZOOM_KEYS = new Set(["+", "=", "-", "_", "0"]);
-
-// The root layout stays mounted as players navigate. Check the current page
-// on each event so browser zoom works again as soon as they leave a game.
-const isGamePageActive = () =>
-  document.documentElement.classList.contains("game-page-active");
 
 // Browser zoom changes how much of the game fits on screen. Keep the page
 // scale steady while the game handles its own zoom and pointer controls.
 const GameZoomLock = () => {
-  useEffect(() => {
+  // Install and remove the listeners before the new page accepts input.
+  useLayoutEffect(() => {
     if (typeof window === "undefined") return;
 
     // Games can use the wheel to zoom the board. Block Ctrl + wheel from
     // also zooming the page, including trackpad pinches sent as wheel events.
     const handleWheel = (event: WheelEvent) => {
-      if (event.ctrlKey && isGamePageActive()) event.preventDefault();
+      if (event.ctrlKey) event.preventDefault();
     };
 
     // Safari also reports pinches as gesture events.
     const handleGesture = (event: Event) => {
-      if (isGamePageActive()) event.preventDefault();
+      event.preventDefault();
     };
 
     // Block the browser's pinch zoom on touchscreens while still letting
     // players scroll through settings with one finger.
     const handleTouchMove = (event: TouchEvent) => {
-      if (event.touches.length > 1 && isGamePageActive()) {
+      if (event.touches.length > 1) {
         event.preventDefault();
       }
     };
@@ -37,11 +33,7 @@ const GameZoomLock = () => {
     // Ctrl or Command with +, -, or 0 can zoom in, zoom out, or reset the
     // page scale even when the player isn't using a mouse or touchscreen.
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (
-        (event.ctrlKey || event.metaKey) &&
-        ZOOM_KEYS.has(event.key) &&
-        isGamePageActive()
-      ) {
+      if ((event.ctrlKey || event.metaKey) && ZOOM_KEYS.has(event.key)) {
         event.preventDefault();
       }
     };

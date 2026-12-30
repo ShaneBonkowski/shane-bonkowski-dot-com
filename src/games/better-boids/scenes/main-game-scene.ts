@@ -12,12 +12,11 @@ import {
   type Settings,
 } from "@/src/games/better-boids/settings-store";
 
-// Used to determine if pointer is held down
+// Wait 100 ms so a quick tap doesn't summon the leader boid.
 const holdThreshold: number = 0.1; // seconds
-let pointerDownTime: number = 0;
-let holdTimeout: NodeJS.Timeout | null = null;
 
 export class MainGameScene extends Generic2DGameScene {
+  private holdTimeout?: ReturnType<typeof setTimeout>;
   public boids: Boid[] = [];
   public isInteracting: boolean = false;
   public draggingObstacle: Boid | null = null;
@@ -160,6 +159,11 @@ export class MainGameScene extends Generic2DGameScene {
   }
 
   private handlePointerUp = () => {
+    // If the press ends before the timer fires, skip the leader request.
+    // Clear the timer ID too so the next press can start a fresh timer.
+    clearTimeout(this.holdTimeout);
+    this.holdTimeout = undefined;
+
     if (this.draggingObstacle) {
       this.draggingObstacle.stopDragging();
     }
@@ -200,13 +204,12 @@ export class MainGameScene extends Generic2DGameScene {
       capture: true,
     });
 
-    // Custom event that fires whenever pointer is held down longer than threshold during a click.
-    // Pretty much for any "long" click tasks, like hold for this long to call this function.
+    // Handle prolonged holds
     document.addEventListener("pointerdown", this.handleProlongedHoldCheck, {
       capture: true,
     });
 
-    // Handle obstacle dragging
+    // Releasing or cancelling a press ends both the hold and any obstacle drag.
     document.addEventListener("pointerup", this.handlePointerUp, {
       capture: true,
     });
@@ -267,42 +270,16 @@ export class MainGameScene extends Generic2DGameScene {
   }
 
   handleProlongedHoldCheck = (event: PointerEvent) => {
+    // Ignore presses on the game controls and extra touches while we wait.
     if (event.target !== this.game.canvas) return;
-    // Define holdTimeout if it is not already (note that it gets cleared on pointerup below)
-    pointerDownTime = Date.now();
-    if (!holdTimeout) {
-      // Check holdThreshold seconds from now if we are still holding down pointer.
-      // If we are still holding down, dispatch pointerholdclick to tell the event listeners that we are held down
-      holdTimeout = setTimeout(() => {
-        const holdDuration = Date.now() - pointerDownTime;
-        if (holdDuration >= holdThreshold) {
-          document.dispatchEvent(new CustomEvent("pointerholdclick"));
-        }
+    if (this.holdTimeout) return;
 
-        // Reset holdTimeout after it's triggered
-        holdTimeout = null;
-      }, holdThreshold * 1000); // sec -> millisec
-    }
-
-    // When the pointer is released, clear the hold timer
-    const handlePointerUp = () => {
-      // Reset holdTimeout when pointer is released
-      if (holdTimeout != null) {
-        clearTimeout(holdTimeout);
-      }
-      holdTimeout = null;
-
-      // Remove the event listener so that we only listen for pointerup once.
-      // For reference, we re-listen for pointerup each time we hold down again.
-      document.removeEventListener("pointerup", handlePointerUp);
-      document.removeEventListener("pointercancel", handlePointerUp);
-    };
-    document.addEventListener("pointerup", handlePointerUp, {
-      once: true,
-    });
-    document.addEventListener("pointercancel", handlePointerUp, {
-      once: true,
-    });
+    // The leader listens for this event and checks whether it can appear.
+    // For example, it stays hidden while the player drags an obstacle.
+    this.holdTimeout = setTimeout(() => {
+      this.holdTimeout = undefined;
+      document.dispatchEvent(new CustomEvent("pointerholdclick"));
+    }, holdThreshold * 1000);
   };
 
   handleIsInteracting = () => {
@@ -423,10 +400,9 @@ export class MainGameScene extends Generic2DGameScene {
    */
   shutdown() {
     super.shutdown();
-    if (holdTimeout) {
-      clearTimeout(holdTimeout);
-      holdTimeout = null;
-    }
+
+    // The player can leave while still pressing, so a release event may
+    // never reach this scene. Cancel the timer and stop dragging now.
     this.handlePointerUp();
     this.game.canvas.style.cursor = "default";
 

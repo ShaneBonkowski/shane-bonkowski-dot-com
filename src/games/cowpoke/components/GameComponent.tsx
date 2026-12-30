@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import "@/src/games/cowpoke/styles/game.css";
 import { startPhaserGame } from "@/src/utils/phaser-loading";
 import GameLoadingScreen from "@/src/components/GameLoadingScreen";
@@ -22,7 +22,7 @@ const GameComponent: React.FC = () => {
     setIsLoading(false);
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // Return early during SSR/static generation
     if (typeof window === "undefined") return;
 

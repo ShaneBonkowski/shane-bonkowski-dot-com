@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import "@/src/games/better-boids/styles/game.css";
 import GameInfoContainer from "@/src/components/GameInfoContainer";
 import SettingsContainer from "@/src/games/better-boids/components/SettingsContainer";
@@ -15,7 +15,7 @@ const GameComponent: React.FC = () => {
     setIsLoading(false);
   };
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     // Return early during SSR/static generation
     if (typeof window === "undefined") return;
 

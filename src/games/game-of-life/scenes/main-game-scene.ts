@@ -39,7 +39,7 @@ export class MainGameScene extends Generic2DGameScene {
   public paused: boolean = false;
   public gameOfLifeType: string = "";
   public livingTilespaceSet: LivingTilespaceSet = new LivingTilespaceSet();
-  public gestureManager: GestureManager = new GestureManager();
+  public gestureManager!: GestureManager;
   private currentBackgroundColor: string | null = null;
   private requestSetComputerLayout: boolean = false;
   private requestSetPhoneLayout: boolean = false;
@@ -101,6 +101,9 @@ export class MainGameScene extends Generic2DGameScene {
   }
 
   create() {
+    // GestureManager starts listening to window events immediately. Wait
+    // until create() so leaving during preload can't leave listeners behind.
+    this.gestureManager = new GestureManager();
     super.create();
 
     this.setupSyncedSettings();

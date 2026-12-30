@@ -58,6 +58,8 @@ export class MainGameScene extends Generic2DGameScene {
   private movingStartTime: number = 0;
   private movingDuration: number = MOVING_DURATION_DEFAULT; // ms
   public combatDuration = COMBAT_DURATION_DEFAULT; // ms
+  private combatTimeout?: ReturnType<typeof setTimeout>;
+  private endGameTimeout?: ReturnType<typeof setTimeout>;
 
   public autoMode: boolean = false;
   public fastMode: boolean = false;
@@ -278,7 +280,7 @@ export class MainGameScene extends Generic2DGameScene {
 
     // Actually end the game after a short delay...
     // This allows user to maybe see the death anim etc.
-    setTimeout(() => {
+    this.endGameTimeout = setTimeout(() => {
       // End game
       this.isEndingGame = false;
       this.gameStarted = false;
@@ -579,7 +581,7 @@ export class MainGameScene extends Generic2DGameScene {
 
     // Dispatch an event to handle the next combat step after a lil delay
     // for combat animations to play.
-    setTimeout(() => {
+    this.combatTimeout = setTimeout(() => {
       document.dispatchEvent(new Event("executeLastCombat"));
     }, this.combatDuration);
   }
@@ -602,7 +604,7 @@ export class MainGameScene extends Generic2DGameScene {
     }
 
     // dispatch event to handle post-combat logic after a lil delay
-    setTimeout(() => {
+    this.combatTimeout = setTimeout(() => {
       document.dispatchEvent(new Event("postCombat"));
     }, this.combatDuration);
   }
@@ -1309,6 +1311,9 @@ export class MainGameScene extends Generic2DGameScene {
     super.shutdown();
 
     // Shutdown logic for this scene
+    clearTimeout(this.combatTimeout);
+    clearTimeout(this.endGameTimeout);
+
     this.unsubscribeGameData?.();
     this.unsubscribeGameData = null;
     this.destroyGameObjects();

@@ -34,7 +34,7 @@ const gamePageDir = path.join(root, "app", "games");
 //
 // Here is the important part of the template's GameComponent.tsx.
 //
-//   useEffect(() => {
+//   useLayoutEffect(() => {
 //     return startPhaserGame(
 //       () => import("@/src/games/game-template/scenes/main-game-scene"),
 //     );
@@ -45,7 +45,7 @@ const gamePageDir = path.join(root, "app", "games");
 // to `startPhaserGame` gives back a function that stops the game. Returning
 // it from the OUTER function lets React call it when the component goes away.
 function returnsGameCleanup(callback, startGame, game) {
-  // `callback` is the first argument of useEffect. We need its body here,
+  // `callback` is the first argument of useLayoutEffect. We need its body here,
   // so we recognize inline arrow functions and `function () { ... }`.
   if (!ts.isArrowFunction(callback) && !ts.isFunctionExpression(callback)) {
     return false;
@@ -149,31 +149,34 @@ for (const game of directories(gameSourceDir)) {
     assert.ok(hasCanvasParent, "Provide the phaser-game canvas parent");
 
     // Find the spellings to look for in this file. For example, after
-    // `import { useEffect as effect } from "react"` we'd look for `effect(...)`.
+    // `import { useLayoutEffect as effect } from "react"` we'd look for `effect(...)`.
     const startGame = importedName(
       entry,
       "@/src/utils/phaser-loading",
       "startPhaserGame",
     );
-    const useEffect = importedName(entry, "react", "useEffect");
+    const useLayoutEffect = importedName(entry, "react", "useLayoutEffect");
     assert.ok(startGame, "Import the shared startPhaserGame helper");
-    assert.ok(useEffect, "Import useEffect for the game lifecycle");
+    assert.ok(
+      useLayoutEffect,
+      "Use useLayoutEffect so the game background is removed before the next page is painted",
+    );
 
     // A component may have several effects. We need one that starts this
-    // game's scene and returns its cleanup. In `useEffect(callback, [])`,
+    // game's scene and returns its cleanup. In `useLayoutEffect(callback, [])`,
     // `node.arguments[0]` is the callback we pass to the helper above.
     const hasLifecycle = find(
       entry,
       (node) =>
         ts.isCallExpression(node) &&
         ts.isIdentifier(node.expression) &&
-        node.expression.text === useEffect &&
+        node.expression.text === useLayoutEffect &&
         node.arguments[0] &&
         returnsGameCleanup(node.arguments[0], startGame, game),
     );
     assert.ok(
       hasLifecycle,
-      "Return startPhaserGame with a game-specific scene import from useEffect",
+      "Return startPhaserGame with a game-specific scene import from useLayoutEffect",
     );
   });
 }
@@ -187,12 +190,12 @@ test("game lifecycle check distinguishes effect cleanup from nested returns", ()
   const effect = (body) => {
     const source = ts.createSourceFile(
       "fixture.tsx",
-      `useEffect(${body}, []);`,
+      `useLayoutEffect(${body}, []);`,
       ts.ScriptTarget.Latest,
       true,
       ts.ScriptKind.TSX,
     );
-    // The first statement is `useEffect(..., []);`. Its expression is the
+    // The first statement is `useLayoutEffect(..., []);`. Its expression is the
     // call, and the first argument is the arrow function we want to inspect.
     return source.statements[0].expression.arguments[0];
   };
