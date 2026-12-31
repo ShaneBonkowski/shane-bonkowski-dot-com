@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { FaCog } from "react-icons/fa";
+import GameMenuSlider from "@/src/components/GameMenuSlider";
 import GameIconButton from "@/src/components/GameIconButton";
 import GameUiWindow from "@/src/components/GameUiWindow";
 import { dispatchMenuEvent } from "@/src/events/game-events";
@@ -210,18 +211,16 @@ const SettingsContainer: React.FC = () => {
                       </span>
                       {/* Make clickable area larger */}
                       <div className="py-4">
-                        <input
+                        <GameMenuSlider
                           id={`game-of-life-slider-${key}`}
                           aria-describedby={descriptionId}
-                          type="range"
                           min={config.lowerBound}
                           max={config.upperBound}
                           step={config.step}
                           value={currentValue as number}
-                          onChange={(e) =>
-                            handleSliderChange(key, parseFloat(e.target.value))
+                          onValueChange={(value) =>
+                            handleSliderChange(key, value)
                           }
-                          className="game-interactive-control w-full"
                         />
                       </div>
                     </div>
