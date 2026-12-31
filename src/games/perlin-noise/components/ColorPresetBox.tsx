@@ -61,7 +61,7 @@ const ColorPresetBox: React.FC<ColorPresetBoxProps> = ({
               type="color"
               value={formatHexColor(color)}
               onChange={(e) => handleColorChange(tileType, e.target.value)}
-              className="game-interactive-control w-full border border-gray-300 rounded cursor-pointer"
+              className="game-interactive-control w-full border border-gray-300 rounded"
               aria-label={`${tileType.replace("_", " ").toLowerCase()} color`}
               title={tileType.replace("_", " ").toLowerCase()}
               key={tileType}

@@ -17,10 +17,10 @@ const PageButton: React.FC<{
 }> = ({ pageNum, isActive, onClick }) => (
   <button
     onClick={() => onClick(pageNum)}
-    className={`p-4 rounded min-w-[40px] text-sm hover:bg-secondary-hover-color-light dark:hover:bg-secondary-hover-color hover:text-primary-text-color-light dark:hover:text-primary-text-color ${
+    className={`p-4 rounded min-w-[40px] text-sm ${
       isActive
         ? "bg-button-color-light dark:bg-button-color text-primary-text-color-light dark:text-primary-text-color"
-        : "text-secondary-text-color-light dark:text-secondary-text-color"
+        : "text-secondary-text-color-light dark:text-secondary-text-color hover:bg-secondary-hover-color-light dark:hover:bg-secondary-hover-color hover:text-primary-text-color-light dark:hover:text-primary-text-color"
     }`}
     aria-label={`Go to page ${pageNum}`}
     aria-current={isActive ? "page" : undefined}
@@ -39,7 +39,7 @@ const PageArrowButton: React.FC<{
     disabled={disabled}
     className={`p-4 rounded ${
       disabled
-        ? "cursor-not-allowed text-secondary-text-color-light dark:text-secondary-text-color"
+        ? "text-secondary-text-color-light dark:text-secondary-text-color"
         : "text-primary-text-color-light dark:text-primary-text-color hover:bg-secondary-hover-color-light dark:hover:bg-secondary-hover-color"
     }`}
     aria-label={direction === "left" ? "Previous page" : "Next page"}

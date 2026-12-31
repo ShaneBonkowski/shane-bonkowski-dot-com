@@ -22,7 +22,7 @@ const Dropdown: React.FC<DropdownProps> = ({
       onChange={(event) => setSelected(event.currentTarget.value)}
       aria-label={title}
       title={title}
-      className="shrink-0 cursor-pointer rounded-sm p-2 text-base dark:[color-scheme:dark]
+      className="shrink-0 rounded-sm p-2 hover:bg-secondary-hover-color-light dark:hover:bg-secondary-hover-color text-base dark:[color-scheme:dark]
         bg-button-color-light dark:bg-button-color text-primary-text-color-light dark:text-primary-text-color"
     >
       {options.map(({ value, label }) => (

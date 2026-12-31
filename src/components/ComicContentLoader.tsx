@@ -40,12 +40,10 @@ const ComicIconButton: React.FC<{
     onClick={onClick}
     className={`px-[6px] py-[10px] text-primary-text-color-light dark:text-primary-text-color ${
       disabled
-        ? "text-secondary-text-color-light dark:text-secondary-text-color cursor-not-allowed"
-        : `cursor-pointer ${
-            isHoverable
-              ? "hover:text-secondary-text-color-light dark:hover:text-secondary-hover-color"
-              : ""
-          }`
+        ? "text-secondary-text-color-light dark:text-secondary-text-color"
+        : isHoverable
+          ? "hover:text-secondary-text-color-light dark:hover:text-secondary-hover-color"
+          : ""
     } active:text-secondary-text-color-light dark:active:text-secondary-text-color`}
     aria-label={ariaLabel}
     aria-pressed={pressed}

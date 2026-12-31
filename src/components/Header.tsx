@@ -144,7 +144,7 @@ const Header: React.FC = () => {
               isHoverable
                 ? "hover:text-secondary-text-color-light dark:hover:text-secondary-text-color"
                 : ""
-            } active:text-secondary-text-color-light dark:active:text-secondary-text-color cursor-pointer`}
+            } active:text-secondary-text-color-light dark:active:text-secondary-text-color`}
             aria-label="Toggle Dark Mode"
             title="Toggle Dark Mode"
           >
@@ -162,7 +162,7 @@ const Header: React.FC = () => {
                 isHoverable
                   ? "hover:text-secondary-text-color-light dark:hover:text-secondary-text-color"
                   : ""
-              } active:text-secondary-text-color-light dark:active:text-secondary-text-color cursor-pointer`}
+              } active:text-secondary-text-color-light dark:active:text-secondary-text-color`}
             >
               <FaInfoCircle size={24} />
             </div>
@@ -195,7 +195,7 @@ const Header: React.FC = () => {
                 isHoverable
                   ? "hover:text-secondary-text-color-light dark:hover:text-secondary-text-color"
                   : ""
-              } active:text-secondary-text-color-light dark:active:text-secondary-text-color cursor-pointer`}
+              } active:text-secondary-text-color-light dark:active:text-secondary-text-color`}
             >
               <FaHome size={24} />
             </div>
