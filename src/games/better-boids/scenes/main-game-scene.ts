@@ -105,6 +105,8 @@ export class MainGameScene extends Generic2DGameScene {
     const pointer = this.input.activePointer;
     if (this.draggingObstacle && this.dragPointer) {
       this.draggingObstacle.updateDragPosition(this.dragPointer);
+      this.game.canvas.style.cursor = "grabbing";
+      return;
     }
 
     const isHoveringObstacle =
@@ -115,8 +117,7 @@ export class MainGameScene extends Generic2DGameScene {
           !boid.disabled &&
           boid.isPointInHitbox(pointer.worldX, pointer.worldY),
       );
-    this.game.canvas.style.cursor =
-      this.draggingObstacle || isHoveringObstacle ? "pointer" : "default";
+    this.game.canvas.style.cursor = isHoveringObstacle ? "grab" : "default";
   }
 
   private handleObstaclePointerDown = (pointer: Phaser.Input.Pointer) => {
