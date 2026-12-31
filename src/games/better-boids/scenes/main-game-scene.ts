@@ -194,29 +194,14 @@ export class MainGameScene extends Generic2DGameScene {
       this.handleScreenEdgeCollision as EventListener,
     );
 
-    // Detect when the user interacts with the game
-    document.addEventListener("pointerdown", this.handleIsInteracting, {
-      capture: true,
-    });
-    document.addEventListener("pointerup", this.handleIsNotInteracting, {
-      capture: true,
-    });
-    document.addEventListener("pointercancel", this.handleIsNotInteracting, {
-      capture: true,
-    });
-
-    // Handle prolonged holds
-    document.addEventListener("pointerdown", this.handleProlongedHoldCheck, {
-      capture: true,
-    });
-
-    // Releasing or cancelling a press ends both the hold and any obstacle drag.
-    document.addEventListener("pointerup", this.handlePointerUp, {
-      capture: true,
-    });
-    document.addEventListener("pointercancel", this.handlePointerUp, {
-      capture: true,
-    });
+    // Listen on the document so releasing outside the canvas still
+    // cancels a pending hold and ends an obstacle drag.
+    document.addEventListener("pointerdown", this.handleIsInteracting);
+    document.addEventListener("pointerup", this.handleIsNotInteracting);
+    document.addEventListener("pointercancel", this.handleIsNotInteracting);
+    document.addEventListener("pointerdown", this.handleProlongedHoldCheck);
+    document.addEventListener("pointerup", this.handlePointerUp);
+    document.addEventListener("pointercancel", this.handlePointerUp);
     this.input.on("pointerdown", this.handleObstaclePointerDown);
     this.input.on("pointermove", this.handleObstaclePointerMove);
 
@@ -244,24 +229,12 @@ export class MainGameScene extends Generic2DGameScene {
       "screenEdgeCollision",
       this.handleScreenEdgeCollision as EventListener,
     );
-    document.removeEventListener("pointerdown", this.handleIsInteracting, true);
-    document.removeEventListener(
-      "pointerup",
-      this.handleIsNotInteracting,
-      true,
-    );
-    document.removeEventListener(
-      "pointercancel",
-      this.handleIsNotInteracting,
-      true,
-    );
-    document.removeEventListener(
-      "pointerdown",
-      this.handleProlongedHoldCheck,
-      true,
-    );
-    document.removeEventListener("pointerup", this.handlePointerUp, true);
-    document.removeEventListener("pointercancel", this.handlePointerUp, true);
+    document.removeEventListener("pointerdown", this.handleIsInteracting);
+    document.removeEventListener("pointerup", this.handleIsNotInteracting);
+    document.removeEventListener("pointercancel", this.handleIsNotInteracting);
+    document.removeEventListener("pointerdown", this.handleProlongedHoldCheck);
+    document.removeEventListener("pointerup", this.handlePointerUp);
+    document.removeEventListener("pointercancel", this.handlePointerUp);
     this.input.off("pointerdown", this.handleObstaclePointerDown);
     this.input.off("pointermove", this.handleObstaclePointerMove);
     document.removeEventListener(

@@ -32,10 +32,15 @@ export default function PointerInputProvider({
         root.setAttribute("data-pointer-focus", "");
       }
 
+      // Components like Header use isHoverable to add hover styles.
+      // It starts false, so the first mouse move must set it to true
+      // even though <html> already has no data-touch-input attribute.
       const canHover = event.pointerType !== "touch";
-      if (root.hasAttribute("data-touch-input") === !canHover) return;
-      root.toggleAttribute("data-touch-input", !canHover);
       setIsHoverable(canHover);
+
+      // CSS checks this attribute to keep hover styles from sticking
+      // after a tap. Remove it when the user switches to a mouse or pen.
+      root.toggleAttribute("data-touch-input", !canHover);
     };
 
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -52,6 +57,10 @@ export default function PointerInputProvider({
       root.removeAttribute("data-pointer-focus");
     };
 
+    // Passing true lets us see input before controls handle it. This keeps
+    // the keyboard focus ring off when a tap opens a menu and brings it
+    // back when the player presses Tab, even if the dialog stops that key
+    // from reaching the game.
     document.addEventListener("pointerdown", handlePointer, true);
     document.addEventListener("pointermove", handlePointer, true);
     document.addEventListener("keydown", handleKeyDown, true);

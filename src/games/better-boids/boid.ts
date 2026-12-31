@@ -189,18 +189,14 @@ export class Boid extends GameObject {
     if (this.boidType === "Leader") {
       this.scene!.input.on("pointermove", this.handlePointerMove, this);
 
+      // The scene requests the leader after a hold. Hide it again when
+      // the player lets go or the browser cancels the press.
       document.addEventListener(
         "pointerholdclick",
         this.handlePointerHoldClick,
-        { capture: true },
       );
-
-      document.addEventListener("pointerup", this.handleDisable, {
-        capture: true,
-      });
-      document.addEventListener("pointercancel", this.handleDisable, {
-        capture: true,
-      });
+      document.addEventListener("pointerup", this.handleDisable);
+      document.addEventListener("pointercancel", this.handleDisable);
     }
   }
 
@@ -211,15 +207,9 @@ export class Boid extends GameObject {
       document.removeEventListener(
         "pointerholdclick",
         this.handlePointerHoldClick,
-        { capture: true },
       );
-
-      document.removeEventListener("pointerup", this.handleDisable, {
-        capture: true,
-      });
-      document.removeEventListener("pointercancel", this.handleDisable, {
-        capture: true,
-      });
+      document.removeEventListener("pointerup", this.handleDisable);
+      document.removeEventListener("pointercancel", this.handleDisable);
     }
   }
 

@@ -98,10 +98,12 @@ html:not(.game-page-active) #website-body {
     cursor: text;
   }
 
-  /* Show the not-allowed cursor when a control is disabled. Apply it to
-     the surrounding label too, since clicking it can't activate the input. */
+  /* Show the not-allowed cursor on disabled controls and their labels.
+     If the input sits outside its label, use data-disabled on the label
+     because CSS can't follow the label's for attribute to check the input. */
   :disabled,
   [aria-disabled="true"],
+  label[data-disabled],
   label:has(input:disabled) {
     cursor: not-allowed;
   }
