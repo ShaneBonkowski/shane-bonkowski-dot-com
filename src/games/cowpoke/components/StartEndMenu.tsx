@@ -230,7 +230,7 @@ const StartEndMenu: React.FC = () => {
                 </div>
                 <label
                   htmlFor="cowpoke-auto-restart"
-                  className="cursor-pointer text-primary-text-color-light dark:text-primary-text-color-light"
+                  className="text-primary-text-color-light dark:text-primary-text-color-light"
                 >
                   {countdown > 0 ? (
                     <span className="text-red-500 font-bold">

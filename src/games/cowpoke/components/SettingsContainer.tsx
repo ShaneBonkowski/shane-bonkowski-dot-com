@@ -36,8 +36,8 @@ const UpgradeButton = ({
         game-interactive-control min-w-36 min-h-24 border-2 bg-black bg-opacity-50
         ${
           upgradePoints > 0
-            ? `${borderColor} hover:bg-opacity-40 cursor-pointer`
-            : "border-gray-400 cursor-not-allowed opacity-60"
+            ? `${borderColor} hover:bg-opacity-40`
+            : "border-gray-400 opacity-60"
         }
         flex flex-col items-center justify-center p-2 text-white text-sm
       `}

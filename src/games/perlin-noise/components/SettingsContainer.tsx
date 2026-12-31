@@ -12,6 +12,9 @@ import ColorPresetBox from "@/src/games/perlin-noise/components/ColorPresetBox";
 import { DEFAULT_GENERATION_PRESETS } from "@/src/games/perlin-noise/generation-presets";
 import GenerationPresetBox from "@/src/games/perlin-noise/components/GenerationPresetBox";
 
+// A swipe can start on a preset control. Wait for a click or focus so
+// scrolling through the menu leaves automatic changes running. Check the
+// closest control because the player might click the icon inside a button.
 const stopModeOnPresetInteraction = (
   event: React.SyntheticEvent<HTMLDivElement>,
   isActive: boolean,
@@ -147,12 +150,13 @@ const GenerationPresetSettings: React.FC = () => {
   };
 
   return (
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- The group listens for clicks on its controls. Focusing a control also stops random generation for keyboard users.
     <div
       className="flex flex-col items-center gap-4 mb-4 max-w-xl"
-      onFocusCapture={(event) =>
+      onFocus={(event) =>
         stopModeOnPresetInteraction(event, randomGenMode, setRandomGenMode)
       }
-      onPointerDownCapture={(event) =>
+      onClick={(event) =>
         stopModeOnPresetInteraction(event, randomGenMode, setRandomGenMode)
       }
     >
@@ -283,12 +287,13 @@ const ColorPresetSettings: React.FC = () => {
   };
 
   return (
+    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- The group listens for clicks on its controls. Focusing a control also stops Disco mode for keyboard users.
     <div
       className="flex flex-col items-center gap-4 mb-4 max-w-xl"
-      onFocusCapture={(event) =>
+      onFocus={(event) =>
         stopModeOnPresetInteraction(event, discoMode, setDiscoMode)
       }
-      onPointerDownCapture={(event) =>
+      onClick={(event) =>
         stopModeOnPresetInteraction(event, discoMode, setDiscoMode)
       }
     >

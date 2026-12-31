@@ -3,14 +3,12 @@
 import React from "react";
 import Link from "next/link";
 import { FaHome, FaGithub, FaLinkedin } from "react-icons/fa";
-import { useState } from "react";
 import useIsGamesPath from "@/src/hooks/useIsGamesPath";
 import { usePointerHover } from "@/src/components/PointerInputProvider";
 
 const Footer: React.FC = () => {
   const isGamesPath = useIsGamesPath();
 
-  const [isHovered, setIsHovered] = useState(false);
   const isHoverable = usePointerHover();
 
   return (
@@ -74,7 +72,7 @@ const Footer: React.FC = () => {
                 isHoverable
                   ? "hover:text-secondary-text-color-light dark:hover:text-secondary-text-color"
                   : ""
-              } active:text-secondary-text-color-light dark:active:text-secondary-text-color cursor-pointer`}
+              } active:text-secondary-text-color-light dark:active:text-secondary-text-color`}
             >
               <FaHome size={24} />
             </div>
@@ -84,29 +82,10 @@ const Footer: React.FC = () => {
         {/* Privacy Policy Link */}
         <Link
           href="/main/privacy-policy"
-          className={`link text-secondary-text-color-light dark:text-secondary-text-color ${
-            isHoverable && isHovered
-              ? "underline decoration-inherit"
-              : "no-underline"
-          } active:underline active:decoration-inherit`}
-          onPointerEnter={(event) =>
-            setIsHovered(event.pointerType !== "touch")
-          }
-          onPointerMove={(event) => {
-            if (event.pointerType !== "touch") setIsHovered(true);
-          }}
-          onPointerLeave={() => setIsHovered(false)}
+          className="link text-secondary-text-color-light dark:text-secondary-text-color"
           title="Privacy Policy"
         >
-          <p
-            className={`mt-1 text-secondary-text-color-light dark:text-secondary-text-color ${
-              isHoverable && isHovered
-                ? "underline decoration-inherit"
-                : "no-underline"
-            } active:underline active:decoration-inherit`}
-          >
-            Privacy Policy
-          </p>
+          <p className="mt-1 text-inherit dark:text-inherit">Privacy Policy</p>
         </Link>
       </footer>
     )

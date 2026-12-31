@@ -67,6 +67,47 @@ html:not(.game-page-active) #website-body {
 }
 
 @layer base {
+  /* Use a hand to show what users can click. This includes labels that
+     activate controls and slider tracks where a click sets the value. */
+  a[href],
+  button,
+  [role="button"],
+  [role="option"],
+  summary,
+  select,
+  label[for],
+  label:has(input),
+  input {
+    cursor: pointer;
+  }
+
+  /* Use an I-beam where users can type. Include game fields that open
+     a virtual keyboard, even though those fields are buttons. */
+  input:where(
+    :not([type]),
+    [type="text"],
+    [type="search"],
+    [type="email"],
+    [type="password"],
+    [type="url"],
+    [type="tel"],
+    [type="number"]
+  ),
+  textarea,
+  .game-text-input-trigger {
+    cursor: text;
+  }
+
+  /* Show the not-allowed cursor on disabled controls and their labels.
+     If the input sits outside its label, use data-disabled on the label
+     because CSS can't follow the label's for attribute to check the input. */
+  :disabled,
+  [aria-disabled="true"],
+  label[data-disabled],
+  label:has(input:disabled) {
+    cursor: not-allowed;
+  }
+
   button,
   button *,
   input[type="button"],
@@ -101,7 +142,6 @@ html:not(.game-page-active) #website-body {
   .game-text-input-trigger {
     font: inherit;
     text-align: inherit;
-    cursor: text;
     touch-action: none;
   }
 
@@ -116,7 +156,13 @@ html:not(.game-page-active) #website-body {
     overscroll-behavior: none;
   }
 
-  .game-ui-window {
+  /* Child controls don't inherit the menu's touch-action. Apply pan-y to
+     them too, or their touch-action: none will block vertical scrolling
+     when a swipe starts on a button, slider, or text input. Horizontal
+     drags still adjust sliders. */
+  .game-ui-window,
+  .game-ui-window .game-interactive-control,
+  .game-ui-window .game-text-input-trigger {
     touch-action: pan-y;
   }
 
@@ -300,7 +346,6 @@ html:not(.game-page-active) #website-body {
     height: 24px;
     flex: 0 0 auto;
     accent-color: var(--control-accent);
-    cursor: pointer;
   }
 
   input[type="range"] {
@@ -311,7 +356,6 @@ html:not(.game-page-active) #website-body {
     margin: 0;
     background: transparent;
     accent-color: var(--control-accent);
-    cursor: pointer;
   }
 
   input[type="range"]::-webkit-slider-runnable-track {
@@ -354,18 +398,35 @@ html:not(.game-page-active) #website-body {
   }
 
   input[type="range"]:disabled {
-    cursor: not-allowed;
     opacity: 0.5;
   }
 
   input[type="color"] {
     min-height: 44px;
     padding: 1px;
-    cursor: pointer;
   }
 
   input[type="text"] {
     min-height: 44px;
+  }
+
+  /* Show a thin gray outline when hovering over checkboxes, radio buttons,
+     and color pickers. Skip disabled controls, touch interactions, and
+     controls already showing a keyboard focus outline. */
+  :where(html:not([data-touch-input]))
+    :is(
+      input[type="checkbox"],
+      input[type="radio"],
+      input[type="color"]
+    ):enabled:hover:not(:focus-visible) {
+    outline: 1px solid var(--control-track);
+    outline-offset: 2px;
+  }
+
+  /* Highlight the slider track with the theme's accent color on hover.
+     Skip disabled sliders and touch interactions. */
+  :where(html:not([data-touch-input])) input[type="range"]:enabled:hover {
+    --control-track: var(--control-accent);
   }
 
   /* Show a blue outline when someone uses the keyboard to navigate. */
@@ -421,14 +482,12 @@ html:not(.game-page-active) #website-body {
   a:active,
   .link:active {
     text-decoration: underline;
-    cursor: pointer;
     text-decoration-color: currentColor;
   }
 
   :where(html:not([data-touch-input])) a:hover,
   :where(html:not([data-touch-input])) .link:hover {
     text-decoration: underline;
-    cursor: pointer;
     text-decoration-color: currentColor;
   }
 

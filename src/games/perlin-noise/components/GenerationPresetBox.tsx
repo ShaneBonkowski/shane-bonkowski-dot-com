@@ -2,6 +2,7 @@
 
 import React from "react";
 import { FaUndo } from "react-icons/fa";
+import GameMenuSlider from "@/src/components/GameMenuSlider";
 import GameIconButton from "@/src/components/GameIconButton";
 import { GenerationPreset } from "@/src/games/perlin-noise/generation-presets";
 import { TILE_TYPES, TileType } from "@/src/games/perlin-noise/tile-utils";
@@ -80,15 +81,13 @@ const GenerationPresetBox: React.FC<GenerationPresetBoxProps> = ({
         <label htmlFor="generation-octaves">Octaves</label>: {preset.octaves}
         {/* Make clickable area larger */}
         <div className="pt-2 pb-4">
-          <input
+          <GameMenuSlider
             id="generation-octaves"
-            type="range"
             min="1"
             max="4"
             step="1"
             value={preset.octaves}
-            onChange={(e) => onUpdateOctaves(parseInt(e.target.value))}
-            className="game-interactive-control w-full"
+            onValueChange={onUpdateOctaves}
           />
         </div>
       </div>
@@ -98,6 +97,8 @@ const GenerationPresetBox: React.FC<GenerationPresetBoxProps> = ({
         {orderedTileTypes.map((tileType) => {
           const { min, max } = getSliderConstraints(tileType);
           const value = preset.generation[tileType];
+          // Snow is the last tile type, so there is no next threshold to adjust.
+          const disabled = min >= max || tileType === TILE_TYPES.SNOW;
 
           return (
             <div key={tileType} className="flex flex-col">
@@ -106,27 +107,24 @@ const GenerationPresetBox: React.FC<GenerationPresetBoxProps> = ({
                   the value from being announced twice and keeps the setting
                   name consistent as the slider moves. */}
               <div>
-                <label htmlFor={`threshold-${tileType}`}>
+                <label
+                  htmlFor={`threshold-${tileType}`}
+                  data-disabled={disabled || undefined}
+                >
                   {formatTileTypeName(tileType)}
                 </label>
                 : {value.toFixed(2)}
               </div>
               {/* Make clickable area larger */}
               <div className="pt-2 pb-4">
-                <input
+                <GameMenuSlider
                   id={`threshold-${tileType}`}
-                  type="range"
                   min={min}
                   max={max}
                   step="0.01"
                   value={value}
-                  onChange={(e) =>
-                    onUpdateThreshold(tileType, parseFloat(e.target.value))
-                  }
-                  className="game-interactive-control w-full"
-                  // Disable if no valid range, or if this is the last
-                  // tile type since it has no next tile to constrain against.
-                  disabled={min >= max || tileType === TILE_TYPES.SNOW}
+                  onValueChange={(value) => onUpdateThreshold(tileType, value)}
+                  disabled={disabled}
                   title={
                     tileType === TILE_TYPES.SNOW
                       ? "Snow threshold is fixed at 1.0 as the final tile type"

@@ -17,7 +17,7 @@ const CloseButton: React.FC<CloseButtonProps> = ({ onClose }) => {
         isHoverable
           ? "hover:text-secondary-text-color-light dark:hover:text-secondary-text-color"
           : ""
-      } active:text-secondary-text-color-light dark:active:text-secondary-text-color cursor-pointer`}
+      } active:text-secondary-text-color-light dark:active:text-secondary-text-color`}
       onClick={onClose}
       aria-label="Close the window"
     >

@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import { FaCog, FaSync } from "react-icons/fa";
+import GameMenuSlider from "@/src/components/GameMenuSlider";
 import GameIconButton from "@/src/components/GameIconButton";
 import GameUiWindow from "@/src/components/GameUiWindow";
 import { dispatchMenuEvent } from "@/src/events/game-events";
@@ -282,7 +283,10 @@ const SettingsContainer: React.FC = () => {
             tabIndex={0}
             aria-label="Settings controls"
           >
-            {/* Controls */}
+            {/* A swipe starts with a press, just like a tap. Wait for a click
+                so scrolling past a setting doesn't change the description
+                and image above. Focus shows the same preview when players
+                tab to a control or start dragging a slider. */}
             <div
               className="w-full p-4 landscape:p-8 landscape:pt-20"
               id="boids-settings-controls"
@@ -290,15 +294,15 @@ const SettingsContainer: React.FC = () => {
               {Object.entries(settingsConfig).map(([key, config]) => {
                 const currentValue = settings[key as keyof typeof settings];
 
-                // Handle Boid Mix section rendering
+                // All three sliders share the Boid Mix description.
                 if (config.type === "section") {
                   return (
-                    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- Pressing anywhere in the Boid Mix group previews its description. Focusing any slider shows it too.
+                    // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- Clicking anywhere in the group previews Boid Mix. Keyboard users get the same preview by focusing any of its sliders.
                     <div
                       key={key}
                       className="space-y-4"
-                      onPointerDown={() => setSelectedSetting(key)}
-                      onFocusCapture={() => setSelectedSetting(key)}
+                      onClick={() => setSelectedSetting(key)}
+                      onFocus={() => setSelectedSetting(key)}
                     >
                       {/* Good Boids */}
                       <div>
@@ -308,19 +312,13 @@ const SettingsContainer: React.FC = () => {
                         >
                           Good Boids: {settings.goodBoidCount}
                         </label>
-                        <input
+                        <GameMenuSlider
                           id={`boids-slider-goodBoidCount`}
-                          type="range"
                           min={0}
                           max={MAX_BOIDS_PER_TYPE}
                           step={1}
                           value={settings.goodBoidCount}
-                          onChange={(e) => {
-                            settings.setGoodBoidCount(
-                              parseFloat(e.target.value),
-                            );
-                          }}
-                          className="game-interactive-control w-full"
+                          onValueChange={settings.setGoodBoidCount}
                         />
                       </div>
 
@@ -332,19 +330,13 @@ const SettingsContainer: React.FC = () => {
                         >
                           Bad Boids: {settings.badBoidCount}
                         </label>
-                        <input
+                        <GameMenuSlider
                           id={`boids-slider-badBoidCount`}
-                          type="range"
                           min={0}
                           max={MAX_BOIDS_PER_TYPE}
                           step={1}
                           value={settings.badBoidCount}
-                          onChange={(e) => {
-                            settings.setBadBoidCount(
-                              parseFloat(e.target.value),
-                            );
-                          }}
-                          className="game-interactive-control w-full"
+                          onValueChange={settings.setBadBoidCount}
                         />
                       </div>
 
@@ -356,19 +348,13 @@ const SettingsContainer: React.FC = () => {
                         >
                           Obstacles: {settings.obstacleCount}
                         </label>
-                        <input
+                        <GameMenuSlider
                           id={`boids-slider-obstacleCount`}
-                          type="range"
                           min={0}
                           max={MAX_BOIDS_PER_TYPE}
                           step={1}
                           value={settings.obstacleCount}
-                          onChange={(e) => {
-                            settings.setObstacleCount(
-                              parseFloat(e.target.value),
-                            );
-                          }}
-                          className="game-interactive-control w-full"
+                          onValueChange={settings.setObstacleCount}
                         />
                       </div>
 
@@ -384,12 +370,12 @@ const SettingsContainer: React.FC = () => {
                 }
 
                 return (
-                  // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- A press previews the setting before focus moves. Keyboard focus on the control shows the same preview.
+                  // eslint-disable-next-line jsx-a11y/no-static-element-interactions -- Clicking the row previews the setting. Focusing its checkbox or slider does the same.
                   <div
                     key={key}
                     className={key === "alignmentFactor" ? "pt-4" : ""}
-                    onPointerDown={() => setSelectedSetting(key)}
-                    onFocusCapture={() => setSelectedSetting(key)}
+                    onClick={() => setSelectedSetting(key)}
+                    onFocus={() => setSelectedSetting(key)}
                   >
                     {config.type === "checkbox" ? (
                       <label
@@ -417,20 +403,15 @@ const SettingsContainer: React.FC = () => {
                         </label>
                         {/* Make clickable area larger */}
                         <div className="pt-1 pb-2">
-                          <input
+                          <GameMenuSlider
                             id={`boids-slider-${key}`}
-                            type="range"
                             min={config.lowerBound}
                             max={config.upperBound}
                             step={config.step}
                             value={currentValue as number}
-                            onChange={(e) =>
-                              handleSliderChange(
-                                key,
-                                parseFloat(e.target.value),
-                              )
+                            onValueChange={(value) =>
+                              handleSliderChange(key, value)
                             }
-                            className="game-interactive-control w-full"
                           />
                         </div>
                       </>
